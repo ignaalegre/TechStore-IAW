@@ -46,3 +46,4 @@ build/
 
 # Other OS or editor files
 Thumbs.db
+/lib/generated/prisma

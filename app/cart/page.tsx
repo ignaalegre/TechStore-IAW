@@ -50,9 +50,11 @@ export default function CartPage() {
 
             <div className="mt-8 text-right">
                 <h2 className="text-2xl font-bold">Total: ${total.toFixed(2)}</h2>
-                <button className="mt-4 px-6 py-2 bg-black text-white rounded hover:bg-gray-800">
-                    Checkout
-                </button>
+                <Link href="/checkout">
+                    <button className="mt-4 px-6 py-2 bg-black text-white rounded hover:bg-gray-800">
+                        Checkout
+                    </button>
+                </Link>
             </div>
         </div>
     );

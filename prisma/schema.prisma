@@ -15,11 +15,20 @@ model User {
 }
 
 model Product {
-  id          Int      @id @default(autoincrement())
-  name        String
-  description String
-  price       Float
-  image       String
-  createdAt   DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  name         String
+  manufacturer String
+  model        String
+  description  String
+  price        Float
+  image        String
+  category     Category @relation(fields: [categoryId], references: [id])
+
+  categoryId Int
 }
 
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}

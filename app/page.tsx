@@ -36,12 +36,12 @@ export default function HomePage() {
       <ProductsCarrousel />
       <ResizableDemo />
 
-      <div className="mt-12 border-accent  border-t-2 py-8">
+      <div className="mt-2 border-accent  border-t-2  py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Encontrá las mejores marcas.
         </h1>
       </div>
-      <div className="flex justify-center gap-16 lg:gap-12 flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 mb-8 ">
+      <div className="flex justify-center mb-8 gap-16 lg:gap-12 border-b-accent   border-b-2  flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 ">
         <Image
           src="/HomePageImages/intel.png"
           alt="Intel"
@@ -86,7 +86,7 @@ export default function HomePage() {
         />
       </div>
       <MainCarrousel />
-      <div className="mt-12 border-accent  border-t-2 py-8">
+      <div className=" mt-2 border-accent  border-t-2 py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Contá con nosotros para lo que necesites.
         </h1>

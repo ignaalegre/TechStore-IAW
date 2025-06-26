@@ -16,11 +16,13 @@ export default function CheckoutPage() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 items: cart.map(item => ({
+                    id: item.id,
                     title: item.name,
                     unit_price: item.price,
                     quantity: item.quantity,
                     currency_id: 'ARS',
                 })),
+                userId: 1//Hardcodeado , se debe obtener de algun modulo de auth
             }),
         });
 

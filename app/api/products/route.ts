@@ -3,9 +3,7 @@ import { db } from '@/lib/db';
 
 export async function GET() {
     try {
-        const products = await db.product.findMany({
-            orderBy: { createdAt: 'desc' },
-        });
+        const products = await db.product.findMany();
 
         return NextResponse.json(products);
     } catch (error) {

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getUserFromCookie } from "@/lib/getUserFromCookie";
 import DesktopNavbar from "./DesktopNavbar";
+import MobileNavbar from "./MobileNavbar";
 
 async function Navbar() {
   const user = await getUserFromCookie();
@@ -17,8 +18,8 @@ async function Navbar() {
               TechStore
             </Link>
           </div>
-          <DesktopNavbar />
-          {/*<MobileNavbar /> */}
+          <DesktopNavbar user={user} />
+          <MobileNavbar user={user} />
         </div>
       </div>
     </nav>

@@ -4,10 +4,11 @@ import Link from "next/link";
 import ModeToggle from "@/components/ModeToggle";
 import { getUserFromCookie } from "@/lib/getUserFromCookie";
 import { CartClientPart } from "@/components/CartClientPart";
+interface Props {
+  user: { id: number; email: string } | null;
+}
 
-async function DesktopNavbar() {
-  const user = await getUserFromCookie();
-
+function DesktopNavbar({ user }: Props) {
   return (
     <div className="hidden md:flex items-center space-x-4">
       <Button variant="ghost" className="flex items-center gap-2" asChild>

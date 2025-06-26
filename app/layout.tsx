@@ -11,6 +11,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
+      <h1 className="w-full text-center pt-1  not-first-of-type:not-only: block text-lg font-light bg-accent text-gray-600 dark:text-gray-400 border-gray-300 ">
+        Encontrá todo lo que tu PC necesita, en un solo lugar.
+      </h1>
       <body>
         <ThemeProvider
           attribute="class"
@@ -20,7 +23,7 @@ export default function RootLayout({
         >
           <CartProvider>
             <Navbar />
-            <main className="pt-4">{children}</main>
+            <main className="">{children}</main>
             <Footer />
           </CartProvider>
         </ThemeProvider>

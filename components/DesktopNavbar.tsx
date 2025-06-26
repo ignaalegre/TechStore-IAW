@@ -1,25 +1,39 @@
-import { BellIcon, Gamepad2, HomeIcon, LogIn, UserIcon } from "lucide-react";
+"use client";
+import { HomeIcon, LogIn, LogOutIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import ModeToggle from "@/components/ModeToggle";
-import { getUserFromCookie } from "@/lib/getUserFromCookie";
 import { CartClientPart } from "@/components/CartClientPart";
+import DropDownCategories from "./DropDownCategories";
+import { SearchButton } from "./SearchButton";
 interface Props {
   user: { id: number; email: string } | null;
 }
 
 function DesktopNavbar({ user }: Props) {
+  const handleLogOut = () => {
+    return async () => {
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+        if (response.ok) {
+          window.location.href = "/";
+        } else {
+          console.error("Logout failed");
+        }
+      } catch (error) {
+        console.error("Error during logout:", error);
+      }
+    };
+  };
   return (
     <div className="hidden md:flex items-center space-x-4">
-      <Button variant="ghost" className="flex items-center gap-2" asChild>
-        <Link href="/cart">
-          <Gamepad2 className="w-4 h-4 text-muted-foreground" />
-          <span className="hidden lg:inline text-muted-foreground">
-            Productos{" "}
-          </span>
-        </Link>
-      </Button>
-
+      <SearchButton />
+      <DropDownCategories />
       {user ? (
         <>
           <Button variant="ghost" className="flex items-center gap-2" asChild>
@@ -31,6 +45,13 @@ function DesktopNavbar({ user }: Props) {
             </Link>
           </Button>
           <CartClientPart />
+          <Button
+            variant="ghost"
+            className="flex items-center gap-2"
+            onClick={handleLogOut()}
+          >
+            <LogOutIcon className="w-4 h-4 text-muted-foreground" />
+          </Button>
         </>
       ) : (
         <Button variant="ghost" className="flex items-center gap-2" asChild>

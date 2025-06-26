@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 export async function GET() {
     try {
         const products = await db.product.findMany({
-            orderBy: { createdAt: 'desc' },
+            orderBy: { id: 'desc' },
         });
 
         return NextResponse.json(products);

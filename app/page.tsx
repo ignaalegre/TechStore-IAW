@@ -41,7 +41,7 @@ export default function HomePage() {
           Encontrá las mejores marcas.
         </h1>
       </div>
-      <div className="flex justify-center mb-8 gap-16 lg:gap-12 border-b-accent   border-b-2  flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 ">
+      <div className="flex justify-center mb-8 gap-16 lg:gap-12   border-b-2  flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 ">
         <Image
           src="/HomePageImages/intel.png"
           alt="Intel"

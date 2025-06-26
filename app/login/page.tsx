@@ -1,32 +1,33 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
       body: JSON.stringify({ email, password }),
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
+    console.log(JSON.stringify({ email, password }));
 
     if (res.ok) {
       // ✅ Login correcto: redirigimos a la raíz y refrescamos server components
-      router.push('/');
+      router.push("/");
       router.refresh();
     } else {
       const data = await res.json();
-      setError(data.message || 'Error al iniciar sesión');
+      setError(data.message || "Error al iniciar sesión");
     }
   };
 
@@ -50,7 +51,10 @@ export default function LoginPage() {
           className="w-full border p-2"
           required
         />
-        <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded">
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white py-2 rounded"
+        >
           Entrar
         </button>
         {error && <p className="text-red-500 text-sm">{error}</p>}

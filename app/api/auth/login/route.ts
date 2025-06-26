@@ -5,6 +5,7 @@ import { generateToken } from '@/lib/auth';
 import { cookies } from 'next/headers';
 
 export async function POST(req: Request) {
+    try{
     const { email, password } = await req.json();
 
     const user = await db.user.findUnique({ where: { email } });
@@ -22,4 +23,9 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true });
+    }
+catch (error) {
+    console.error('Error en el login:', error);
+    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 });
+}
 }

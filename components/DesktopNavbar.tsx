@@ -6,22 +6,23 @@ import { getUserFromCookie } from "@/lib/getUserFromCookie";
 import { CartClientPart } from "@/components/CartClientPart";
 
 async function DesktopNavbar() {
-  //const user = await getUserFromCookie();
-  const user = false; // Simulating user for demonstration purposes
+  const user = await getUserFromCookie();
 
   return (
     <div className="hidden md:flex items-center space-x-4">
       <Button variant="ghost" className="flex items-center gap-2" asChild>
         <Link href="/">
-          <HomeIcon className="w-4 h-4" />
-          <span className="hidden lg:inline">Inicio</span>
+          <HomeIcon className="w-4 h-4 text-muted-foreground" />
+          <span className="hidden lg:inline text-muted-foreground">Inicio</span>
         </Link>
       </Button>
 
       <Button variant="ghost" className="flex items-center gap-2" asChild>
         <Link href="/cart">
-          <Gamepad2 className="w-4 h-4" />
-          <span className="hidden lg:inline">Productos </span>
+          <Gamepad2 className="w-4 h-4 text-muted-foreground" />
+          <span className="hidden lg:inline text-muted-foreground">
+            Productos{" "}
+          </span>
         </Link>
       </Button>
 
@@ -29,8 +30,10 @@ async function DesktopNavbar() {
         <>
           <Button variant="ghost" className="flex items-center gap-2" asChild>
             <Link href="/pedidos">
-              <HomeIcon className="w-4 h-4" />
-              <span className="hidden lg:inline">Mis Pedidos</span>
+              <HomeIcon className="w-4 h-4 text-muted-foreground" />
+              <span className="hidden lg:inline text-muted-foreground">
+                Mis Pedidos
+              </span>
             </Link>
           </Button>
           <CartClientPart />
@@ -38,8 +41,10 @@ async function DesktopNavbar() {
       ) : (
         <Button variant="ghost" className="flex items-center gap-2" asChild>
           <Link href="/login">
-            <LogIn className="w-4 h-4" />
-            <span className="hidden lg:inline">Iniciar Sesión </span>
+            <LogIn className="w-4 h-4 text-muted-foreground" />
+            <span className="hidden lg:inline text-muted-foreground">
+              Iniciar Sesión{" "}
+            </span>
           </Link>
         </Button>
       )}

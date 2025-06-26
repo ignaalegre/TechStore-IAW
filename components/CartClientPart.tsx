@@ -10,8 +10,10 @@ export function CartClientPart() {
   return (
     <Button variant="ghost" className="flex items-center gap-2" asChild>
       <Link href="/cart">
-        <IoCartOutline className="w-4 h-4" />
-        <span className="hidden lg:inline">Carrito ({cart.length})</span>
+        <IoCartOutline className="w-4 h-4 text-muted-foreground" />
+        <span className="hidden lg:inline text-muted-foreground">
+          Carrito ({cart.length})
+        </span>
       </Link>
     </Button>
   );

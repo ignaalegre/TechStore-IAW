@@ -22,7 +22,6 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: ReactNode }) => {
     const [cart, setCart] = useState<CartItem[]>([]);
 
-    // Optional: Persist cart in localStorage
     useEffect(() => {
         const stored = localStorage.getItem('cart');
         if (stored) {

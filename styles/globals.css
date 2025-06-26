@@ -170,3 +170,17 @@
     @apply bg-background text-foreground;
   }
 }
+@keyframes slide {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.text-slider {
+  display: inline-block;
+  white-space: nowrap;
+  animation: slide 20s linear infinite;
+}

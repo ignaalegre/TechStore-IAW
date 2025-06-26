@@ -4,24 +4,30 @@ import { ShoppingCart } from "lucide-react";
 
 export function ProductCard() {
   return (
-    <div className="w-2xl max-w-xs mx-auto rounded-lg border p-4 bg-gradient-to-b from-gray-100 to-gray-300 dark:from-gray-800 dark:to-gray-950  shadow-lg transition-transform hover:scale-101">
+    <div
+      className="w-[260px] max-w-sm mx-auto rounded-4xl border hover:scale-103 transition-color duration-300
+    p-4 bg-gradient-to-b from-gray-100 to-gray-200
+hover:from-gray-200 hover:to-gray-300
+dark:from-gray-900 dark:to-gray-950
+dark:hover:from-gray-800 dark:hover:to-gray-900 "
+    >
       <div className="relative mx-3 mt-3 h-60 overflow:hidden rounded-xl">
         <Image
           fill
           className="object-cover w-full"
-          src="/shopping.jpeg"
+          src="/HomePageImages/ryzen-7.png"
           alt="product image"
         />
         <div className="absolute inset-0 bg-black/20" />
       </div>
 
       <div className="mt-4 px-5 pb-5 flex flex-col items-center">
-        <h5 className="text-xl font-semibold tracking-tight dark:text-white font-mono">
-          Ryzen 7
+        <h5 className="text-xl font-light tracking-tight dark:text-white font-mono">
+          Procesador AMD Ryzen 7 5800X
         </h5>
         <div className="mt-2 mb-5 flex items-center justify-between">
           <p>
-            <span className="text-3xl font-bold text-black dark:text-white">
+            <span className="text-3xl font-extrabold font-mono text-black dark:text-white">
               $199
             </span>
           </p>

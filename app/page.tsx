@@ -2,20 +2,134 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import Hero from "@/components/Hero";
+import MainCarrousel from "@/components/MainCarrousel";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductsCarrousel } from "@/components/ProductsCarrousel";
+import CategoriesPanel from "@/components/CategoriesPanel";
+import Hero from "@/components/Hero";
+import { ResizableDemo } from "@/components/ResizableDemo";
 
 export default function HomePage() {
   return (
     <div className=" flex-col text-center bg-gradient-to-b from-gray-100/30 to-gray-200/30 dark:from-gray-800/30 dark:to-gray-900/30 min-h-screen">
-      <div className="w-full  mx-auto ">
-        <Hero />
+      <div className="w-full  mx-auto "></div>
+      <Hero />
+      <div className=" mt-8 border-accent border-b-2 border-t-2 py-8">
+        <h1 className="font-light font-mono text-4xl text-gray-600 dark:text-gray-400">
+          Productos Destacados
+        </h1>
       </div>
-      <h1 className="font-extrabold mt-12 font-mono text-5xl text-gray-600 dark:text-gray-400">
-        Productos Destacados
-      </h1>
       <ProductsCarrousel />
+      <MainCarrousel />
+      <div className="mt-12 border-accent border-b-2 border-t-2 py-8">
+        <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
+          Explorá nuestras Categorías principales
+        </h1>
+      </div>
+      <CategoriesPanel />
+
+      <div className="mt-12 border-accent border-b-2 border-t-2 py-8">
+        <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
+          Los más vendidos.
+        </h1>
+      </div>
+      <ProductsCarrousel />
+      <ResizableDemo />
+
+      <div className="mt-12 border-accent  border-t-2 py-8">
+        <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
+          Encontrá las mejores marcas.
+        </h1>
+      </div>
+      <div className="flex justify-center gap-16 lg:gap-12 flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 mb-8 ">
+        <Image
+          src="/HomePageImages/intel.png"
+          alt="Intel"
+          width={160}
+          style={{ objectFit: "contain" }}
+          height={0}
+        />
+        <Image
+          src="/HomePageImages/amd.png"
+          alt="AMD"
+          style={{ objectFit: "contain" }}
+          width={160}
+          height={0}
+        />
+        <Image
+          src="/HomePageImages/nvidia.png"
+          alt="NVIDIA"
+          style={{ objectFit: "contain" }}
+          width={160}
+          height={0}
+        />
+        <Image
+          src="/HomePageImages/aorus.png"
+          alt="AORUS"
+          style={{ objectFit: "contain" }}
+          width={140}
+          height={0}
+        />
+        <Image
+          src="/HomePageImages/rog.png"
+          alt="ROG"
+          style={{ objectFit: "contain" }}
+          width={160}
+          height={0}
+        />
+        <Image
+          src="/HomePageImages/msi.png"
+          alt="MSI"
+          style={{ objectFit: "contain" }}
+          width={120}
+          height={0}
+        />
+      </div>
+      <MainCarrousel />
+      <div className="mt-12 border-accent  border-t-2 py-8">
+        <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
+          Contá con nosotros para lo que necesites.
+        </h1>
+      </div>
+
+      <div className="max-w   mx-auto py-10 px-6 text-center grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm border-b-2 border-accent">
+        <div>
+          <span className="text-3xl">🚚</span>
+          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+            Envíos a todo el país
+          </h3>
+          <p className="text-gray-500 dark:text-gray-400">
+            Rápido y seguro, desde nuestro depósito.
+          </p>
+        </div>
+        <div>
+          <span className="text-3xl">💳</span>
+          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+            12 cuotas sin interés
+          </h3>
+          <p className="text-gray-500 dark:text-gray-400">
+            Pagá como quieras, sin recargo.
+          </p>
+        </div>
+        <div>
+          <span className="text-3xl">🛠️</span>
+          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+            Armado profesional
+          </h3>
+          <p className="text-gray-500 dark:text-gray-400">
+            Asesoramiento para tu setup ideal.
+          </p>
+        </div>
+        <div>
+          <span className="text-3xl">📞</span>
+          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+            Atención personalizada
+          </h3>
+          <p className="text-gray-500 dark:text-gray-400">
+            Te respondemos en menos de 24hs.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

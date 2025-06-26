@@ -1,102 +1,35 @@
 import React from "react";
-import Image from "next/image";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "./ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
+import Link from "next/link";
 
 function Hero() {
   return (
-    <div className="relative w-screen rounded-none shadow-none">
-      <Carousel
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        plugins={[
-          Autoplay({
-            delay: 7000,
-          }),
-        ]}
-      >
-        <CarouselContent>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/amdryzen.jpeg"
-                alt="Hero Image 1"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/aorus.png"
-                alt="Hero Image 2"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/asus-rtx.jpeg"
-                alt="Hero Image 2"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/asusrog.jpeg"
-                alt="Hero Image 2"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/g923.png"
-                alt="Hero Image 2"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-          <CarouselItem>
-            <div className="relative w-full">
-              <Image
-                src="/HomePageImages/predator.jpeg"
-                alt="Hero Image 2"
-                width={1920}
-                height={0}
-                className="w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </CarouselItem>
-        </CarouselContent>
+    <section className="relative   w-full h-[70vh] flex items-center justify-start text-white bg-black">
+      {/* Fondo con imagen y gradiente */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent dark:from-black dark:via-black/60 dark:to-black/20" />
+        <img
+          src="/HomePageImages/white-banner.jpg"
+          alt="Hardware"
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
 
-        {/* Botones posicionados dentro del carrusel */}
-        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-300/50  dark:bg-black/50 " />
-        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-300/50 dark:bg-black/50  " />
-      </Carousel>
-    </div>
+      {/* Contenido sobre la imagen */}
+      <div className="relative z-10 px-10  md:px-20 max-w-xl space-y-4">
+        <h1 className="text-7xl ml-4 p-4 text-white font-light font-mono tracking-tight ">
+          TechStore
+        </h1>
+        <p className="text-lg md:text-xl text-gray-200 dark:text-gray-400">
+          Llevá tu equipo al siguiente nivel.
+        </p>
+        <Link
+          href="/productos"
+          className="inline-block mt-4 bg-green-600 hover:bg-green-700 hover:scale-105 hover:shadow-2xl text-white px-6 py-3 rounded-lg transition"
+        >
+          Ver todos los productos
+        </Link>
+      </div>
+    </section>
   );
 }
 

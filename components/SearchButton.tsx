@@ -12,7 +12,7 @@ export function SearchButton() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim() !== "") {
-      router.push(`/search/${encodeURIComponent(query.trim())}`);
+      router.push(`/search?${encodeURIComponent(query.trim())}`);
     }
   };
 

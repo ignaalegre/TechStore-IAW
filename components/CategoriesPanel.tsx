@@ -18,6 +18,11 @@ const categories = [
     image: "/HomepageImages/memoria-ram.jpg",
   },
   {
+    id: "motherboard",
+    name: "Placas Madre",
+    image: "/HomepageImages/mobo.jpg",
+  },
+  {
     id: "storage",
     name: "Almacenamiento",
     image: "/HomepageImages/almacenamiento.jpg",
@@ -54,7 +59,7 @@ export default function CategoriesPanel() {
   const others = categories.filter((cat) => !cat.featured);
 
   return (
-    <div className="bg-gray-200 dark:bg-gray-950 flex flex-col md:flex-row gap-4 p-4 border rounded-lg">
+    <div className="bg-gray-200 dark:bg-gray-950 flex flex-col md:flex-row gap-4 p-4 border rounded-lg ">
       {/* Categoría destacada */}
       {featured && (
         <div className=" w-full md:w-1/2 relative aspect-square rounded-3xl overflow-hidden hover:scale-102 transition-transform duration-300">
@@ -62,7 +67,7 @@ export default function CategoriesPanel() {
             src={featured.image}
             alt={featured.name}
             fill
-            className="object-cover"
+            className="object-cover items-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-black/60 hover:opacity-0 transition-opacity duration-300" />
           <div className="absolute bottom-0 bg-black/70 mb-6 w-full text-white text-center py-2 font-light font-mono text-xl z-10 ">
@@ -73,10 +78,11 @@ export default function CategoriesPanel() {
 
       {/* Otras categorías */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 flex-1 ">
-        {others.map((cat) => (
+        {others.map((cat, index) => (
           <div
             key={cat.id}
-            className="group relative aspect-square rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300"
+            className={`group relative aspect-square rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300
+ ${index === others.length - 1 ? " hidden lg:block lg:col-span-1 " : " "}`}
           >
             <Image
               src={cat.image}

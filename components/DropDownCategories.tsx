@@ -43,6 +43,7 @@ export function DropDownCategories() {
                 <DropdownMenuItem>Procesadores</DropdownMenuItem>
                 <DropdownMenuItem>Placas de Video</DropdownMenuItem>
                 <DropdownMenuItem>Memorias Ram</DropdownMenuItem>
+                <DropdownMenuItem>Placas Madre</DropdownMenuItem>
                 <DropdownMenuItem>Almacenamiento</DropdownMenuItem>
                 <DropdownMenuItem>Gabinetes</DropdownMenuItem>
                 <DropdownMenuItem>Fuentes</DropdownMenuItem>

@@ -1,0 +1,48 @@
+
+General:
+
+[ 🚫 ] Conectar BackEnd con FrontEnd
+
+FrontEnd:
+
+[ ✅ ] Navbars
+
+[ ✅ ] Página de Inicio
+
+[ 🚫 ] Pagina de Categorias
+
+[ 🚫 ] Página de producto
+
+[ 🚫 ] Pagina de Busqueda
+
+[ 🚫 ] Página de Login/Registro? (si vamos a usar clerk no hace falta esto)
+
+[ 🚫 ] Página de Mis Pedidos
+
+[ 🚫 ] Dashboard de Admin
+
+[ 🚫 ] Página de carrito
+
+[ 🚫 ] Página de ayuda? Si hay tiempo
+
+[ 🚫 ] Página 404
+
+
+BackEnd:
+
+[ 🚫 ] Usar alguna API de terceros
+
+[ 🚫 ] Publicar y editar productos
+
+[ 🚫 ] Search products por nombre
+
+[ 🚫 ] Recuperar productos por Categorias
+
+[ 🚫 ] Tener Pedidos en la BD vinculados a un estado y a un usuario
+
+[ ⌛️ ] MP
+
+
+
+
+

@@ -1,6 +1,6 @@
 // app/checkout/[orderId]/page.tsx
 
-import { notFound } from 'next/navigation';
+import { getOrderById } from '@/app/actions/getOrderById';
 
 type OrderItem = {
   id: number;
@@ -15,7 +15,7 @@ type OrderItem = {
 type Order = {
   id: number;
   status: string;
-  createdAt: string;
+  createdAt: Date;
   user: {
     email: string;
   };
@@ -25,22 +25,20 @@ type Order = {
 export default async function CheckoutPage({ params }: { params: Promise<{ orderId: string }> }) {
   const orderId = (await params).orderId;
 
-  const res = await fetch(`${process.env.BASE_URL}/api/order/${orderId}`, {
-    cache: 'no-store',
-  });
+  const result = await getOrderById(orderId);
 
-  if (res.status === 404) {
-    return (
-      <main className="max-w-3xl mx-auto p-6 text-center">
-        <h1 className="text-2xl font-bold text-red-600">Pedido no encontrado</h1>
-        <p className="mt-2 text-gray-600">
-          No pudimos encontrar un pedido con el ID #{orderId}.
-        </p>
-      </main>
-    );
-  }
+  if ('error' in result) {
+    if (result.status === 404) {
+      return (
+        <main className="max-w-3xl mx-auto p-6 text-center">
+          <h1 className="text-2xl font-bold text-red-600">Pedido no encontrado</h1>
+          <p className="mt-2 text-gray-600">
+            No pudimos encontrar un pedido con el ID #{orderId}.
+          </p>
+        </main>
+      );
+    }
 
-  if (!res.ok) {
     return (
       <main className="max-w-3xl mx-auto p-6 text-center">
         <h1 className="text-2xl font-bold text-red-600">Error</h1>
@@ -51,7 +49,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ order
     );
   }
 
-  const order: Order = await res.json();
+  const order: Order = result.data;
 
   return (
     <main className="max-w-3xl mx-auto p-6">

@@ -3,6 +3,7 @@
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { createOrderAndPreference } from '@/app/actions/createOrderAndPreference';
 
 export default function CheckoutPage() {
     const { cart } = useCart();
@@ -11,28 +12,25 @@ export default function CheckoutPage() {
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const handleCheckout = async () => {
-        const res = await fetch('/api/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                items: cart.map(item => ({
-                    id: item.id,
-                    title: item.name,
-                    unit_price: item.price,
-                    quantity: item.quantity,
-                    currency_id: 'ARS',
-                })),
-                userId: 1//Hardcodeado , se debe obtener de algun modulo de auth
-            }),
-        });
+        try {
+            const result = await createOrderAndPreference(1 /*Hardcodeado */, cart.map(item => ({
+                id: Number(item.id),
+                title: item.name,
+                unit_price: item.price,
+                quantity: item.quantity
+            })));
 
-        const data = await res.json();
-        if (data.init_point) {
-            window.location.href = data.init_point;
-        } else {
-            alert('No se pudo redirigir a Mercado Pago');
+            if ('error' in result) {
+                alert(result.error);
+                return;
+            }
+
+            window.location.href = result.init_point;
+        } catch (err) {
+            console.error('Error al iniciar el checkout:', err);
+            alert('Ocurrió un error al iniciar el checkout.');
         }
-    }
+    };
 
     useEffect(() => {
         if (cart.length === 0) {
@@ -68,7 +66,6 @@ export default function CheckoutPage() {
                 >
                     Pagar con Mercado Pago
                 </button>
-
             </div>
         </div>
     );

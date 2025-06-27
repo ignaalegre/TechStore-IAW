@@ -1,43 +1,48 @@
-// app/api/checkout/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { Preference } from 'mercadopago';
-import { mercadopago } from '@/lib/mercadopago';
-import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create/types';
+// app/actions/orderActions.ts
+'use server';
+
 import { db } from '@/lib/db';
+import { mercadopago } from '@/lib/mercadopago';
+import { Preference } from 'mercadopago';
+import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create/types';
 
-export async function POST(req: NextRequest) {
-    const body = await req.json();
+type CreateOrderItem = {
+    id: number;           // product ID
+    quantity: number;
+    title: string;
+    unit_price: number;
+};
 
-    const { items, userId } = body;
-
+export async function createOrderAndPreference(userId: number, items: CreateOrderItem[]) {
     try {
-
+        // 1. Crear orden en la base de datos
         const order = await db.order.create({
             data: {
                 status: 'CREATED',
-                userId: userId,
+                userId,
                 items: {
-                    create: items.map((item: any) => ({
+                    create: items.map((item) => ({
                         product: {
-                            connect: { id: Number(item.id) } // debe incluirse en el body
+                            connect: { id: item.id },
                         },
-                        quantity: item.quantity
-                    }))
-                }
+                        quantity: item.quantity,
+                    })),
+                },
             },
             include: {
-                items: true
-            }
+                items: true,
+            },
         });
 
-        // 2. Crear preferencia en Mercado Pago
+        // 2. Crear preferencia de Mercado Pago
         const preferenceArgs: PreferenceCreateData = {
             body: {
-                items: items.map((item: any) => ({
+                items: items.map((item) => ({
+                    id: String(item.id),
                     title: item.title,
                     unit_price: item.unit_price,
                     quantity: item.quantity,
-                    currency_id: 'ARS'
+                    currency_id: 'ARS',
                 })),
                 back_urls: {
                     success: 'https://www.google.com/',
@@ -46,21 +51,16 @@ export async function POST(req: NextRequest) {
                 },
                 auto_return: 'approved',
                 metadata: {
-                    orderId: order.id
-                },
-                notification_url: 'https://cr4fl21p-3000.brs.devtunnels.ms/api/mercadopago/payments'
-            }
+                    orderId: order.id,
+                }
+            },
         };
 
         const preference = await new Preference(mercadopago).create(preferenceArgs);
 
-        return NextResponse.json({ init_point: preference.init_point! });
+        return { init_point: preference.init_point!, orderId: order.id };
     } catch (error) {
         console.error('Error creando preferencia y orden:', error);
-        return NextResponse.json({ error: 'Error al generar la orden y la preferencia' }, { status: 500 });
+        return { error: 'Error al generar la orden y la preferencia', status: 500 };
     }
 }
-
-
-
-

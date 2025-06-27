@@ -8,18 +8,18 @@ import { db } from '@/lib/db';
 export async function POST(req: NextRequest) {
     const body = await req.json();
 
-    const { items } = body;
+    const { items, userId } = body;
 
     try {
-        
+
         const order = await db.order.create({
             data: {
                 status: 'CREATED',
-                userId: 1,
+                userId: userId,
                 items: {
                     create: items.map((item: any) => ({
                         product: {
-                            connect: { id: Number(item.id)} // debe incluirse en el body
+                            connect: { id: Number(item.id) } // debe incluirse en el body
                         },
                         quantity: item.quantity
                     }))
@@ -47,7 +47,8 @@ export async function POST(req: NextRequest) {
                 auto_return: 'approved',
                 metadata: {
                     orderId: order.id
-                }
+                },
+                notification_url: 'https://cr4fl21p-3000.brs.devtunnels.ms/api/mercadopago/payments'
             }
         };
 

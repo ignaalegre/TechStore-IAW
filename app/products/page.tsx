@@ -1,36 +1,21 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Product } from '@/lib/products';
+import { getAllProducts } from '@/app/actions/getAllProducts';
+import { Product } from '@prisma/client';
 
-export default function ProductsPage() {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(true);
+export default async function ProductsPage() {
+    const result = await getAllProducts();
 
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const res = await fetch('/api/products');
-                const data = await res.json();
-                setProducts(data);
-            } catch (err) {
-                console.error('Error fetching products:', err);
-            } finally {
-                setLoading(false);
-            }
-        };
+    if ('error' in result) {
+        return <div className="p-8">Error: {result.error}</div>;
+    }
 
-        fetchProducts();
-    }, []);
-
-    if (loading) return <div className="p-8">Cargando productos...</div>;
+    const products = result.data;
 
     return (
         <div className="p-8">
             <h1 className="text-3xl font-bold mb-6">Nuestros Productos</h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                {products.map((product) => (
+                {products.map((product: Product) => (
                     <div
                         key={product.id}
                         className="border rounded-lg p-4 shadow hover:shadow-lg transition"

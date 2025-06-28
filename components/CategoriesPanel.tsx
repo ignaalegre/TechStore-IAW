@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { categories } from "@/lib/categories";
 
@@ -11,16 +12,18 @@ export default function CategoriesPanel() {
       {/* Categoría destacada */}
       {featured && (
         <div className=" w-full md:w-1/2 relative aspect-square rounded-3xl overflow-hidden hover:scale-102 transition-transform duration-300">
-          <Image
-            src={featured.image}
-            alt={featured.name}
-            fill
-            className="object-cover items-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-black/60 hover:opacity-0 transition-opacity duration-300" />
-          <div className="absolute bottom-0 bg-black/70 mb-6 w-full text-white text-center py-2 font-light font-mono text-xl z-10 ">
-            {featured.name}
-          </div>
+          <Link href={`/category?c=${featured.slug}&page=1`}>
+            <Image
+              src={featured.image}
+              alt={featured.name}
+              fill
+              className="object-cover items-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-black/60 hover:opacity-0 transition-opacity duration-300" />
+            <div className="absolute bottom-0 bg-black/70 mb-6 w-full text-white text-center py-2 font-light font-mono text-xl z-10 ">
+              {featured.name}
+            </div>
+          </Link>
         </div>
       )}
 
@@ -32,16 +35,18 @@ export default function CategoriesPanel() {
             className={`group relative aspect-square rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300
  ${index === others.length - 1 ? " hidden lg:block lg:col-span-1 " : " "}`}
           >
-            <Image
-              src={cat.image}
-              alt={cat.name}
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-black/60 transition-opacity duration-300 group-hover:opacity-0" />
-            <div className="absolute bottom-0 mb-6 bg-black/70  w-full text-white font-light font-mono text-md lg:text-xl text-center py-1  z-10">
-              {cat.name}
-            </div>
+            <Link href={`/category?c=${cat.slug}&page=1`}>
+              <Image
+                src={cat.image}
+                alt={cat.name}
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-black/60 transition-opacity duration-300 group-hover:opacity-0" />
+              <div className="absolute bottom-0 mb-6 bg-black/70  w-full text-white font-light font-mono text-md lg:text-xl text-center py-1  z-10">
+                {cat.name}
+              </div>
+            </Link>
           </div>
         ))}
       </div>

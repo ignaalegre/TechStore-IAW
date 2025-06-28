@@ -19,6 +19,7 @@ export function Header() {
         opts={{
           align: "start",
           loop: true,
+          watchDrag: false,
         }}
         plugins={[plugin.current]}
         orientation="horizontal"

@@ -59,7 +59,7 @@ export default function CategoriesPanel() {
   const others = categories.filter((cat) => !cat.featured);
 
   return (
-    <div className="bg-gray-200 dark:bg-gray-950 flex flex-col md:flex-row gap-4 p-4 border rounded-lg ">
+    <div className=" flex flex-col md:flex-row gap-4 p-4  rounded-lg ">
       {/* Categoría destacada */}
       {featured && (
         <div className=" w-full md:w-1/2 relative aspect-square rounded-3xl overflow-hidden hover:scale-102 transition-transform duration-300">

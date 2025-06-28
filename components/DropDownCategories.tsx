@@ -32,7 +32,9 @@ export function DropDownCategories() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 text-muted-foreground" align="start">
         <DropdownMenuGroup>
-          <DropdownMenuItem>Ver todos</DropdownMenuItem>
+          <Link href="/products?page=1" className=" no-underline text-inherit">
+            <DropdownMenuItem>Ver todos</DropdownMenuItem>
+          </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

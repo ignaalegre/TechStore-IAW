@@ -8,39 +8,58 @@ import { ProductsCarrousel } from "@/components/ProductsCarrousel";
 import CategoriesPanel from "@/components/CategoriesPanel";
 import Hero from "@/components/Hero";
 import { ResizableDemo } from "@/components/ResizableDemo";
+import { products as productsMock } from "@/lib/products"; // Assuming you have a local products file
 
 export default function HomePage() {
+  const products = productsMock;
   return (
-    <div className=" flex-col text-center bg-gradient-to-b from-gray-100/30 to-gray-200/30 dark:from-gray-800/30 dark:to-gray-900/30 min-h-screen">
-      <div className="w-full  mx-auto "></div>
+    <div className="flex justify-center items-center flex-col max-w   text-center bg-gradient-to-b   min-h-screen">
       <Hero />
-      <div className=" mt-8 border-accent border-b-2 border-t-2 py-8">
+
+      <div className=" w-full mt-8 max-w-7xl border-accent border-b-2 border-t-2 py-8   ">
         <h1 className="font-light font-mono text-4xl text-gray-600 dark:text-gray-400">
           Productos Destacados
         </h1>
       </div>
-      <ProductsCarrousel />
+
+      <div className="max-w-9/12 w-full">
+        <ProductsCarrousel products={products} />
+      </div>
+
       <MainCarrousel />
-      <div className="mt-12 border-accent border-b-2 border-t-2 py-8">
+
+      <div className="w-full mt-8 max-w-7xl mt-12 border-accent border-b-2 border-t-2 py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Explorá nuestras Categorías principales
         </h1>
       </div>
-      <CategoriesPanel />
 
-      <div className="mt-12 border-accent border-b-2 border-t-2 py-8">
+      <div className="max-w-7xl w-full">
+        <CategoriesPanel />
+      </div>
+
+      <div className="w-full max-w-7xl mt-12 border-accent border-b-2 border-t-2 py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Los más vendidos.
         </h1>
       </div>
-      <ProductsCarrousel />
-      <ResizableDemo />
 
-      <div className="mt-2 border-accent  border-t-2  py-8">
+      <div className="w-full flex justify-center  dark:bg-gray-950 ">
+        <div className="max-w-9/12 w-full">
+          <ProductsCarrousel products={products} />
+        </div>
+      </div>
+
+      <div className="max-w-7xl w-full ">
+        <ResizableDemo />
+      </div>
+
+      <div className="w-full max-w-7xl mt-2 border-accent  border-t-2  py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Encontrá las mejores marcas.
         </h1>
       </div>
+
       <div className="flex justify-center mb-8 gap-16 lg:gap-12   border-b-2  flex-wrap dark:invert dark:brightness-125 dark:contrast-150 mt-8 ">
         <Image
           src="/HomePageImages/intel.png"
@@ -85,14 +104,16 @@ export default function HomePage() {
           height={0}
         />
       </div>
+
       <MainCarrousel />
-      <div className=" mt-2 border-accent  border-t-2 py-8">
+
+      <div className=" w-full max-w-7xl mt-2 border-accent  border-t-2 py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Contá con nosotros para lo que necesites.
         </h1>
       </div>
 
-      <div className="max-w   mx-auto py-10 px-6 text-center grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm border-b-2 border-accent">
+      <div className="w-full max-w-7xl mb-4 mx-auto py-10 px-6 text-center grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm border-b-2 border-accent">
         <div>
           <span className="text-3xl">🚚</span>
           <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">

@@ -1,10 +1,12 @@
 // app/actions/orderActions.ts
 'use server';
 
+import { authOptions } from '@/lib/authOptions';
 import { db } from '@/lib/db';
 import { mercadopago } from '@/lib/mercadopago';
 import { Preference } from 'mercadopago';
 import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create/types';
+import { getServerSession } from 'next-auth';
 
 type CreateOrderItem = {
     id: number;           // product ID
@@ -13,7 +15,15 @@ type CreateOrderItem = {
     unit_price: number;
 };
 
-export async function createOrderAndPreference(userId: number, items: CreateOrderItem[]) {
+export async function createOrderAndPreference(items: CreateOrderItem[]) {
+    const session = await getServerSession(authOptions);
+
+    if (!session) {
+        throw new Error('Unauthorized');
+    }
+
+    const userId = session.user.id;
+
     try {
         // 1. Crear orden en la base de datos
         const order = await db.order.create({
@@ -45,9 +55,9 @@ export async function createOrderAndPreference(userId: number, items: CreateOrde
                     currency_id: 'ARS',
                 })),
                 back_urls: {
-                    success: 'https://www.google.com/',
-                    failure: 'https://www.google.com/',
-                    pending: 'https://www.google.com/',
+                    success: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
+                    failure: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
+                    pending: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
                 },
                 auto_return: 'approved',
                 metadata: {

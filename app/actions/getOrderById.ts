@@ -1,9 +1,16 @@
 'use server';
 
+import { authOptions } from '@/lib/authOptions';
 import { db } from '@/lib/db';
+import { getServerSession } from 'next-auth';
 
 export async function getOrderById(id: string) {
     const orderId = parseInt(id, 10);
+    const session = await getServerSession(authOptions);
+
+    if (!session) {
+        return { error: 'No autorizado', status: 401 };
+    }
 
     if (isNaN(orderId)) {
         return { error: 'ID inválido', status: 400 };
@@ -29,6 +36,10 @@ export async function getOrderById(id: string) {
 
         if (!order) {
             return { error: 'Orden no encontrada', status: 404 };
+        }
+
+        if (session.user.id != order.userId && session.user.role != 'ADMIN') {
+            return { error: 'Prohibido', status: 403 };
         }
 
         return { data: order };

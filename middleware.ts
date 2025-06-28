@@ -19,5 +19,5 @@ export default withAuth(
 
 // Solo aplicar middleware en rutas protegidas y de autenticación
 export const config = {
-  matcher: ['/cart', '/checkout'],
+  matcher: ['/cart', '/checkout', '/orders/:path*'],
 };

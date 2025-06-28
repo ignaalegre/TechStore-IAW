@@ -1,5 +1,4 @@
 import crypto from 'crypto';
-import { NextRequest } from 'next/server';
 
 export async function verifySignature(xSignature: String, xRequestId: String, body: any): Promise<boolean> {
     const parts = xSignature.split(',');

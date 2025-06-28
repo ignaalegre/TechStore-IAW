@@ -130,7 +130,7 @@ function MobileNavbar() {
                   className="flex items-center gap-3 justify-start text-muted-foreground text-lg font-light font-mono"
                   asChild
                 >
-                  <Link href="/pedidos">
+                  <Link href={`/orders/client/${session.user.id}`}>
                     <HomeIcon className="w-4 h-4" />
                     Mis Pedidos
                   </Link>

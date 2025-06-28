@@ -24,10 +24,11 @@ import {
 import { Product } from "@/lib/products";
 import { ComboBoxProvincias } from "@/components/ComboBoxProvincias";
 import ShippingCost from "@/components/ShippingCost";
+import { useCart } from '@/context/CartContext';
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
-
+  const { addToCart } = useCart();
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
     if (
@@ -183,6 +184,13 @@ export default function ProductPage({ product }: { product: Product }) {
               size="lg"
               className="w-full mt-8"
               disabled={product.stock === 0}
+              onClick={() => addToCart(
+                {
+                  id: String(product.id),
+                  name: product.name,
+                  price: product.price,
+                  quantity
+                })}
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
               Agregar al carrito

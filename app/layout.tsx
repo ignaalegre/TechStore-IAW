@@ -7,13 +7,14 @@ import Header from "@/components/Header";
 import { Toaster } from "react-hot-toast";
 import { getServerSession } from "next-auth";
 import SessionProvider from "@/lib/SessionProvider";
+import { authOptions } from "@/lib/authOptions";
 
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession();
+  const session = await getServerSession(authOptions);
 
   return (
     <html lang="es" suppressHydrationWarning>

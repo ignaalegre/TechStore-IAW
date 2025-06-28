@@ -14,7 +14,7 @@ export default function CheckoutPage() {
 
     const handleCheckout = async () => {
         try {
-            const result = await createOrderAndPreference(session!!.user.id, cart.map(item => ({
+            const result = await createOrderAndPreference(cart.map(item => ({
                 id: Number(item.id),
                 title: item.name,
                 unit_price: item.price,

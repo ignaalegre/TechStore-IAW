@@ -1,13 +1,18 @@
-import { getProductById } from '@/app/actions/getProductById';
-import { notFound } from 'next/navigation';
-import ProductDetailClient from './ProductDetailClient';
+import { getProductById } from "@/app/actions/getProductById";
+import { notFound } from "next/navigation";
+import ProductDetailClient from "./ProductDetailClient";
+import { products } from "@/lib/products";
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
-    const result = await getProductById((await params).id);
-
-    if ('error' in result) {
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const result = await getProductById((await params).id);
+  const productResult = products[parseInt((await params).id, 10)]; //Hardcoded for demo purposes
+  /*if ('error' in result) {
         return notFound(); // Muestra automáticamente la página 404
-    }
+    }*/
 
-    return <ProductDetailClient product={result.data} />;
+  return <ProductDetailClient product={productResult} />;
 }

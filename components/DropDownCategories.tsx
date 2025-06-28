@@ -42,17 +42,68 @@ export function DropDownCategories() {
             <DropdownMenuSubTrigger>Categorias</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent className="text-muted-foreground">
-                <DropdownMenuItem>Procesadores</DropdownMenuItem>
-                <DropdownMenuItem>Placas de Video</DropdownMenuItem>
-                <DropdownMenuItem>Memorias Ram</DropdownMenuItem>
-                <DropdownMenuItem>Placas Madre</DropdownMenuItem>
-                <DropdownMenuItem>Almacenamiento</DropdownMenuItem>
-                <DropdownMenuItem>Gabinetes</DropdownMenuItem>
-                <DropdownMenuItem>Fuentes</DropdownMenuItem>
-                <DropdownMenuItem>Monitores</DropdownMenuItem>
-                <DropdownMenuItem>Perifericos</DropdownMenuItem>
-                <DropdownMenuItem>Refrigeración</DropdownMenuItem>
-                <DropdownMenuItem>Otros...</DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link
+                    href="/category?c=procesadores&page=1"
+                    className=" no-underline text-inherit"
+                  >
+                    Procesadores
+                  </Link>
+                </DropdownMenuItem>
+                <Link
+                  href="/category?c=placas-de-video&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Placas de Video</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=memorias-ram&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Memorias Ram</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=placas-madre&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Placas Madre</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=almacenamiento&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Almacenamiento</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=gabinetes&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Gabinetes</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=fuentes&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Fuentes</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=monitores&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Monitores</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=perifericos&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Perifericos</DropdownMenuItem>
+                </Link>
+                <Link
+                  href="/category?c=refrigeracion&page=1"
+                  className="no-underline text-inherit"
+                >
+                  <DropdownMenuItem>Refrigeración</DropdownMenuItem>
+                </Link>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
           </DropdownMenuSub>

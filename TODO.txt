@@ -9,11 +9,13 @@ FrontEnd:
 
 [ ✅ ] Página de Inicio
 
-[ 🚫 ] Pagina de Categorias
+[ ✅ ] Página de Todos los productos
 
-[ 🚫 ] Página de producto
+[ ✅ ] Pagina de Categorias
 
-[ 🚫 ] Pagina de Busqueda
+[ ✅ ] Página de producto
+
+[ ✅ ] Pagina de Busqueda
 
 [ 🚫 ] Página de Login/Registro? (si vamos a usar clerk no hace falta esto)
 
@@ -34,9 +36,11 @@ BackEnd:
 
 [ 🚫 ] Publicar y editar productos
 
-[ 🚫 ] Search products por nombre
+[ 🚫 ] Search products por nombre, que se pueda ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
 
-[ 🚫 ] Recuperar productos por Categorias
+[ 🚫 ] Recuperar productos por Categorias que se pueda ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
+
+[ 🚫 ] Recuperar todos los productos por Categorias que se  ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
 
 [ 🚫 ] Tener Pedidos en la BD vinculados a un estado y a un usuario
 

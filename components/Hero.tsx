@@ -23,8 +23,8 @@ function Hero() {
           Llevá tu equipo al siguiente nivel.
         </p>
         <Link
-          href="/productos"
-          className="inline-block mt-4 bg-green-600 hover:bg-green-700 hover:scale-105 hover:shadow-2xl text-white px-6 py-3 rounded-lg transition"
+          href="/products?page=1"
+          className="inline-block mt-4 no-underline bg-green-600 hover:bg-green-700 hover:scale-105 hover:shadow-2xl text-white px-6 py-3 rounded-lg transition"
         >
           Ver todos los productos
         </Link>

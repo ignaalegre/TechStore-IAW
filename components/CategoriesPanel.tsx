@@ -1,58 +1,6 @@
 import Image from "next/image";
 
-const categories = [
-  {
-    id: "cpu",
-    name: "Procesadores",
-    image: "/HomePageImages/procesadores.avif",
-    featured: true,
-  },
-  {
-    id: "gpu",
-    name: "Placas de Video",
-    image: "/HomepageImages/placas-video.webp",
-  },
-  {
-    id: "ram",
-    name: "Memorias RAM",
-    image: "/HomepageImages/memoria-ram.jpg",
-  },
-  {
-    id: "motherboard",
-    name: "Placas Madre",
-    image: "/HomepageImages/mobo.jpg",
-  },
-  {
-    id: "storage",
-    name: "Almacenamiento",
-    image: "/HomepageImages/almacenamiento.jpg",
-  },
-  {
-    id: "monitors",
-    name: "Monitores",
-    image: "/HomepageImages/monitor.jpeg",
-  },
-  {
-    id: "peripherals",
-    name: "Periféricos",
-    image: "/HomepageImages/perifericos.jpg",
-  },
-  {
-    id: "cases",
-    name: "Gabinetes",
-    image: "/HomepageImages/gabinete.jpg",
-  },
-  {
-    id: "psu",
-    name: "Fuentes",
-    image: "/HomepageImages/fuente.jpg",
-  },
-  {
-    id: "refrigeration",
-    name: "Refrigeración",
-    image: "/HomepageImages/refrigeracion.avif",
-  },
-];
+import { categories } from "@/lib/categories";
 
 export default function CategoriesPanel() {
   const featured = categories.find((cat) => cat.featured);

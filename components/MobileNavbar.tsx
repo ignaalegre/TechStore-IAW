@@ -50,7 +50,7 @@ function MobileNavbar({ user }: Props) {
     };
   };
   return (
-    <div className="flex md:hidden items-center space-x-2">
+    <div className="flex md:hidden items-center space-x-2 ">
       <ModeToggle />
 
       <Sheet open={showMobileMenu} onOpenChange={setShowMobileMenu}>
@@ -59,7 +59,7 @@ function MobileNavbar({ user }: Props) {
             <MenuIcon className="h-5 w-5" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="right" className="w-[300px] ">
+        <SheetContent side="right" className=" w-[300px]  ">
           <SheetHeader>
             <SheetTitle className="text-muted-foreground text-2xl text-center font-mono">
               TechStore
@@ -80,58 +80,64 @@ function MobileNavbar({ user }: Props) {
               {showCategories && (
                 <div className="ml-8 mt-2 flex flex-col gap-4">
                   <Link
-                    href="/categoria?procesadores"
+                    href="/category?c=procesadores&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Procesadores
                   </Link>
                   <Link
-                    href="/categoria?gpus"
+                    href="/category?c=placas-de-video&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Placas de Video
                   </Link>
                   <Link
-                    href="/categoria?ram"
+                    href="/category?c=memorias-ram&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Memorias Ram
                   </Link>
                   <Link
-                    href="/categoria?motherboard"
+                    href="/category?c=placas-madre&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Placas Madre
                   </Link>
                   <Link
-                    href="/categoria?almacenamiento"
+                    href="/category?c=almacenamiento&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Almacenamiento
                   </Link>
                   <Link
-                    href="/categoria?monitores"
+                    href="/category?c=monitores&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Monitores
                   </Link>
                   <Link
-                    href="/categoria?perifericos"
+                    href="/category?c=perifericos&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Perifericos
                   </Link>
                   <Link
-                    href="/categoria?gabinetes"
+                    href="/category?c=gabinetes&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Gabinetes
                   </Link>
                   <Link
-                    href="/categoria?refrigeracion"
+                    href="/category?c=refrigeracion&page=1"
                     className="text-sm text-muted-foreground hover:underline"
                   >
                     Refrigeración
+                  </Link>
+                  <Link
+                    href="/products?page=1"
+                    className="text-sm text-muted-foreground hover:underline"
+                  >
+                    Ver todos
                   </Link>
                 </div>
               )}

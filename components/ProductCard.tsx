@@ -1,16 +1,21 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, Truck } from "lucide-react";
+import { InfoIcon, ShoppingCart, Truck } from "lucide-react";
 import { Product } from "@/lib/products";
+import { useRouter } from "next/navigation";
 
 const PRECIO_ENVIO_GRATIS = 100;
 
 export function ProductCard({ product }: { product: Product }) {
+  const router = useRouter();
+  const handleProductClick = () => {
+    router.push(`/products/${product.id - 1}`);
+  };
   return (
     <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent  max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200  shadow-md dark:bg-gray-900 dark:border-gray-800 hover:transform hover:scale-102 transition-transform duration-300">
       <div className="relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl">
         <Image
-          src={product.image}
+          src={product.image[0]}
           alt={product.name}
           fill
           className="object-cover hover:scale-105 transition-transform "
@@ -47,9 +52,16 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <Button className="flex items-center justify-center rounded-md bg-slate-800 dark:bg-slate-600 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-300 w-full">
+        <Button className="flex items-center justify-center font-mono rounded-md bg-green-600  hover:bg-green-500 px-5 py-2.5 text-center text-sm font-medium text-white w-full hover:scale-105 transition-transform duration-300">
           <ShoppingCart className="mr-2 h-5 w-5" />
           Agregar al carrito
+        </Button>
+        <Button
+          className="flex items-center  mt-2 justify-center  font-mono rounded-md bg-slate-800 dark:bg-slate-600 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-500  w-full hover:scale-105 transition-transform duration-300"
+          onClick={handleProductClick}
+        >
+          <InfoIcon className="mr-2 h-5 w-5" />
+          Más detalles
         </Button>
       </div>
     </div>

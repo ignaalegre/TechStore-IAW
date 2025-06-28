@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/Header";
+import { Toaster } from "react-hot-toast";
 
 export default function RootLayout({
   children,
@@ -14,6 +15,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <body>
         <Header />
+        <Toaster />
 
         <ThemeProvider
           attribute="class"

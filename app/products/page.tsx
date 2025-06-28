@@ -37,11 +37,11 @@ export default function ProductsPage() {
   const products = result.data;
   */
   const searchParams = useSearchParams();
-  const pagesNumber = 5; // Número total de páginas,  hardcodeado
+  const pagesNumber = 5; // Número total de páginas,  hardcodeado deberia llegar x la API
   const pageParam = searchParams.get("page");
   const page = pageParam ? parseInt(pageParam, 10) : 1;
   const [activePage, setActivePage] = useState(page);
-  const products = productsMock;
+  const products = productsMock; // Hardcodeados, deberian llegar x la API
   const [selectedSort, setSelectedSort] = useState("name"); // valor por defecto
 
   return (

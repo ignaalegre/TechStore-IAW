@@ -16,6 +16,8 @@ export type Product = {
 
 };
 
+
+
 //Datos hardcodeados de productos para pruebas.
 export const products: Product[] = [
     {
@@ -107,3 +109,4 @@ export const products: Product[] = [
         
     },
 ];
+

@@ -17,7 +17,7 @@ function DesktopNavbar() {
       {session ? (
         <>
           <Button variant="ghost" className="flex items-center gap-2" asChild>
-            <Link href={`/orders/client/${session.user.id}`}>
+            <Link href="/orders">
               <HomeIcon className="w-4 h-4 text-muted-foreground" />
               <span className="hidden lg:inline text-muted-foreground">
                 Mis Pedidos
@@ -25,7 +25,7 @@ function DesktopNavbar() {
             </Link>
           </Button>
           <CartClientPart />
-          <Button variant="ghost" className="flex items-center gap-2" onClick={() => signOut({ callbackUrl: '/' })}>
+          <Button onClick={() => signOut({ callbackUrl: "/" })}>
             <LogOutIcon className="w-4 h-4 text-muted-foreground" />
           </Button>
         </>

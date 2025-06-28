@@ -1,6 +1,6 @@
 import { getProductById } from "@/app/actions/getProductById";
 import { notFound } from "next/navigation";
-import ProductDetailClient from "./ProductDetailClient";
+import ProductDetailClient from "../../../components/productPage/ProductDetailClient";
 import { products } from "@/lib/products";
 
 export default async function ProductDetailPage({

@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   Truck,
 } from "lucide-react";
+import AccordionProduct from "@/components/productPage/AccordionProduct";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,9 +23,9 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Product } from "@/lib/products";
-import { ComboBoxProvincias } from "@/components/ComboBoxProvincias";
-import ShippingCost from "@/components/ShippingCost";
-import { useCart } from '@/context/CartContext';
+import { ComboBoxProvincias } from "@/components/productPage/ComboBoxProvincias";
+import ShippingCost from "@/components/productPage/ShippingCost";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -184,13 +185,14 @@ export default function ProductPage({ product }: { product: Product }) {
               size="lg"
               className="w-full mt-8"
               disabled={product.stock === 0}
-              onClick={() => addToCart(
-                {
+              onClick={() =>
+                addToCart({
                   id: String(product.id),
                   name: product.name,
                   price: product.price,
-                  quantity
-                })}
+                  quantity,
+                })
+              }
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
               Agregar al carrito
@@ -201,17 +203,9 @@ export default function ProductPage({ product }: { product: Product }) {
 
       {/* Long Descrition and Details section */}
       <div className="mt-12 max-w-6xl mx-auto px-4">
-        <h2 className="text-2xl font-light text-muted-foreground font-mono mb-4">
-          Descripción del Producto
-        </h2>
-        <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-          {product.longDescription ||
-            "No hay descripción larga disponible para este producto."}
-        </p>
-
         {/* Additional Details */}
         <div className="mt-6 space-y-4">
-          <h3 className="text-xl font-light text-muted-foreground font-mono">
+          <h3 className="text-lg font-light text-muted-foreground font-mono">
             Detalles Adicionales
           </h3>
           <ul className="list-disc pl-5 text-gray-600 dark:text-gray-400 gap-2">
@@ -220,6 +214,7 @@ export default function ProductPage({ product }: { product: Product }) {
             <li>Categoría: {product.categoryId}</li>
           </ul>
         </div>
+        <AccordionProduct productDescription={product.longDescription} />
       </div>
     </div>
   );

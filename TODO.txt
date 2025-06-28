@@ -25,6 +25,8 @@ FrontEnd:
 
 [ 🚫 ] Página de carrito
 
+[ 🚫 ] Página de Checkout
+
 [ 🚫 ] Página de ayuda? Si hay tiempo
 
 [ 🚫 ] Página 404

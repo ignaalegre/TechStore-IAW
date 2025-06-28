@@ -130,7 +130,7 @@ function MobileNavbar() {
                   className="flex items-center gap-3 justify-start text-muted-foreground text-lg font-light font-mono"
                   asChild
                 >
-                  <Link href={`/orders/client/${session.user.id}`}>
+                  <Link href="/orders">
                     <HomeIcon className="w-4 h-4" />
                     Mis Pedidos
                   </Link>
@@ -141,7 +141,7 @@ function MobileNavbar() {
                 <Button
                   variant="ghost"
                   className="flex items-center gap-3 justify-start w-full text-muted-foreground text-lg font-light font-mono"
-                  onClick={() => signOut({ callbackUrl: '/' })}
+                  onClick={() => signOut({ callbackUrl: "/" })}
                 >
                   <LogOutIcon className="w-4 h-4" />
                   Cerrar Sesíon

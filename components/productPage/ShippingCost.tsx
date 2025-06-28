@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Truck, SearchCheckIcon } from "lucide-react";
-import { ComboBoxProvincias } from "@/components/ComboBoxProvincias";
+import { ComboBoxProvincias } from "@/components/productPage/ComboBoxProvincias";
 import { toast } from "react-hot-toast";
 
 function ShippingCost() {

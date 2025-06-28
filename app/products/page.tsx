@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { useState } from "react";
 import { AArrowDown, ChevronDown, ChevronUp } from "lucide-react";
-import { ResizableDemo } from "@/components/ResizableDemo";
+import { ResizableDemo } from "@/components/ResizableBanner";
 import {
   Pagination,
   PaginationContent,

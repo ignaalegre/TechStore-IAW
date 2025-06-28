@@ -3,11 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import MainCarrousel from "@/components/MainCarrousel";
-import { ProductCard } from "@/components/ProductCard";
-import { ProductsCarrousel } from "@/components/ProductsCarrousel";
-import CategoriesPanel from "@/components/CategoriesPanel";
-import Hero from "@/components/Hero";
-import { ResizableDemo } from "@/components/ResizableDemo";
+import { ProductsCarrousel } from "@/components/homePage/ProductsCarrousel";
+import CategoriesPanel from "@/components/homePage/CategoriesPanel";
+import Hero from "@/components/homePage/Hero";
+import { ResizableDemo } from "@/components/ResizableBanner";
 import { products as productsMock } from "@/lib/products"; // Assuming you have a local products file
 
 export default function HomePage() {

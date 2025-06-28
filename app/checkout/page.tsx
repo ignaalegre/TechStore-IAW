@@ -4,8 +4,9 @@ import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { createOrderAndPreference } from '@/app/actions/createOrderAndPreference';
-
+import { useSession } from 'next-auth/react';
 export default function CheckoutPage() {
+    const { data: session } = useSession();
     const { cart } = useCart();
     const router = useRouter();
 
@@ -13,7 +14,7 @@ export default function CheckoutPage() {
 
     const handleCheckout = async () => {
         try {
-            const result = await createOrderAndPreference(1 /*Hardcodeado */, cart.map(item => ({
+            const result = await createOrderAndPreference(session!!.user.id, cart.map(item => ({
                 id: Number(item.id),
                 title: item.name,
                 unit_price: item.price,

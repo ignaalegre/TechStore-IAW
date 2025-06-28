@@ -1,27 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { withAuth } from 'next-auth/middleware';
+import { NextResponse } from 'next/server';
 
-export function middleware(req: NextRequest) {
-  const token = req.cookies.get('token')?.value;
-  const path = req.nextUrl.pathname;
+export default withAuth(
+  function middleware(req) {
+    const role = req.nextauth.token?.role;
 
-  const isAuth = !!token;
-  const isProtectedRoute = path.startsWith('/cart');
-  const isPublicRoute = ['/login', '/register'].includes(path);
-
-  // No está logueado e intenta entrar a /cart
-  if (!isAuth && isProtectedRoute) {
-    return NextResponse.redirect(new URL('/login', req.url));
+    // Rutas protegidas por rol
+    if (req.nextUrl.pathname.startsWith('/admin') && role !== 'ADMIN') {
+      return NextResponse.redirect(new URL('/unauthorized', req.url));
+    }
+  },
+  {
+    callbacks: {
+      authorized: ({ token }) => !!token, // Sólo deja pasar si está logueado
+    },
   }
-
-  // Ya está logueado e intenta entrar a /login o /register
-  if (isAuth && isPublicRoute) {
-    return NextResponse.redirect(new URL('/', req.url));
-  }
-
-  return NextResponse.next();
-}
+);
 
 // Solo aplicar middleware en rutas protegidas y de autenticación
 export const config = {
-  matcher: ['/cart', '/login', '/register'],
+  matcher: ['/cart', '/checkout'],
 };

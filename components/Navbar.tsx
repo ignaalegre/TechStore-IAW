@@ -1,11 +1,8 @@
-import React from "react";
 import Link from "next/link";
-import { getUserFromCookie } from "@/lib/getUserFromCookie";
 import DesktopNavbar from "./DesktopNavbar";
 import MobileNavbar from "./MobileNavbar";
 
 async function Navbar() {
-  const user = await getUserFromCookie();
   return (
     <nav className="sticky top-0 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,8 +15,8 @@ async function Navbar() {
               TechStore
             </Link>
           </div>
-          <DesktopNavbar user={user} />
-          <MobileNavbar user={user} />
+          <DesktopNavbar />
+          <MobileNavbar />
         </div>
       </div>
     </nav>

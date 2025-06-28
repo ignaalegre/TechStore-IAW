@@ -4,29 +4,35 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/Header";
+import { getServerSession } from "next-auth";
+import SessionProvider from '@/lib/SessionProvider'
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await getServerSession();
+
   return (
     <html lang="es" suppressHydrationWarning>
       <body>
-        <Header />
+        <SessionProvider session={session}>
+          <Header />
 
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <CartProvider>
-            <Navbar />
-            <main className="">{children}</main>
-            <Footer />
-          </CartProvider>
-        </ThemeProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <CartProvider>
+              <Navbar />
+              <main className="">{children}</main>
+              <Footer />
+            </CartProvider>
+          </ThemeProvider>
+        </SessionProvider>
       </body>
     </html>
   );

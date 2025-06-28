@@ -1,7 +1,7 @@
 'use client';
 
 import { useCart } from '@/context/CartContext';
-import { Product } from '@/lib/products';
+import { Product } from '@prisma/client';
 
 export default function ProductDetailClient({ product }: { product: Product }) {
     const { addToCart } = useCart();

@@ -6,35 +6,15 @@ import ModeToggle from "@/components/ModeToggle";
 import { CartClientPart } from "@/components/CartClientPart";
 import DropDownCategories from "./DropDownCategories";
 import { SearchButton } from "./SearchButton";
-interface Props {
-  user: { id: number; email: string } | null;
-}
+import { signOut, useSession } from "next-auth/react";
 
-function DesktopNavbar({ user }: Props) {
-  const handleLogOut = () => {
-    return async () => {
-      try {
-        const response = await fetch("/api/auth/logout", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (response.ok) {
-          window.location.href = "/";
-        } else {
-          console.error("Logout failed");
-        }
-      } catch (error) {
-        console.error("Error during logout:", error);
-      }
-    };
-  };
+function DesktopNavbar() {
+  const { data: session } = useSession();
   return (
     <div className="hidden md:flex items-center space-x-4">
       <SearchButton />
       <DropDownCategories />
-      {user ? (
+      {session ? (
         <>
           <Button variant="ghost" className="flex items-center gap-2" asChild>
             <Link href="/pedidos">
@@ -45,11 +25,7 @@ function DesktopNavbar({ user }: Props) {
             </Link>
           </Button>
           <CartClientPart />
-          <Button
-            variant="ghost"
-            className="flex items-center gap-2"
-            onClick={handleLogOut()}
-          >
+          <Button onClick={() => signOut({ callbackUrl: '/' })}>
             <LogOutIcon className="w-4 h-4 text-muted-foreground" />
           </Button>
         </>

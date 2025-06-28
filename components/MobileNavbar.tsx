@@ -23,32 +23,12 @@ import Link from "next/link";
 import ModeToggle from "./ModeToggle";
 import SearchBarMobile from "./SearchBarMobile";
 import { CartClientPart, CartClientPartMobile } from "./CartClientPart";
-interface Props {
-  user: { id: number; email: string } | null;
-}
+import { signOut, useSession } from "next-auth/react";
 
-function MobileNavbar({ user }: Props) {
+function MobileNavbar() {
   const [showCategories, setShowCategories] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const handleLogOut = () => {
-    return async () => {
-      try {
-        const response = await fetch("/api/auth/logout", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (response.ok) {
-          window.location.href = "/";
-        } else {
-          console.error("Logout failed");
-        }
-      } catch (error) {
-        console.error("Error during logout:", error);
-      }
-    };
-  };
+  const { data: session } = useSession();
   return (
     <div className="flex md:hidden items-center space-x-2">
       <ModeToggle />
@@ -137,7 +117,7 @@ function MobileNavbar({ user }: Props) {
               )}
             </div>
 
-            {user ? (
+            {session ? (
               <>
                 <Button
                   variant="ghost"
@@ -155,7 +135,7 @@ function MobileNavbar({ user }: Props) {
                 <Button
                   variant="ghost"
                   className="flex items-center gap-3 justify-start w-full text-muted-foreground text-lg font-light font-mono"
-                  onClick={handleLogOut()}
+                  onClick={() => signOut({ callbackUrl: '/' })}
                 >
                   <LogOutIcon className="w-4 h-4" />
                   Cerrar Sesíon

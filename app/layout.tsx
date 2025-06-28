@@ -18,7 +18,6 @@ export default async function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body>
-        <Header />
         <Toaster />
         <SessionProvider session={session}>
           <Header />

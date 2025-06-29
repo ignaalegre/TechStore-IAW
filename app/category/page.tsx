@@ -65,11 +65,11 @@ export default function CategoryPage() {
     <div className="flex flex-col max-w-7xl justify-items-center items-center mx-auto">
       <MainCarrousel />
 
-      <div className="mt-12 w-full max-w-6xl border-b-2 border-t-2 border-accent mb-4 py-8">
+      <div className="mt-12 w-full max-w-6xl border-b-2 border-t-2  border-accent mb-4 py-8">
         <div className="relative  w-full h-[60vh] flex items-center justify-start text-white  ">
           {category && (
             <div className="absolute inset-0">
-              <div className="absolute  inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent dark:from-black dark:via-black/60 dark:to-black/20" />
+              <div className="absolute z-10  inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent dark:from-black dark:via-black/60 dark:to-black/20" />
               <Image
                 src={category.image}
                 alt={category.name}

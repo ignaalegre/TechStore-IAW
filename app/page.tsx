@@ -27,7 +27,7 @@ export default function HomePage() {
 
       <MainCarrousel />
 
-      <div className="w-full mt-8 max-w-7xl mt-12 border-accent border-b-2 border-t-2 py-8">
+      <div className="w-full mt-8 max-w-7xl  border-accent border-b-2 border-t-2 py-8">
         <h1 className="font-light font-mono text-2xl text-gray-600 dark:text-gray-400">
           Explorá nuestras Categorías principales
         </h1>

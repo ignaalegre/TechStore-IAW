@@ -19,17 +19,15 @@ FrontEnd:
 
 [ 🚫 ] Página de Login/Registro? (si vamos a usar clerk no hace falta esto)
 
-[ 🚫 ] Página de Mis Pedidos
+[ ✅  ] Página de Mis Pedidos
 
 [ 🚫 ] Dashboard de Admin
 
-[ 🚫 ] Página de carrito
+[ ✅ ] Página de carrito
 
 [ 🚫 ] Página de Checkout
 
-[ 🚫 ] Página de ayuda? Si hay tiempo
-
-[ 🚫 ] Página 404
+[ ✅ ] Página 404
 
 
 BackEnd:

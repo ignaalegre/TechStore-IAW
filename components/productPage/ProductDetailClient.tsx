@@ -10,10 +10,8 @@ import {
   Truck,
 } from "lucide-react";
 import AccordionProduct from "@/components/productPage/AccordionProduct";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Carousel,
@@ -23,7 +21,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Product } from "@/lib/products";
-import { ComboBoxProvincias } from "@/components/productPage/ComboBoxProvincias";
 import ShippingCost from "@/components/productPage/ShippingCost";
 import { useCart } from "@/context/CartContext";
 

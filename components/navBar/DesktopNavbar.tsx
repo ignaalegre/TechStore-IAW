@@ -2,10 +2,10 @@
 import { HomeIcon, LogIn, LogOutIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import ModeToggle from "@/components/ModeToggle";
+import ModeToggle from "@/components/navBar/ModeToggle";
 import { CartClientPart } from "@/components/CartClientPart";
-import DropDownCategories from "./DropDownCategories";
-import { SearchButton } from "./SearchButton";
+import { DropDownCategories } from "@/components/navBar/DropDownCategories";
+import SearchButton from "@/components/navBar/SearchButton";
 import { signOut, useSession } from "next-auth/react";
 
 function DesktopNavbar() {
@@ -25,8 +25,8 @@ function DesktopNavbar() {
             </Link>
           </Button>
           <CartClientPart />
-          <Button onClick={() => signOut({ callbackUrl: "/" })}>
-            <LogOutIcon className="w-4 h-4 text-muted-foreground" />
+          <Button variant="ghost" onClick={() => signOut({ callbackUrl: "/" })}>
+            <LogOutIcon className="text-muted-foreground w-4 h-4 " />
           </Button>
         </>
       ) : (

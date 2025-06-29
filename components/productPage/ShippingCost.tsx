@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Truck, SearchCheckIcon } from "lucide-react";
 import { ComboBoxProvincias } from "@/components/productPage/ComboBoxProvincias";
 import { toast } from "react-hot-toast";
+import { getProvinciaCode } from "@/lib/shippingUtils";
 
 function ShippingCost() {
   const [postalCode, setPostalCode] = useState("");
@@ -18,37 +19,6 @@ function ShippingCost() {
   const [shippingCostDomicilio, setShippingCostDomicilio] = useState<
     number | null
   >(null);
-
-  function getProvinciaCode(nombre: string): string | undefined {
-    const provincias: Record<string, string> = {
-      "ciudad-autonoma-de-buenos-aires": "AR-C",
-      "buenos-aires": "AR-B",
-      catamarca: "AR-K",
-      chaco: "AR-H",
-      chubut: "AR-U",
-      cordoba: "AR-X",
-      corrientes: "AR-W",
-      "entre-rios": "AR-E",
-      formosa: "AR-P",
-      jujuy: "AR-Y",
-      "la-pampa": "AR-L",
-      "la-rioja": "AR-F",
-      mendoza: "AR-M",
-      misiones: "AR-N",
-      neuquen: "AR-Q",
-      "rio-negro": "AR-R",
-      Salta: "AR-A",
-      "san-juan": "AR-J",
-      "san-luis": "AR-D",
-      "santa-cruz": "AR-Z",
-      "santa-fe": "AR-S",
-      "santiago-del-estero": "AR-G",
-      "tierra-del-fuego": "AR-V",
-      tucuman: "AR-T",
-    };
-
-    return provincias[nombre];
-  }
 
   const fetchShippingCosts = async () => {
     if (!postalCode || provincia == "" || postalCode.length !== 4) {

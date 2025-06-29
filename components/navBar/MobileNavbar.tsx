@@ -21,8 +21,8 @@ import { useState } from "react";
 
 import Link from "next/link";
 import ModeToggle from "./ModeToggle";
-import SearchBarMobile from "./SearchBarMobile";
-import { CartClientPart, CartClientPartMobile } from "./CartClientPart";
+import { SearchBarMobile } from "./SearchBarMobile";
+import { CartClientPartMobile } from "@/components/CartClientPart";
 import { signOut, useSession } from "next-auth/react";
 
 function MobileNavbar() {

@@ -1,6 +1,6 @@
 import "../styles/globals.css";
 import { CartProvider } from "@/context/CartContext";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/navBar/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/Header";

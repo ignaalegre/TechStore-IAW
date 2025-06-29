@@ -3,7 +3,6 @@
 import type React from "react";
 
 import { useState } from "react";
-import { registerClient } from "@/app/actions/registerClient";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {

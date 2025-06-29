@@ -16,7 +16,7 @@ export default function NewProductPage() {
       <div className="flex flex-col">
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
           <div className="w-full flex-1">
-            <h1 className="text-lg font-semibold md:text-2xl">
+            <h1 className="text-lg font-light font-mono text-muted-foreground md:text-2xl">
               Agregar nuevo producto.
             </h1>
           </div>

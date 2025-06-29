@@ -17,7 +17,8 @@ FrontEnd:
 
 [ ✅ ] Pagina de Busqueda
 
-[ 🚫 ] Página de Login/Registro? (si vamos a usar clerk no hace falta esto)
+[ ✅ ] Pagina de Busqueda
+[  ] Página de Login/Registro? (si vamos a usar clerk no hace falta esto)
 
 [ ✅  ] Página de Mis Pedidos
 

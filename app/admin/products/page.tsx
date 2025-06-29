@@ -78,12 +78,14 @@ export default function ProductsPage() {
       <div className="flex flex-col">
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
           <div className="w-full flex-1">
-            <h1 className="text-lg font-semibold md:text-2xl">Products</h1>
+            <h1 className="text-lg font-light  font-mono text-muted-foreground md:text-2xl">
+              Productos
+            </h1>
           </div>
           <Button asChild>
             <Link href="/products/new">
               <Plus className="mr-2 h-4 w-4" />
-              Add Product
+              Añadir Producto
             </Link>
           </Button>
         </header>

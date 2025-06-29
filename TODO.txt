@@ -21,7 +21,7 @@ FrontEnd:
 
 [ ✅  ] Página de Mis Pedidos
 
-[ 🚫 ] Dashboard de Admin
+[ ✅  ] Dashboard de Admin
 
 [ ✅ ] Página de carrito
 

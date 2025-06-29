@@ -1,15 +1,234 @@
-import AddProductForm from '@/components/AddProductForm';
-import { db } from '@/lib/db';
+"use client";
 
-export default async function AdminProductsPage() {
-    const categories = await db.category.findMany({
-        select: { id: true, name: true },
-    });
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Sidebar } from "@/components/dashboardPage/AdminSideBar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { MoreHorizontal, Plus, Search, Edit, Trash2 } from "lucide-react";
+import { categories } from "@/lib/categories";
+import { products as mockProducts } from "@/lib/products";
+import type { Product } from "@/lib/products";
+import { toast } from "react-hot-toast";
 
+export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>(mockProducts);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.categoryId.toString() === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  const handleDeleteProduct = (productId: number) => {
+    setProducts(products.filter((p) => p.id !== productId));
+    toast.success("Product deleted successfully!");
+  };
+
+  const getCategoryName = (categoryId: number) => {
     return (
-        <main className="p-8">
-            <h1 className="text-2xl font-bold mb-4">Agregar nuevo producto</h1>
-            <AddProductForm categories={categories} />
-        </main>
+      categories.find((c) => parseInt(c.id) === categoryId)?.name || "Unknown"
     );
+  };
+
+  const getPriceWithoutDiscount = (price: number, discount?: number) => {
+    if (!discount) return price;
+    return price + (price * discount) / 100;
+  };
+
+  return (
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+      <Sidebar />
+      <div className="flex flex-col">
+        <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+          <div className="w-full flex-1">
+            <h1 className="text-lg font-semibold md:text-2xl">Products</h1>
+          </div>
+          <Button asChild>
+            <Link href="/products/new">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Product
+            </Link>
+          </Button>
+        </header>
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Gestión de productos</CardTitle>
+              <CardDescription>
+                Administra los productos de tu tienda, agrega, edita o elimina
+                productos según sea necesario.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-1 items-center space-x-2">
+                  <Search className="h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Buscar productos por nombre..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="max-w-sm"
+                  />
+                </div>
+                <Select
+                  value={selectedCategory}
+                  onValueChange={setSelectedCategory}
+                >
+                  <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Filtrar por categoria." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Todas</SelectItem>
+                    {categories.map((category) => (
+                      <SelectItem
+                        key={category.id}
+                        value={category.id.toString()}
+                      >
+                        {category.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[80px]">Imagen</TableHead>
+                    <TableHead>Nombre</TableHead>
+                    <TableHead>Fabricante</TableHead>
+                    <TableHead>Categoria</TableHead>
+                    <TableHead>Precio</TableHead>
+                    <TableHead className="w-[70px]">Gestionar</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredProducts.map((product) => (
+                    <TableRow key={product.id}>
+                      <TableCell>
+                        <Image
+                          src={product.image[0] || "/placeholder.svg"}
+                          alt={product.name}
+                          width={40}
+                          height={40}
+                          className="rounded-md object-cover"
+                        />
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        <div>
+                          <p>{product.name}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {product.model}
+                          </p>
+                        </div>
+                      </TableCell>
+                      <TableCell>{product.manufacturer}</TableCell>
+                      <TableCell>
+                        <Badge variant="secondary">
+                          {getCategoryName(product.categoryId)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div>
+                          {product.discount ? (
+                            <>
+                              <span className="font-medium">
+                                ${product.price.toFixed(2)}
+                              </span>
+                              <span className="ml-2 text-sm text-muted-foreground line-through">
+                                $
+                                {getPriceWithoutDiscount(
+                                  product.price,
+                                  product.discount
+                                ).toFixed(2)}
+                              </span>
+                              <Badge
+                                variant="destructive"
+                                className="ml-2 text-xs"
+                              >
+                                -{product.discount}%
+                              </Badge>
+                            </>
+                          ) : (
+                            <span className="font-medium">
+                              ${product.price.toFixed(2)}
+                            </span>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem asChild>
+                              <Link href={`/admin/products/${product.id}/edit`}>
+                                <Edit className="mr-2 h-4 w-4" />
+                                Editar
+                              </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() => handleDeleteProduct(product.id)}
+                              className="text-destructive"
+                            >
+                              <Trash2 className="mr-2 h-4 w-4" />
+                              Borrar
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </main>
+      </div>
+    </div>
+  );
 }

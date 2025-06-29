@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  Minus,
-  Plus,
-  SearchCheckIcon,
-  ShoppingCart,
-  Truck,
-} from "lucide-react";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 import AccordionProduct from "@/components/productPage/AccordionProduct";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -38,6 +32,10 @@ export default function ProductPage({ product }: { product: Product }) {
     }
   };
 
+  if (!product) {
+    return <p>Error al cargar el producto.</p>;
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -45,28 +43,29 @@ export default function ProductPage({ product }: { product: Product }) {
         <div className="relative">
           <Carousel className="w-full max-w-2xl mx-auto p-8">
             <CarouselContent>
-              {product.image.map((image, index) => (
-                <CarouselItem key={index}>
-                  <div className="relative">
-                    <Card>
-                      <CardContent className="p-0">
-                        <div className="relative aspect-square">
-                          <Image
-                            src={image || "/placeholder.svg"}
-                            alt={`${product.name} - Image ${index + 1}`}
-                            fill
-                            className="object-cover rounded-lg"
-                          />
-                          {/* Red Discount Ribbon */}
-                          <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-md font-bold text-sm shadow-lg transform -rotate-3">
-                            -{product.discount}%
+              {product &&
+                product.image.map((image, index) => (
+                  <CarouselItem key={index}>
+                    <div className="relative">
+                      <Card>
+                        <CardContent className="p-0">
+                          <div className="relative aspect-square">
+                            <Image
+                              src={image || "/placeholder.svg"}
+                              alt={`${product.name} - Image ${index + 1}`}
+                              fill
+                              className="object-cover rounded-lg"
+                            />
+                            {/* Red Discount Ribbon */}
+                            <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-md font-bold text-sm shadow-lg transform -rotate-3">
+                              -{product.discount}%
+                            </div>
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                ))}
             </CarouselContent>
             <CarouselPrevious className="left-2" />
             <CarouselNext className="right-2" />

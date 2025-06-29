@@ -25,7 +25,7 @@ FrontEnd:
 
 [ ✅ ] Página de carrito
 
-[ 🚫 ] Página de Checkout
+[ 🚫 ] Página de Checkout (La voy a hacer cuando ya tengamos implementado todo el tema de la compra)
 
 [ ✅ ] Página 404
 

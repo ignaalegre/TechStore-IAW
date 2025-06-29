@@ -1,47 +1,172 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { registerClient } from '@/app/actions/registerClient'; // importás la server action
-import { useRouter } from 'next/navigation';
+import type React from "react";
+
+import { useState } from "react";
+import { registerClient } from "@/app/actions/registerClient";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import {
+  Loader2,
+  Mail,
+  Lock,
+  UserPlus,
+  ArrowRight,
+  AlertCircle,
+  CheckCircle2,
+} from "lucide-react";
 
 export default function RegisterPage() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-    const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
-    async function handleSubmit(e: React.FormEvent) {
-        e.preventDefault();
-        setError('');
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setIsLoading(true);
 
-        try {
-            await registerClient(email, password);
-            router.push('/login');
-        } catch (err: any) {
-            setError(err.message || 'Error en el registro');
-        }
+    try {
+      await registerClient(email, password);
+      router.push("/login");
+    } catch (err: any) {
+      setError(err.message || "Error en el registro");
+    } finally {
+      setIsLoading(false);
     }
+  }
 
-    return (
-        <form onSubmit={handleSubmit}>
-            <h1>Registro</h1>
-            <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-            />
-            <input
-                type="password"
-                placeholder="Contraseña"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-            />
-            <button type="submit">Registrarse</button>
-            {error && <p style={{ color: 'red' }}>{error}</p>}
-        </form>
-    );
+  return (
+    <div className="min-h-screen flex items-center justify-center  bg-gradient-to-br from-slate-50 to-slate-100 dark:from-background dark:to-slate-950 p-4">
+      <div className="w-full max-w-md space-y-6">
+        <Card className="shadow-lg">
+          <CardHeader className="space-y-4 pb-6  ">
+            <div className="flex justify-center">
+              <div className="p-3 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg">
+                <UserPlus className="w-6 h-6 text-white" />
+              </div>
+            </div>
+
+            <div className="text-center space-y-2">
+              <CardTitle className="text-2xl font-semibold tracking-tight">
+                Crear tu cuenta
+              </CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Completa los campos para comenzar
+              </CardDescription>
+            </div>
+          </CardHeader>
+
+          <form onSubmit={handleSubmit}>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium">
+                  Correo electrónico
+                </Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="nombre@ejemplo.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="pl-10 h-11"
+                    required
+                    disabled={isLoading}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password" className="text-sm font-medium">
+                  Contraseña
+                </Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="Mínimo 6 caracteres"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pl-10 h-11"
+                    required
+                    disabled={isLoading}
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <Alert variant="destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+            </CardContent>
+
+            <CardFooter className="flex flex-col space-y-4 pt-2 mt-4">
+              <Button
+                type="submit"
+                className="w-full h-11   text-white dark:text-black font-medium flex items-center justify-center gap-2 hover:scale-103"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Creando cuenta...
+                  </>
+                ) : (
+                  <>
+                    Crear cuenta
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </Button>
+
+              <div className="relative w-full flex items-center my-4">
+                <Separator />
+                <span className="absolute left-1/2 -translate-x-1/2 bg-white dark:bg-slate-900   px-2 text-xs text-muted-foreground">
+                  ¿Ya tienes cuenta?
+                </span>
+              </div>
+
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full h-11 bg-accent hover:bg-accent/80 hover:scale-103"
+                onClick={() => router.push("/login")}
+                disabled={isLoading}
+              >
+                Iniciar sesión
+              </Button>
+            </CardFooter>
+          </form>
+        </Card>
+
+        {/* Footer */}
+        <div className="text-center">
+          <p className="text-xs text-muted-foreground">
+            Al registrarte, aceptas nuestros términos de servicio y política de
+            privacidad.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
-

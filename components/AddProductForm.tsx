@@ -1,9 +1,10 @@
 'use client';
 
-import { createProduct } from '@/app/actions/createProduct';
+import { createProduct } from '@/app/actions/products/createProduct';
+import { Category } from '@prisma/client';
 import { useState } from 'react';
 
-export default function AddProductForm({ categories }: { categories: { id: number, name: string }[] }) {
+export default function AddProductForm({ categories }: { categories: Category[] }) {
     const [message, setMessage] = useState<string | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

@@ -14,21 +14,30 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Product } from "@/lib/products";
+import { Product } from "@prisma/client";
 import ShippingCost from "@/components/productPage/ShippingCost";
-import { useCart } from "@/context/CartContext";
+import { addToCart } from "@/app/actions/cart/addToCart";
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
-  const { addToCart } = useCart();
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
     if (
-      newQuantity >= 1 &&
-      typeof product.stock === "number" &&
-      newQuantity <= product.stock
+      newQuantity >= 1
     ) {
       setQuantity(newQuantity);
+    }
+  };
+
+  const handleAddToCart = async () => {
+    const result = await addToCart(product.id, quantity);
+
+    if ("error" in result) {
+      // Manejo básico de error, podés usar un toast
+      alert(result.error);
+    } else {
+      // Éxito: podrías mostrar un toast, badge, etc.
+      console.log("Producto agregado con éxito");
     }
   };
 
@@ -44,28 +53,23 @@ export default function ProductPage({ product }: { product: Product }) {
           <Carousel className="w-full max-w-2xl mx-auto p-8">
             <CarouselContent>
               {product &&
-                product.image.map((image, index) => (
-                  <CarouselItem key={index}>
-                    <div className="relative">
-                      <Card>
-                        <CardContent className="p-0">
-                          <div className="relative aspect-square">
-                            <Image
-                              src={image || "/placeholder.svg"}
-                              alt={`${product.name} - Image ${index + 1}`}
-                              fill
-                              className="object-cover rounded-lg"
-                            />
-                            {/* Red Discount Ribbon */}
-                            <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-md font-bold text-sm shadow-lg transform -rotate-3">
-                              -{product.discount}%
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </CarouselItem>
-                ))}
+                <CarouselItem >
+                  <div className="relative">
+                    <Card>
+                      <CardContent className="p-0">
+                        <div className="relative aspect-square">
+                          <Image
+                            src={product.image || "/placeholder.svg"}
+                            alt={`${product.name} - Image`}
+                            fill
+                            className="object-cover rounded-lg"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              }
             </CarouselContent>
             <CarouselPrevious className="left-2" />
             <CarouselNext className="right-2" />
@@ -91,29 +95,7 @@ export default function ProductPage({ product }: { product: Product }) {
                 <span className="text-3xl font-extrabold text-gray-900 dark:text-white">
                   ${product.price.toFixed(2)}
                 </span>
-                {product.discount && (
-                  <span className="text-xl text-gray-500 line-through">
-                    ${(product.price * (1 + product.discount / 100)).toFixed(2)}
-                  </span>
-                )}
 
-                {product.discount && (
-                  <span className="bg-green-200 text-green-800 px-2 py-1 rounded text-sm font-medium ">
-                    Ahorra $
-                    {(
-                      product.price * (1 + product.discount / 100) -
-                      product.price
-                    ).toFixed(2)}
-                  </span>
-                )}
-              </div>
-
-              {/* Stock Information */}
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  {product.stock} productos en stock
-                </span>
               </div>
             </div>
 
@@ -139,11 +121,6 @@ export default function ProductPage({ product }: { product: Product }) {
                   variant="outline"
                   size="icon"
                   onClick={() => handleQuantityChange(1)}
-                  disabled={
-                    typeof product.stock === "number"
-                      ? quantity >= product.stock || quantity >= 100
-                      : quantity >= 100
-                  }
                 >
                   <Plus className="h-4 w-4" />
                 </Button>
@@ -180,15 +157,7 @@ export default function ProductPage({ product }: { product: Product }) {
             <Button
               size="lg"
               className="w-full mt-8"
-              disabled={product.stock === 0}
-              onClick={() =>
-                addToCart({
-                  id: String(product.id),
-                  name: product.name,
-                  price: product.price,
-                  quantity,
-                })
-              }
+              onClick={handleAddToCart}
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
               Agregar al carrito
@@ -210,7 +179,6 @@ export default function ProductPage({ product }: { product: Product }) {
             <li>Categoría: {product.categoryId}</li>
           </ul>
         </div>
-        <AccordionProduct productDescription={product.longDescription} />
       </div>
     </div>
   );

@@ -21,6 +21,12 @@ async function main() {
             email,
             password: hashedPassword,
             role: "ADMIN",
+            cart: {
+                create: {},
+            },
+        },
+        include: {
+            cart: true,
         },
     });
 

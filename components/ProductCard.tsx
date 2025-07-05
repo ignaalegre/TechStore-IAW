@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { InfoIcon, ShoppingCart, Truck } from "lucide-react";
-import { Product } from "@/lib/products";
+
 import { useRouter } from "next/navigation";
+import { addToCart } from "@/app/actions/cart/addToCart";
+import { Product } from "@prisma/client";
 
 const PRECIO_ENVIO_GRATIS = 100;
 
@@ -11,20 +13,28 @@ export function ProductCard({ product }: { product: Product }) {
   const handleProductClick = () => {
     router.push(`/products/${product.id - 1}`);
   };
+
+  const handleAddToCart = async () => {
+    const result = await addToCart(product.id);
+
+    if ("error" in result) {
+      // Manejo básico de error, podés usar un toast
+      alert(result.error);
+    } else {
+      // Éxito: podrías mostrar un toast, badge, etc.
+      console.log("Producto agregado con éxito");
+    }
+  };
+
   return (
     <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent  max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200  shadow-md dark:bg-gray-900 dark:border-gray-800 hover:transform hover:scale-102 transition-transform duration-300">
       <div className="relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl">
         <Image
-          src={product.image[0]}
+          src={product.image}
           alt={product.name}
           fill
           className="object-cover hover:scale-105 transition-transform "
         />
-        {product.discount && (
-          <span className="absolute top-0 left-0 m-2 rounded-full bg-red-600 px-2 text-center text-sm font-medium text-white">
-            {product.discount}% OFF
-          </span>
-        )}
       </div>
       <div className="mt-4 px-5 pb-5">
         <h5 className="text-xl tracking-tight text-slate-900 dark:text-white font-light">
@@ -35,14 +45,6 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="text-3xl font-bold text-slate-900 dark:text-white">
               ${product.price}
             </span>
-            {product.discount && (
-              <span className="text-sm text-slate-500 line-through ml-2">
-                $
-                {Math.round(
-                  product.price * (1 + (product.discount || 0) / 100)
-                )}
-              </span>
-            )}
           </p>
           {product.price > PRECIO_ENVIO_GRATIS && (
             <div className="mt-2   flex  gap-1 text-sm font-medium text-green-600 dark:text-green-400">
@@ -52,7 +54,10 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <Button className="flex items-center justify-center font-mono rounded-md bg-green-600  hover:bg-green-500 px-5 py-2.5 text-center text-sm font-medium text-white w-full hover:scale-105 transition-transform duration-300">
+        <Button
+          className="flex items-center justify-center font-mono rounded-md bg-green-600  hover:bg-green-500 px-5 py-2.5 text-center text-sm font-medium text-white w-full hover:scale-105 transition-transform duration-300"
+          onClick={handleAddToCart}
+        >
           <ShoppingCart className="mr-2 h-5 w-5" />
           Agregar al carrito
         </Button>

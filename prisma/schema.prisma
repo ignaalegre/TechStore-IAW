@@ -19,6 +19,7 @@ model User {
   role      UserRole @default(CLIENT)
   createdAt DateTime @default(now())
   orders    Order[]
+  cart      Cart?
 }
 
 model Product {
@@ -32,11 +33,15 @@ model Product {
   categoryId   Int
   category     Category    @relation(fields: [categoryId], references: [id])
   orderItems   OrderItem[]
+  cartItems    CartItem[]
 }
 
 model Category {
   id       Int       @id @default(autoincrement())
   name     String    @unique
+  slug     String    @unique
+  image    String
+  featured Boolean   @default(false)
   products Product[]
 }
 
@@ -63,4 +68,22 @@ enum OrderStatus {
   SUCCESS
   PENDING
   FAILED
+}
+
+model Cart {
+  id        Int        @id @default(autoincrement())
+  user      User       @relation(fields: [userId], references: [id])
+  userId    Int        @unique  // Un carrito por usuario
+  items     CartItem[] // Productos en el carrito
+  updatedAt DateTime   @updatedAt
+  createdAt DateTime   @default(now())
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cart      Cart    @relation(fields: [cartId], references: [id])
+  cartId    Int
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  quantity  Int
 }

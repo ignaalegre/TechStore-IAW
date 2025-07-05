@@ -16,6 +16,12 @@ export async function registerClient(email: string, password: string) {
             email,
             password: hashedPassword,
             role: 'CLIENT',
+            cart: {
+                create: {},
+            },
+        },
+        include: {
+            cart: true,
         },
     });
 }

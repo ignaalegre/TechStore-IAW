@@ -1,6 +1,6 @@
 // app/checkout/[orderId]/page.tsx
 
-import { getOrderById } from '@/app/actions/getOrderById';
+import { getOrderById } from '@/app/actions/orders/getOrderById';
 
 type OrderItem = {
   id: number;

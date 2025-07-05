@@ -9,8 +9,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { ProductCard } from "../ProductCard";
-import { Product } from "@/lib/products"; // Adjust the import path as necessary
-import { products as productsMock } from "@/lib/products"; // Assuming you have a local products file
+import { Product } from "@prisma/client";
 
 export function ProductsCarrousel({ products }: { products: Product[] }) {
   return (

@@ -1,3 +1,4 @@
+import { getCategories } from "@/app/actions/categories/getCategories";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,7 +8,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -16,7 +16,10 @@ import {
 import { ChevronDownIcon, Gamepad2 } from "lucide-react";
 import Link from "next/link";
 
-export function DropDownCategories() {
+export async function DropDownCategories() {
+  const response = await getCategories();
+  const categories = "data" in response ? response.data : [];
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -32,78 +35,25 @@ export function DropDownCategories() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 text-muted-foreground" align="start">
         <DropdownMenuGroup>
-          <Link href="/products?page=1" className=" no-underline text-inherit">
+          <Link href="/products?page=1" className="no-underline text-inherit">
             <DropdownMenuItem>Ver todos</DropdownMenuItem>
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Categorias</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>Categorías</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent className="text-muted-foreground">
-                <DropdownMenuItem>
+                {categories ? categories.map((category) => (
                   <Link
-                    href="/category?c=procesadores&page=1"
-                    className=" no-underline text-inherit"
+                    key={category.id}
+                    href={`/category?c=${category.slug}&page=1`}
+                    className="no-underline text-inherit"
                   >
-                    Procesadores
+                    <DropdownMenuItem>{category.name}</DropdownMenuItem>
                   </Link>
-                </DropdownMenuItem>
-                <Link
-                  href="/category?c=placas-de-video&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Placas de Video</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=memorias-ram&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Memorias Ram</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=placas-madre&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Placas Madre</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=almacenamiento&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Almacenamiento</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=gabinetes&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Gabinetes</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=fuentes&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Fuentes</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=monitores&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Monitores</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=perifericos&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Perifericos</DropdownMenuItem>
-                </Link>
-                <Link
-                  href="/category?c=refrigeracion&page=1"
-                  className="no-underline text-inherit"
-                >
-                  <DropdownMenuItem>Refrigeración</DropdownMenuItem>
-                </Link>
+                )) : <></>}
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
           </DropdownMenuSub>
@@ -112,4 +62,5 @@ export function DropDownCategories() {
     </DropdownMenu>
   );
 }
+
 export default DropDownCategories;

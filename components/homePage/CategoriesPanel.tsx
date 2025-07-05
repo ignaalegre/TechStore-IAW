@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { categories } from "@/lib/categories";
+import { Category } from "@prisma/client";
 
-export default function CategoriesPanel() {
+export default function CategoriesPanel({ categories }: { categories: Category[] }) {
   const featured = categories.find((cat) => cat.featured);
   const others = categories.filter((cat) => !cat.featured);
 

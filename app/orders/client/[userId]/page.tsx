@@ -1,4 +1,4 @@
-import { getOrdersByUserId } from '@/app/actions/getOrdersByUserId';
+import { getOrdersByUserId } from '@/app/actions/orders/getOrdersByUserId';
 
 type OrderItem = {
     id: number;

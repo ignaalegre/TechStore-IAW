@@ -1,5 +1,4 @@
 import "../styles/globals.css";
-import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/navBar/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -29,11 +28,9 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <CartProvider>
               <Navbar />
               <main className="">{children}</main>
               <Footer />
-            </CartProvider>
           </ThemeProvider>
         </SessionProvider>
       </body>

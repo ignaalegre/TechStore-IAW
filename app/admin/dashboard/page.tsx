@@ -7,13 +7,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Package, ShoppingCart, Users, TrendingUp } from "lucide-react";
-import { products as mockProducts } from "@/lib/products";
 import { orders as mockOrders } from "@/lib/orders";
+import { getAllProducts } from "@/app/actions/products/getAllProducts";
 
-export default function Dashboard() {
-  const products = mockProducts;
+export default async function Dashboard() {
+  const { data } = await getAllProducts();
   const orders = mockOrders;
-  const totalProducts = mockProducts.length;
+  const totalProducts = data ? data.length : 0;
   const totalOrders = mockOrders.length;
   const pendingOrders = mockOrders.filter(
     (order) => order.status === "Pendiente"

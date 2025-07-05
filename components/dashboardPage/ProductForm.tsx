@@ -16,16 +16,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Product } from "@/lib/products";
-import { categories } from "@/lib/categories";
-import { toast } from "react-hot-toast";
+import { Category, Product } from "@prisma/client";
 
 interface ProductFormProps {
   product?: Product;
+  categories: Category[];
   onSubmit: (product: Omit<Product, "id"> | Product) => void;
 }
 
-export function ProductForm({ product, onSubmit }: ProductFormProps) {
+export function ProductForm({ product, categories, onSubmit }: ProductFormProps) {
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: product?.name || "",
@@ -34,10 +33,7 @@ export function ProductForm({ product, onSubmit }: ProductFormProps) {
     categoryId: product?.categoryId || 1,
     description: product?.description || "",
     price: product?.price || 0,
-    discount: product?.discount || 0,
-    image: product?.image?.[0] || "",
-    longDescription: product?.longDescription || "",
-    stock: product?.stock || 0,
+    image: product?.image || "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -45,17 +41,11 @@ export function ProductForm({ product, onSubmit }: ProductFormProps) {
 
     const productData = {
       ...formData,
-      image: [formData.image],
+      image: formData.image,
       ...(product && { id: product.id }),
     };
 
     onSubmit(productData as Product);
-    toast.success(
-      product
-        ? "Product updated successfully!"
-        : "Product created successfully!"
-    );
-    router.push("/products");
   };
 
   const handleChange = (field: string, value: string | number) => {
@@ -140,16 +130,6 @@ export function ProductForm({ product, onSubmit }: ProductFormProps) {
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="longDescription">Descripción larga</Label>
-            <Textarea
-              id="longDescription"
-              value={formData.longDescription}
-              onChange={(e) => handleChange("longDescription", e.target.value)}
-              rows={4}
-            />
-          </div>
-
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="space-y-2">
               <Label htmlFor="price">Precio ($)</Label>
@@ -162,17 +142,6 @@ export function ProductForm({ product, onSubmit }: ProductFormProps) {
                   handleChange("price", Number.parseFloat(e.target.value))
                 }
                 required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="discount">Descuento (%)</Label>
-              <Input
-                id="discount"
-                type="number"
-                value={formData.discount}
-                onChange={(e) =>
-                  handleChange("discount", Number.parseInt(e.target.value))
-                }
               />
             </div>
           </div>

@@ -46,12 +46,23 @@ model Category {
 }
 
 model Order {
-  id        Int         @id @default(autoincrement())
-  createdAt DateTime    @default(now())
-  status    OrderStatus @default(CREATED)
-  user      User        @relation(fields: [userId], references: [id])
-  userId    Int
-  items     OrderItem[]
+  id             Int         @id @default(autoincrement())
+  createdAt      DateTime    @default(now())
+  status         OrderStatus @default(CREATED)
+  user           User        @relation(fields: [userId], references: [id])
+  userId         Int
+  items          OrderItem[]
+  name           String
+  surName        String
+  email          String
+  phone          String
+  adress         String
+  city           String
+  provincia      String
+  postalCode     String
+  shippingMethod String
+  shippingFee    Float
+  totalPrice     Float
 }
 
 model OrderItem {
@@ -73,7 +84,7 @@ enum OrderStatus {
 model Cart {
   id        Int        @id @default(autoincrement())
   user      User       @relation(fields: [userId], references: [id])
-  userId    Int        @unique  // Un carrito por usuario
+  userId    Int        @unique // Un carrito por usuario
   items     CartItem[] // Productos en el carrito
   updatedAt DateTime   @updatedAt
   createdAt DateTime   @default(now())

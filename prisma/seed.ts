@@ -1,6 +1,23 @@
 import { db } from "@/lib/db";
 
 async function main() {
+  // Limpio tablas relacionadas (orden importante por FK)
+  await db.order.deleteMany();
+  await db.product.deleteMany();
+  await db.category.deleteMany();
+
+
+
+const user = await db.user.findUnique({
+  where: {
+    email: "momorelojero@gmail.com",
+  },
+});
+
+if (!user) {
+  throw new Error("Debe crearse desde el Server al menos un usuario para ejecutar la seed, asi se le asignan orders de prueba.");
+}
+
   // Crear categorías
   const categories = [
     {
@@ -8,7 +25,7 @@ async function main() {
       name: "Procesadores",
       slug: "procesadores",
       image: "/HomePageImages/procesadores.avif",
-      featured: true
+      featured: true,
     },
     {
       id: 2,
@@ -34,13 +51,42 @@ async function main() {
       slug: "fuentes-de-alimentacion",
       image: "/HomepageImages/fuente.jpg",
     },
+    {
+      id: 6,
+      name: "Placas Madre",
+      slug: "placas-madre",
+      image: "/HomepageImages/mobo.jpg",
+    },
+    {
+      id: 7,
+      name: "Monitores",
+      slug: "monitores",
+      image: "/HomepageImages/monitor.jpeg",
+    },
+    {
+      id: 8,
+      name: "Perifericos",
+      slug: "perifericos",
+      image: "/HomepageImages/perifericos.jpg",
+    },
+    {
+      id: 9,
+      name: "Refrigeración",
+      slug: "refrigeracion",
+      image: "/HomepageImages/refrigeracion.avif",
+    },
+    {
+      id: 10,
+      name: "Gabinetes",
+      slug: "gabinetes",
+      image: "/HomepageImages/gabinete.jpg",
+    },
   ];
 
-  const createdCategories = await Promise.all(
-    categories.map(category => db.category.create({ data: category }))
-  );
+  await Promise.all(categories.map((category) => db.category.create({ data: category })));
 
-  const products = [
+  // Crear productos
+  const productsData = [
     {
       name: "Procesador AMD Ryzen 5 5600X",
       manufacturer: "AMD",
@@ -48,7 +94,7 @@ async function main() {
       description: "6 núcleos, 12 hilos, hasta 4.6GHz. Ideal para gaming y productividad.",
       price: 154900,
       image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
-      categoryId: 1, // Cambiá este valor según tu tabla Category
+      categoryId: 1,
     },
     {
       name: "Placa de Video NVIDIA RTX 3060 Ti",
@@ -85,18 +131,77 @@ async function main() {
       price: 65900,
       image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
       categoryId: 5,
-    }
+    },
   ];
 
-  for (const product of products) {
-    await db.product.create({ data: product });
+  const products = [];
+  for (const product of productsData) {
+    const p = await db.product.create({ data: product });
+    products.push(p);
   }
 
-  console.log("Productos agregados exitosamente.");
+  // Crear 2 órdenes para el usuario con algunos items
+  const order1 = await db.order.create({
+    data: {
+      userId: user.id,
+      status: "CREATED",
+      name: "Martin",
+      surName: "Perez Disalvo",
+      email: user.email,
+      phone: "1234567890",
+      adress: "Villa Nashe",
+      city: "Nordelta",
+      provincia: "Buenos Aires",
+      postalCode: "C1000",
+      shippingMethod: "Express",
+      shippingFee: 500,
+      totalPrice: products[0].price + products[1].price,
+      items: {
+        create: [
+          {
+            productId: products[0].id,
+            quantity: 1,
+          },
+          {
+            productId: products[1].id,
+            quantity: 1,
+          },
+        ],
+      },
+    },
+  });
+
+  const order2 = await db.order.create({
+    data: {
+      userId: user.id,
+      status: "CREATED",
+      name: "Geronimo",
+      surName: "Benavidez",
+      email: user.email,
+      phone: "1234567890",
+      adress: "Antezana 247",
+      city: "La plata",
+      provincia: "Negros Aires",
+      postalCode: "X5000",
+      shippingMethod: "Standard",
+      shippingFee: 300,
+      totalPrice: products[2].price,
+      items: {
+        create: [
+          {
+            productId: products[2].id,
+            quantity: 1,
+          },
+        ],
+      },
+    },
+  });
+
+  console.log("Seed ejecutada correctamente");
 }
 
 main()
-  .catch(e => {
+  .catch((e) => {
     console.error(e);
     process.exit(1);
   })

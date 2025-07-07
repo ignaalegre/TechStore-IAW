@@ -23,10 +23,26 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
-import type { Order } from "@/lib/orders";
+import React from "react";
+import { Order } from "@prisma/client";
+interface OrderWithItemsAndProduct extends Order {
+  items: {
+    quantity: number;
+    product: {
+      id: number;
+      name: string;
+      image: string;
+      manufacturer: string;
+      model: string;
+      description: string;
+      price: number;
+      categoryId: number;
+    };
+  }[];
+}
 
 interface OrdersTableProps {
-  orders: Order[];
+  orders: OrderWithItemsAndProduct[];
 }
 
 export function OrdersTable({ orders }: OrdersTableProps) {
@@ -44,13 +60,13 @@ export function OrdersTable({ orders }: OrdersTableProps) {
 
   const getStatusColor = (status: Order["status"]) => {
     switch (status) {
-      case "Pendiente":
+      case "CREATED":
         return "bg-yellow-100 text-yellow-800 hover:bg-yellow-100";
-      case "Enviado":
+      case "PENDING":
         return "bg-blue-100 text-blue-800 hover:bg-blue-100";
-      case "Recibido":
+      case "SUCCESS":
         return "bg-green-100 text-green-800 hover:bg-green-100";
-      case "Cancelado":
+      case "FAILED":
         return "bg-red-100 text-red-800 hover:bg-red-100";
       default:
         return "bg-gray-100 text-gray-800 hover:bg-gray-100";
@@ -88,7 +104,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
           </TableHeader>
           <TableBody>
             {orders.map((order) => (
-              <>
+              <React.Fragment key={order.id}>
                 <TableRow
                   key={order.id}
                   className="cursor-pointer hover:bg-muted/50"
@@ -107,7 +123,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                   <TableCell>
                     <div>
                       <div className="font-medium">
-                        {order.name} {order.surname}
+                        {order.name} {order.surName}
                       </div>
                       <div className="text-sm text-muted-foreground">
                         {order.email}
@@ -115,7 +131,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                     </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
-                    {formatDate(order.orderDate)}
+                    {formatDate(order.createdAt.toString())}
                   </TableCell>
                   <TableCell>
                     <Badge className={getStatusColor(order.status)}>
@@ -162,7 +178,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                             </CardHeader>
                             <CardContent className="space-y-2">
                               <div className="text-sm">
-                                <div>{order.address}</div>
+                                <div>{order.adress}</div>
                                 <div>
                                   {order.city}, {order.provincia}{" "}
                                   {order.postalCode}
@@ -192,7 +208,9 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                               <div className="text-sm">
                                 <div className="flex justify-between">
                                   <span>
-                                    Productos ({order.product.length})
+                                    <span>
+                                      Productos ({order.items.length})
+                                    </span>
                                   </span>
                                   <span>
                                     {formatCurrency(
@@ -227,9 +245,9 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                           </CardHeader>
                           <CardContent>
                             <div className="space-y-3">
-                              {order.product.map((product, index) => (
+                              {order.items.map((item) => (
                                 <div
-                                  key={product.id}
+                                  key={item.product.id}
                                   className="flex items-center justify-between"
                                 >
                                   <div className="flex items-center gap-3">
@@ -238,7 +256,10 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                                     </div>
                                     <div>
                                       <div className="font-medium text-sm">
-                                        {product.name}
+                                        {item.product.name}
+                                      </div>
+                                      <div className="text-sm text-muted-foreground">
+                                        Cantidad: {item.quantity}
                                       </div>
                                     </div>
                                   </div>
@@ -251,7 +272,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                     </TableCell>
                   </TableRow>
                 )}
-              </>
+              </React.Fragment>
             ))}
           </TableBody>
         </Table>

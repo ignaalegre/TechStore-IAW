@@ -1,12 +1,27 @@
-"use client";
+"use server";
 import MainCarrousel from "@/components/MainCarrousel";
 import { OrdersTable } from "@/components/ordersPage/OrdersTable";
 import { ResizableDemo } from "@/components/ResizableBanner";
-import { orders } from "@/lib/orders";
-// Sample data
-const sampleOrders = orders;
+import { getOrdersByUserId } from "../actions/orders/getOrdersByUserId";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/authOptions";
 
-export default function OrdersPage() {
+export default async function OrdersPage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session || !session.user?.id) {
+    return <p>Debes iniciar sesión para ver tus pedidos.</p>;
+  }
+
+  const userId = session.user.id;
+  console.log("Cargando ordenes del usuario", userId);
+  const orders = await getOrdersByUserId(userId.toString());
+  console.log(orders);
+
+  if (!orders.data) {
+    return <p>No hay pedidos disponibles.</p>; // o manejar error como prefieras
+  }
+
   return (
     <div className="max-w w-full mx-auto">
       <MainCarrousel />
@@ -21,7 +36,7 @@ export default function OrdersPage() {
             </p>
           </div>
 
-          <OrdersTable orders={sampleOrders} />
+          <OrdersTable orders={orders.data} />
         </div>
       </div>
       <ResizableDemo />

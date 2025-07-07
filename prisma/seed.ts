@@ -7,7 +7,6 @@ async function main() {
   await db.category.deleteMany();
 
 
-
   const user = await db.user.findUnique({
     where: {
       email: "momorelojero@gmail.com",
@@ -140,22 +139,24 @@ async function main() {
     products.push(p);
   }
 
-  // Crear 2 órdenes para el usuario con algunos items
+  const shipping1 = await db.shippingDetails.create({
+    data: {
+      address: "Villa Nashe",
+      phone: "1234567890",
+      city: "Nordelta",
+      postalCode: "C1000",
+      provincia: "Buenos Aires",
+      shippingMethod: "Express",
+      shippingFee: 500,
+    },
+  });
+
   const order1 = await db.order.create({
     data: {
       userId: user.id,
       status: "CREATED",
-      name: "Martin",
-      surName: "Perez Disalvo",
-      email: user.email,
-      phone: "1234567890",
-      adress: "Villa Nashe",
-      city: "Nordelta",
-      provincia: "Buenos Aires",
-      postalCode: "C1000",
-      shippingMethod: "Express",
-      shippingFee: 500,
-      totalPrice: products[0].price + products[1].price,
+      totalPrice: products[0].price + products[1].price + shipping1.shippingFee,
+      shippingId: shipping1.id,
       items: {
         create: [
           {
@@ -171,21 +172,24 @@ async function main() {
     },
   });
 
+  const shipping2 = await db.shippingDetails.create({
+    data: {
+      address: "Antezana 247",
+      phone: "1234567890",
+      city: "La plata",
+      postalCode: "X5000",
+      provincia: "Negros Aires",
+      shippingMethod: "Standard",
+      shippingFee: 300,
+    },
+  });
+
   const order2 = await db.order.create({
     data: {
       userId: user.id,
       status: "CREATED",
-      name: "Geronimo",
-      surName: "Benavidez",
-      email: user.email,
-      phone: "1234567890",
-      adress: "Antezana 247",
-      city: "La plata",
-      provincia: "Negros Aires",
-      postalCode: "X5000",
-      shippingMethod: "Standard",
-      shippingFee: 300,
-      totalPrice: products[2].price,
+      totalPrice: products[2].price + shipping2.shippingFee,
+      shippingId: shipping2.id,
       items: {
         create: [
           {

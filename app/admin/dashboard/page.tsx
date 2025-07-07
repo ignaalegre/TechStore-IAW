@@ -7,21 +7,17 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Package, ShoppingCart, Users, TrendingUp } from "lucide-react";
-import { orders as mockOrders } from "@/lib/orders";
-import { getAllProducts } from "@/app/actions/products/getAllProducts";
+import { getDashboardStats } from "@/app/actions/stats/getDashboardStats";
 
 export default async function Dashboard() {
-  const { data } = await getAllProducts();
-  const orders = mockOrders;
-  const totalProducts = data ? data.length : 0;
-  const totalOrders = mockOrders.length;
-  const pendingOrders = mockOrders.filter(
-    (order) => order.status === "Pendiente"
-  ).length;
-  const totalRevenue = mockOrders.reduce(
-    (sum, order) => sum + order.totalPrice,
-    0
-  );
+  const dashboardRes = await getDashboardStats();
+
+  if ("error" in dashboardRes) {
+    return <div className="p-8">Error: {dashboardRes.error}</div>;
+  }
+
+  const { data } = dashboardRes;
+  const { totalProducts, totalOrders, pendingOrders, totalRevenue, recentOrders } = data;
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -103,17 +99,17 @@ export default async function Dashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockOrders.slice(0, 3).map((order) => (
+                  {recentOrders.slice(0, 3).map((order) => (
                     <div
                       key={order.id}
                       className="flex items-center justify-between"
                     >
                       <div>
                         <p className="font-medium">
-                          {order.name} {order.surname}
+                          {order.user.name} {order.user.surname}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {order.email}
+                          {order.user.email}
                         </p>
                       </div>
                       <div className="text-right">

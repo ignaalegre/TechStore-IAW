@@ -32,9 +32,12 @@ export async function getOrdersByUserId(userId: string) {
                 user: {
                     select: {
                         id: true,
+                        name: true,
                         email: true,
+                        surname: true,
                     },
                 },
+                shipping: true,
             },
         });
 

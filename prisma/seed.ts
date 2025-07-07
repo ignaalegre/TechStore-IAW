@@ -8,15 +8,15 @@ async function main() {
 
 
 
-const user = await db.user.findUnique({
-  where: {
-    email: "momorelojero@gmail.com",
-  },
-});
+  const user = await db.user.findUnique({
+    where: {
+      email: "momorelojero@gmail.com",
+    },
+  });
 
-if (!user) {
-  throw new Error("Debe crearse desde el Server al menos un usuario para ejecutar la seed, asi se le asignan orders de prueba.");
-}
+  if (!user) {
+    throw new Error("Debe crearse desde el Server al menos un usuario para ejecutar la seed, asi se le asignan orders de prueba.");
+  }
 
   // Crear categorías
   const categories = [

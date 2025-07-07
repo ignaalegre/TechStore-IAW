@@ -50,7 +50,7 @@ export default function LoginPage() {
     if (res?.error) {
       setError("Email o contraseña incorrectos");
     } else {
-      router.push("/"); // redirect a home o donde quieras
+      router.push("/"); // redirect a home
     }
   }
 

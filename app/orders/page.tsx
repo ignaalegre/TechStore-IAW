@@ -14,9 +14,8 @@ export default async function OrdersPage() {
   }
 
   const userId = session.user.id;
-  console.log("Cargando ordenes del usuario", userId);
+
   const orders = await getOrdersByUserId(userId.toString());
-  console.log(orders);
 
   if (!orders.data) {
     return <p>No hay pedidos disponibles.</p>; // o manejar error como prefieras

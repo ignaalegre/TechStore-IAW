@@ -1,4 +1,3 @@
-// app/actions/orderActions.ts
 'use server';
 
 import { authOptions } from '@/lib/authOptions';
@@ -9,32 +8,54 @@ import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create
 import { getServerSession } from 'next-auth';
 
 type CreateOrderItem = {
-    id: number;           // product ID
+    id: number;
     quantity: number;
     title: string;
     unit_price: number;
 };
 
-export async function createOrderAndPreference(items: CreateOrderItem[]) {
+export async function createOrderAndPreference(
+    items: CreateOrderItem[],
+    shippingId: number
+) {
     const session = await getServerSession(authOptions);
-
-    if (!session) {
-        throw new Error('Unauthorized');
-    }
+    if (!session) throw new Error('Unauthorized');
 
     const userId = session.user.id;
 
     try {
-        // 1. Crear orden en la base de datos
+        // 1. Validar que el shippingId exista y no esté asociado a una orden
+        const shipping = await db.shippingDetails.findUnique({
+            where: { id: shippingId },
+            include: { order: true },
+        });
+
+        if (!shipping) {
+            return { error: 'Datos de envío inválidos', status: 400 };
+        }
+
+        if (shipping.order) {
+            return { error: 'Los datos de envío ya fueron usados en otra orden', status: 400 };
+        }
+
+        // 2. Calcular el total
+        const productsTotal = items.reduce(
+            (total, item) => total + item.unit_price * item.quantity,
+            0
+        );
+
+        const totalPrice = productsTotal + shipping.shippingFee;
+
+        // 3. Crear la orden
         const order = await db.order.create({
             data: {
                 status: 'CREATED',
                 userId,
+                totalPrice,
+                shippingId: shipping.id,
                 items: {
                     create: items.map((item) => ({
-                        product: {
-                            connect: { id: item.id },
-                        },
+                        product: { connect: { id: item.id } },
                         quantity: item.quantity,
                     })),
                 },
@@ -44,16 +65,25 @@ export async function createOrderAndPreference(items: CreateOrderItem[]) {
             },
         });
 
-        // 2. Crear preferencia de Mercado Pago
+        // 4. Crear preferencia de Mercado Pago
         const preferenceArgs: PreferenceCreateData = {
             body: {
-                items: items.map((item) => ({
-                    id: String(item.id),
-                    title: item.title,
-                    unit_price: item.unit_price,
-                    quantity: item.quantity,
-                    currency_id: 'ARS',
-                })),
+                items: [
+                    ...items.map((item) => ({
+                        id: String(item.id),
+                        title: item.title,
+                        unit_price: item.unit_price,
+                        quantity: item.quantity,
+                        currency_id: 'ARS',
+                    })),
+                    {
+                        id: 'envio',
+                        title: `Envío (${shipping.shippingMethod})`,
+                        unit_price: shipping.shippingFee,
+                        quantity: 1,
+                        currency_id: 'ARS',
+                    },
+                ],
                 back_urls: {
                     success: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
                     failure: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
@@ -62,7 +92,7 @@ export async function createOrderAndPreference(items: CreateOrderItem[]) {
                 auto_return: 'approved',
                 metadata: {
                     orderId: order.id,
-                }
+                },
             },
         };
 
@@ -71,6 +101,11 @@ export async function createOrderAndPreference(items: CreateOrderItem[]) {
         return { init_point: preference.init_point!, orderId: order.id };
     } catch (error) {
         console.error('Error creando preferencia y orden:', error);
-        return { error: 'Error al generar la orden y la preferencia', status: 500 };
+        return {
+            error: 'Error al generar la orden y la preferencia',
+            status: 500,
+        };
     }
 }
+
+

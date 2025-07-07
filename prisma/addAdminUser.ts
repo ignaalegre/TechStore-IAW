@@ -4,6 +4,8 @@ import bcrypt from 'bcrypt';
 async function main() {
     const email = "admin@admin.com";
     const plainPassword = "admin";
+    const name = "admin";
+    const surname = "admin";
 
     const existingUser = await db.user.findUnique({
         where: { email },
@@ -20,6 +22,8 @@ async function main() {
         data: {
             email,
             password: hashedPassword,
+            name,
+            surname,
             role: "ADMIN",
             cart: {
                 create: {},

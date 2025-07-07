@@ -24,25 +24,23 @@ import {
 } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
-import { Order } from "@prisma/client";
-interface OrderWithItemsAndProduct extends Order {
-  items: {
-    quantity: number;
-    product: {
-      id: number;
-      name: string;
-      image: string;
-      manufacturer: string;
-      model: string;
-      description: string;
-      price: number;
-      categoryId: number;
-    };
-  }[];
-}
+import { Order, OrderItem, Product, ShippingDetails } from "@prisma/client";
+
+type FullOrder = Order & {
+  items: (OrderItem & {
+    product: Product;
+  })[];
+  user: {
+    id: number;
+    name: string;
+    surname: string;
+    email: string;
+  }
+  shipping: ShippingDetails;
+};
 
 interface OrdersTableProps {
-  orders: OrderWithItemsAndProduct[];
+  orders: FullOrder[];
 }
 
 export function OrdersTable({ orders }: OrdersTableProps) {
@@ -123,10 +121,10 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                   <TableCell>
                     <div>
                       <div className="font-medium">
-                        {order.name} {order.surName}
+                        {order.user.name} {order.user.surname}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        {order.email}
+                        {order.user.email}
                       </div>
                     </div>
                   </TableCell>
@@ -159,11 +157,11 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                             <CardContent className="space-y-2">
                               <div className="flex items-center gap-2 text-sm">
                                 <Mail className="h-3 w-3 text-muted-foreground" />
-                                <span>{order.email}</span>
+                                <span>{order.user.email}</span>
                               </div>
                               <div className="flex items-center gap-2 text-sm">
                                 <Phone className="h-3 w-3 text-muted-foreground" />
-                                <span>{order.phone}</span>
+                                <span>{order.shipping.phone}</span>
                               </div>
                             </CardContent>
                           </Card>
@@ -178,20 +176,20 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                             </CardHeader>
                             <CardContent className="space-y-2">
                               <div className="text-sm">
-                                <div>{order.adress}</div>
+                                <div>{order.shipping.address}</div>
                                 <div>
-                                  {order.city}, {order.provincia}{" "}
-                                  {order.postalCode}
+                                  {order.shipping.city}, {order.shipping.provincia}{" "}
+                                  {order.shipping.postalCode}
                                 </div>
                               </div>
                               <Separator />
                               <div className="flex items-center gap-2 text-sm">
                                 <Truck className="h-3 w-3 text-muted-foreground" />
-                                <span>{order.shippingMethod}</span>
+                                <span>{order.shipping.shippingMethod}</span>
                               </div>
                               <div className="text-sm text-muted-foreground">
                                 Costo de envio:{" "}
-                                {formatCurrency(order.shippingFee)}
+                                {formatCurrency(order.shipping.shippingFee)}
                               </div>
                             </CardContent>
                           </Card>
@@ -214,14 +212,14 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                                   </span>
                                   <span>
                                     {formatCurrency(
-                                      order.totalPrice - order.shippingFee
+                                      order.totalPrice - order.shipping.shippingFee
                                     )}
                                   </span>
                                 </div>
                                 <div className="flex justify-between">
                                   <span>Envio</span>
                                   <span>
-                                    {formatCurrency(order.shippingFee)}
+                                    {formatCurrency(order.shipping.shippingFee)}
                                   </span>
                                 </div>
                                 <Separator />

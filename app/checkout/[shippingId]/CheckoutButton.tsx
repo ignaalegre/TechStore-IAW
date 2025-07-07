@@ -13,19 +13,23 @@ type FullCart = Cart & {
 
 type CheckoutButtonProps = {
   cart: FullCart;
+  shippingId: number;
 };
-export function CheckoutButton({ cart }: CheckoutButtonProps) {
+
+export function CheckoutButton({ cart, shippingId }: CheckoutButtonProps) {
   const router = useRouter();
 
   async function handleCheckout() {
     try {
+
       const result = await createOrderAndPreference(
         cart.items.map((item) => ({
           id: item.productId,
           title: item.product.name,
           unit_price: item.product.price,
           quantity: item.quantity,
-        }))
+        })),
+        shippingId
       );
 
       if ('error' in result) {
@@ -34,6 +38,7 @@ export function CheckoutButton({ cart }: CheckoutButtonProps) {
       }
 
       window.location.href = result.init_point;
+
     } catch (error) {
       alert('Error al iniciar el checkout');
       console.error(error);

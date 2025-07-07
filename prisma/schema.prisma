@@ -15,6 +15,8 @@ enum UserRole {
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
+  name      String
+  surname   String
   password  String
   role      UserRole @default(CLIENT)
   createdAt DateTime @default(now())
@@ -46,23 +48,33 @@ model Category {
 }
 
 model Order {
-  id             Int         @id @default(autoincrement())
-  createdAt      DateTime    @default(now())
-  status         OrderStatus @default(CREATED)
-  user           User        @relation(fields: [userId], references: [id])
+  id             Int             @id @default(autoincrement())
+  createdAt      DateTime        @default(now())
+  orderDate      DateTime        @default(now())
+  status         OrderStatus     @default(CREATED)
+
+  user           User            @relation(fields: [userId], references: [id])
   userId         Int
+
+  totalPrice     Float
+
+  shipping       ShippingDetails @relation(fields: [shippingId], references: [id])
+  shippingId     Int             @unique
+
   items          OrderItem[]
-  name           String
-  surName        String
-  email          String
+}
+
+model ShippingDetails {
+  id             Int      @id @default(autoincrement())
+  address        String
   phone          String
-  adress         String
   city           String
-  provincia      String
   postalCode     String
+  provincia      String
   shippingMethod String
   shippingFee    Float
-  totalPrice     Float
+
+  order          Order?   @relation
 }
 
 model OrderItem {

@@ -6,6 +6,7 @@ async function main() {
   await db.product.deleteMany();
   await db.category.deleteMany();
 
+  console.log("Crear al usuario con email momorelojero@gmail.com para asignarle orders de prueba");
 
   const user = await db.user.findUnique({
     where: {
@@ -200,9 +201,17 @@ async function main() {
       },
     },
   });
+    const notification1 = await db.notification.create({
+    data: {
+      userId: user.id,
+      message: "Notificación de prueba jijo",
+      orderId: order1.id,
+    },
+  });
 
   console.log("Seed ejecutada correctamente");
 }
+
 
 main()
   .catch((e) => {

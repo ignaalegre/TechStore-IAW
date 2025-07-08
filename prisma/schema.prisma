@@ -13,15 +13,16 @@ enum UserRole {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String
-  surname   String
-  password  String
-  role      UserRole @default(CLIENT)
-  createdAt DateTime @default(now())
-  orders    Order[]
-  cart      Cart?
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  name          String
+  surname       String
+  password      String
+  role          UserRole       @default(CLIENT)
+  createdAt     DateTime       @default(now())
+  orders        Order[]
+  cart          Cart?
+  notifications Notification[]
 }
 
 model Product {
@@ -48,24 +49,25 @@ model Category {
 }
 
 model Order {
-  id             Int             @id @default(autoincrement())
-  createdAt      DateTime        @default(now())
-  orderDate      DateTime        @default(now())
-  status         OrderStatus     @default(CREATED)
+  id        Int         @id @default(autoincrement())
+  createdAt DateTime    @default(now())
+  orderDate DateTime    @default(now())
+  status    OrderStatus @default(CREATED)
 
-  user           User            @relation(fields: [userId], references: [id])
-  userId         Int
+  user   User @relation(fields: [userId], references: [id])
+  userId Int
 
-  totalPrice     Float
+  totalPrice Float
 
-  shipping       ShippingDetails @relation(fields: [shippingId], references: [id])
-  shippingId     Int             @unique
+  shipping   ShippingDetails @relation(fields: [shippingId], references: [id])
+  shippingId Int             @unique
 
-  items          OrderItem[]
+  items         OrderItem[]
+  notifications Notification[]
 }
 
 model ShippingDetails {
-  id             Int      @id @default(autoincrement())
+  id             Int    @id @default(autoincrement())
   address        String
   phone          String
   city           String
@@ -74,7 +76,7 @@ model ShippingDetails {
   shippingMethod String
   shippingFee    Float
 
-  order          Order?   @relation
+  order Order? @relation
 }
 
 model OrderItem {
@@ -109,4 +111,15 @@ model CartItem {
   product   Product @relation(fields: [productId], references: [id])
   productId Int
   quantity  Int
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   Int
 }

@@ -27,6 +27,7 @@ export default function NewProductClientPage({ categories }: { categories: Categ
             router.push("/admin/products");
         } else {
             toast.error(res.error || "Error al crear producto");
+            console.log(res.details);
         }
     };
 

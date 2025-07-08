@@ -5,13 +5,14 @@ import { InfoIcon, ShoppingCart, Truck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/app/actions/cart/addToCart";
 import { Product } from "@prisma/client";
+import { CldImage } from "next-cloudinary";
 
 const PRECIO_ENVIO_GRATIS = 100;
 
 export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();
   const handleProductClick = () => {
-    router.push(`/products/${product.id - 1}`);
+    router.push(`/products/${product.id}`);
   };
 
   const handleAddToCart = async () => {
@@ -29,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent  max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200  shadow-md dark:bg-gray-900 dark:border-gray-800 hover:transform hover:scale-102 transition-transform duration-300">
       <div className="relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl">
-        <Image
+        <CldImage
           src={product.image}
           alt={product.name}
           fill

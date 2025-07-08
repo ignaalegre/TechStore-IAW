@@ -39,6 +39,7 @@ import {
 import { MoreHorizontal, Plus, Search, Edit, Trash2 } from "lucide-react";
 import type { Product, Category } from "@prisma/client";
 import { toast } from "react-hot-toast";
+import { CldImage } from 'next-cloudinary';
 
 export default function ProductsPageClient({
     products: initialProducts,
@@ -148,7 +149,7 @@ export default function ProductsPageClient({
                                     {filteredProducts.map((product) => (
                                         <TableRow key={product.id}>
                                             <TableCell>
-                                                <Image
+                                                <CldImage
                                                     src={product.image || "/placeholder.svg"}
                                                     alt={product.name}
                                                     width={40}

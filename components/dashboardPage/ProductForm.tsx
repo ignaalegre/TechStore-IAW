@@ -48,7 +48,7 @@ export function ProductForm({ product, categories, onSubmit }: ProductFormProps)
     onSubmit(productData as Product);
   };
 
-  const handleChange = (field: string, value: string | number) => {
+  const handleChange = (field: string, value: File | string | number) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
@@ -147,12 +147,16 @@ export function ProductForm({ product, categories, onSubmit }: ProductFormProps)
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="image">Image URL</Label>
+            <Label htmlFor="image">Imagen del producto</Label>
             <Input
               id="image"
-              value={formData.image}
-              onChange={(e) => handleChange("image", e.target.value)}
-              placeholder="https://example.com/image.jpg"
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleChange("image", file);
+              }}
+              required={!product} // requerido si es nuevo
             />
           </div>
 

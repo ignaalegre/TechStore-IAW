@@ -28,9 +28,9 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-              <Navbar />
-              <main className="">{children}</main>
-              <Footer />
+            <Navbar />
+            <main className="">{children}</main>
+            <Footer />
           </ThemeProvider>
         </SessionProvider>
       </body>

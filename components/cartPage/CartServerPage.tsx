@@ -1,8 +1,11 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
 import { CartItemControls } from "./CartItemControls";
 import { Cart, CartItem, Product } from "@prisma/client";
 import { Button } from "@/components/ui/button";
+import { CldImage } from "next-cloudinary";
 
 type FullCartItem = CartItem & {
   product: Product;
@@ -51,7 +54,7 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
               key={item.productId}
               className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 border border-gray-200 dark:border-gray-700 rounded-xl p-4 shadow-sm bg-white dark:bg-gray-800"
             >
-              <Image
+              <CldImage
                 src={item.product.image}
                 width={80}
                 height={80}

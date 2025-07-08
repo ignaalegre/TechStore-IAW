@@ -92,7 +92,7 @@ async function main() {
       model: "Ryzen 5 5600X",
       description: "6 núcleos, 12 hilos, hasta 4.6GHz. Ideal para gaming y productividad.",
       price: 154900,
-      image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
+      image: "productos/mvrejud8pyzjfsrnod2b",
       categoryId: 1,
     },
     {
@@ -101,7 +101,7 @@ async function main() {
       model: "RTX 3060 Ti",
       description: "8GB GDDR6. Excelente rendimiento para gaming en 1080p y 1440p.",
       price: 459999,
-      image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
+      image: "productos/mvrejud8pyzjfsrnod2b",
       categoryId: 2,
     },
     {
@@ -110,7 +110,7 @@ async function main() {
       model: "Vengeance RGB Pro 16GB 3200MHz",
       description: "DDR4, CL16, con iluminación RGB. Ideal para setups gamers.",
       price: 89900,
-      image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
+      image: "productos/mvrejud8pyzjfsrnod2b",
       categoryId: 3,
     },
     {
@@ -119,7 +119,7 @@ async function main() {
       model: "NV2 1TB PCIe 4.0",
       description: "Almacenamiento rápido para sistema operativo y juegos.",
       price: 99999,
-      image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
+      image: "productos/mvrejud8pyzjfsrnod2b",
       categoryId: 4,
     },
     {
@@ -128,7 +128,7 @@ async function main() {
       model: "600W 80 Plus White",
       description: "Fuente de alimentación confiable con certificación 80 Plus.",
       price: 65900,
-      image: "https://cdn.pixabay.com/photo/2024/10/23/18/54/squirrel-monkeys-9143848_960_720.jpg",
+      image: "productos/mvrejud8pyzjfsrnod2b",
       categoryId: 5,
     },
   ];

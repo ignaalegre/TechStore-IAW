@@ -7,6 +7,5 @@ export const productSchema = z.object({
   model: z.string().min(1, 'El modelo es obligatorio'),
   description: z.string().min(1, 'La descripción es obligatoria'),
   price: z.coerce.number().positive('El precio debe ser un número positivo'),
-  image: z.string().url('La imagen debe ser una URL válida'),
   categoryId: z.coerce.number().int().positive('La categoría es obligatoria'),
 });

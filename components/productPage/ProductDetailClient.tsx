@@ -17,6 +17,7 @@ import {
 import { Product } from "@prisma/client";
 import ShippingCost from "@/components/productPage/ShippingCost";
 import { addToCart } from "@/app/actions/cart/addToCart";
+import { CldImage } from "next-cloudinary";
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -58,7 +59,7 @@ export default function ProductPage({ product }: { product: Product }) {
                     <Card>
                       <CardContent className="p-0">
                         <div className="relative aspect-square">
-                          <Image
+                          <CldImage
                             src={product.image || "/placeholder.svg"}
                             alt={`${product.name} - Image`}
                             fill

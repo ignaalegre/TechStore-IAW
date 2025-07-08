@@ -1,7 +1,4 @@
 // app/admin/products/[id]/edit/page.tsx
-import { notFound } from "next/navigation";
-import { Sidebar } from "@/components/dashboardPage/AdminSideBar";
-import { getAllProducts } from "@/app/actions/products/getAllProducts";
 import { getCategories } from "@/app/actions/categories/getCategories";
 import NewProductClientPage from "./NewProductClientPage";
 

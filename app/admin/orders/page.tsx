@@ -1,24 +1,46 @@
 import { getOrders } from "@/app/actions/orders/getOrders";
 import OrdersPageClient from "./OrdersPage";
+import { Sidebar } from "@/components/dashboardPage/AdminSideBar";
 
-export default async function OrdersPage({ searchParams }: { searchParams: { page?: string } }) {
+export default async function OrdersPage({
+  searchParams,
+}: {
+  searchParams: { page?: string };
+}) {
   const currentPage = parseInt((await searchParams).page || "1", 10);
+
+  //TODO
+  // Implement server-side pagination, sorting, and filtering
 
   const result = await getOrders({
     page: currentPage,
-    pageSize: 1,
+    pageSize: 5,
     sortBy: "orderDate",
     sortOrder: "desc",
   });
+
+  console.log(result);
 
   if ("error" in result) {
     return <div>Error: {result.error}</div>;
   }
 
   return (
-    <OrdersPageClient
-      initialOrders={result.data}
-      pagination={result.pagination}
-    />
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+      <Sidebar />
+      <div className="flex flex-col">
+        <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+          <div className="w-full flex-1">
+            <h1 className="text-lg font-light font-mono text-muted-foreground md:text-2xl">
+              Pedidos
+            </h1>
+          </div>
+        </header>
+        <OrdersPageClient
+          initialOrders={result.data}
+          pagination={result.pagination}
+        />
+      </div>
+    </div>
   );
 }

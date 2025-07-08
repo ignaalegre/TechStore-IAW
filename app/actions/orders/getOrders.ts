@@ -28,7 +28,6 @@ export async function getOrders(input: unknown) {
         minTotal,
         maxTotal,
         productName,
-        userEmail,
         sortBy = 'orderDate',
         sortOrder = 'desc',
         page,
@@ -50,18 +49,6 @@ export async function getOrders(input: unknown) {
             if (maxTotal !== undefined) filters.totalPrice.lte = maxTotal;
         }
 
-        if (userEmail) {
-            const user = await db.user.findUnique({
-                where: { email: userEmail },
-                select: { id: true },
-            });
-
-            if (!user) {
-                return { error: 'Usuario no encontrado', status: 404 };
-            }
-
-            filters.userId = user.id;
-        }
 
         // Subquery si se filtra por producto
         let orderIdsWithProduct: number[] | undefined;
@@ -83,6 +70,8 @@ export async function getOrders(input: unknown) {
         }
 
         const skip = (page - 1) * pageSize;
+
+        console.log('Filters:', filters);   
 
         const [orders, total] = await Promise.all([
             db.order.findMany({
@@ -113,6 +102,7 @@ export async function getOrders(input: unknown) {
         ]);
 
         const totalPages = Math.ceil(total / pageSize);
+        console.log('Total orders:', total);
 
         return {
             data: orders,

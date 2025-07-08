@@ -73,13 +73,13 @@ export function NotificationButtonMobile() {
     >
       <Link href="/notifications" className="flex items-center gap-2">
         {hasNotifications ? (
-          <Bell className="text-yellow-500 w-5 h-5" />
+          <Bell className="text-sky-500 dark:text-sky-700 w-5 h-5" />
         ) : (
           <BellOff className="text-muted-foreground w-5 h-5" />
         )}
         <span>Notificaciones</span>
         {hasNotifications && (
-          <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+          <span className="bg-gray-400 dark:bg-accent text-white text-xs font-bold px-2 py-0.5 rounded-full">
             {count}
           </span>
         )}

@@ -23,6 +23,7 @@ export function SessionRelatedDesktop() {
           </Button>
           <CartClientPart />
           <NotificationButtonDesktop />
+          <LogOutButton />
         </>
       ) : (
         <Button variant="ghost" className="flex items-center gap-2" asChild>

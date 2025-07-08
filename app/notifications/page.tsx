@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardContent,
@@ -28,6 +29,7 @@ type Notification = {
 };
 
 export default function NotificationsPage() {
+  const router = useRouter();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -130,7 +132,7 @@ export default function NotificationsPage() {
             {unreadCount > 0 && (
               <Badge
                 variant="destructive"
-                className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                className="absolute bg-gray-500 dark:bg-gray-500 -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
               >
                 {unreadCount}
               </Badge>
@@ -187,66 +189,74 @@ export default function NotificationsPage() {
               <div className="p-6 space-y-4">
                 {notifications.map((notification, index) => (
                   <div key={notification.id}>
-                    <div
-                      className={`flex items-start gap-4 p-4 rounded-lg transition-colors ${
-                        !notification.read
-                          ? "bg-blue-50 border border-blue-200 dark:bg-blue-950/20 dark:border-blue-800"
-                          : "hover:bg-muted/50"
-                      }`}
-                    >
-                      <div className="flex-shrink-0 mt-1">
-                        {!notification.read ? (
-                          <BellRing className="h-5 w-5 text-blue-600" />
-                        ) : (
-                          <Bell className="h-5 w-5 text-muted-foreground" />
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <p
-                          className={`text-sm ${
-                            !notification.read
-                              ? "font-medium"
-                              : "text-muted-foreground"
-                          }`}
-                        >
-                          {notification.message}
-                        </p>
-
-                        <div className="flex items-center gap-2 mt-2">
-                          <span className="text-xs text-muted-foreground">
-                            {formatDistanceToNow(notification.createdAt, {
-                              addSuffix: true,
-                            })}
-                          </span>
-
-                          {notification.orderId > 0 && (
-                            <Badge variant="secondary" className="text-xs">
-                              Order #{notification.orderId}
-                            </Badge>
+                    <div className="flex items-start gap-4 p-4 rounded-lg transition-colors group hover:bg-muted/50">
+                      <div
+                        onClick={() =>
+                          notification.orderId > 0 &&
+                          router.push(`/orders/${notification.orderId}`)
+                        }
+                        className={`flex flex-1 items-start gap-4 rounded-lg transition-colors ${
+                          !notification.read
+                            ? "bg-blue-50 border border-blue-200 dark:bg-blue-950/20 dark:border-blue-800"
+                            : ""
+                        } cursor-pointer p-2`}
+                        role="button"
+                      >
+                        <div className="flex-shrink-0 mt-1">
+                          {!notification.read ? (
+                            <BellRing className="h-5 w-5 text-blue-600" />
+                          ) : (
+                            <Bell className="h-5 w-5 text-muted-foreground" />
                           )}
+                        </div>
 
-                          {!notification.read && (
-                            <Badge variant="default" className="text-xs">
-                              Nueva!
-                            </Badge>
-                          )}
+                        <div className="flex-1 min-w-0">
+                          <p
+                            className={`text-sm ${
+                              !notification.read
+                                ? "font-medium"
+                                : "text-muted-foreground"
+                            }`}
+                          >
+                            {notification.message}
+                          </p>
+
+                          <div className="flex items-center gap-2 mt-2">
+                            <span className="text-xs text-muted-foreground">
+                              {formatDistanceToNow(notification.createdAt, {
+                                addSuffix: true,
+                              })}
+                            </span>
+
+                            {notification.orderId > 0 && (
+                              <Badge variant="secondary" className="text-xs">
+                                Order #{notification.orderId}
+                              </Badge>
+                            )}
+
+                            {!notification.read && (
+                              <Badge variant="default" className="text-xs">
+                                Nueva!
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1">
-                        {!notification.read && (
-                          <Button
-                            onClick={() => markAsRead(notification.id)}
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 p-0"
-                          >
-                            <Check className="h-4 w-4" />
-                            <span className="sr-only">Marcar como leido</span>
-                          </Button>
-                        )}
-                      </div>
+                      {!notification.read && (
+                        <Button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            markAsRead(notification.id);
+                          }}
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0 self-start bg-accent"
+                        >
+                          <Check className="h-4 w-4" />
+                          <span className="sr-only">Marcar como leido</span>
+                        </Button>
+                      )}
                     </div>
 
                     {index < notifications.length - 1 && (

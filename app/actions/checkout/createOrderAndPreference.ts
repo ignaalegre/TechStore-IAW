@@ -89,9 +89,9 @@ export async function createOrderAndPreference(
                         : []),
                 ],
                 back_urls: {
-                    success: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
-                    failure: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
-                    pending: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
+                    success: `${process.env.BACK_BASE_URL}/orders/${order.id}`,
+                    failure: `${process.env.BACK_BASE_URL}/orders/${order.id}`,
+                    pending: `${process.env.BACK_BASE_URL}/orders/${order.id}`,
                 },
                 auto_return: 'approved',
                 metadata: {

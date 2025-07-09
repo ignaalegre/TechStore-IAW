@@ -14,6 +14,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
+import { getShippingFee } from "@/app/actions/shipping/getShippingFee";
 
 const PROVINCE_CODES: Record<string, string> = {
   "Ciudad Autónoma de Buenos Aires": "AR-C",
@@ -78,7 +79,7 @@ export function ShippingCost({
   }, [postalCode, provincia]);
 
   const fetchShippingCosts = async () => {
-    if (!postalCode || provincia == "" || postalCode.length !== 4) {
+    if (!postalCode || provincia === '' || postalCode.length !== 4) {
       toast.error(
         "Por favor, seleccione una provincia y un código postal válido."
       );
@@ -86,27 +87,30 @@ export function ShippingCost({
     }
 
     try {
-      const response = await fetch(
-        `/api/correoArgentino?cpOrigen=8000&cpDestino=${postalCode}&provinciaOrigen=AR-B&provinciaDestino=${provincia}`
-      );
+      const res = await getShippingFee({
+        cpOrigen: '8000',
+        cpDestino: postalCode,
+        provinciaOrigen: 'AR-B',
+        provinciaDestino: provincia,
+      });
 
-      if (!response.ok) {
-        throw new Error("Error fetching shipping costs");
+      if (!res.success) {
+        throw new Error(res.error || 'No se pudo calcular el precio de envío');
       }
 
-      const data = await response.json();
+      const data = res.data;
       console.log("Shipping costs data:", data);
 
-      setShippingCostSucursal(data.paqarClasico.aSucursal);
-      setShippingCostDomicilio(data.paqarClasico.aDomicilio);
+      setShippingCostSucursal(data.paqarClasico?.aSucursal ?? null);
+      setShippingCostDomicilio(data.paqarClasico?.aDomicilio ?? null);
 
       // Reset selection when new costs are fetched
-      setSelectedShippingOption("");
+      setSelectedShippingOption('');
       setFinalShippingCost(0);
     } catch (error) {
       setShippingCostSucursal(null);
       setShippingCostDomicilio(null);
-      setSelectedShippingOption("");
+      setSelectedShippingOption('');
       setFinalShippingCost(0);
       toast.error(
         "Error al obtener los costos de envío. Por favor, intente nuevamente."

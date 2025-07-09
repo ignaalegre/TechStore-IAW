@@ -21,6 +21,9 @@ import { CldImage } from "next-cloudinary";
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
+  const [shippingCost, setShippingCost] = useState<number>(0);
+  const [postalCode, setPostalCode] = useState<string>("");
+  const [provinceCode, setProvinceCode] = useState<string>("");
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
     if (
@@ -129,8 +132,12 @@ export default function ProductPage({ product }: { product: Product }) {
             </div>
 
             {/* Shipping Cost Calculator */}
-            {product.price * quantity < 100 ? (
-              <ShippingCost />
+            {product.price * quantity < 500000 ? (
+              <ShippingCost
+                onShippingChange={setShippingCost}
+                onPostalCodeChange={setPostalCode}
+                onProvinciaChange={setProvinceCode}
+              />
             ) : (
               <div className="mt-4 mb-2 text-green-600 font-sans font-medium underline">
                 Envío gratis en tu compra

@@ -44,7 +44,9 @@ export async function createOrderAndPreference(
             0
         );
 
-        const totalPrice = productsTotal + shipping.shippingFee;
+        const freeShipping = productsTotal > 500000;
+        const shippingFee = freeShipping ? 0 : shipping.shippingFee;
+        const totalPrice = productsTotal + shippingFee;
 
         // 3. Crear la orden
         const order = await db.order.create({
@@ -76,13 +78,15 @@ export async function createOrderAndPreference(
                         quantity: item.quantity,
                         currency_id: 'ARS',
                     })),
-                    {
-                        id: 'envio',
-                        title: `Envío (${shipping.shippingMethod})`,
-                        unit_price: shipping.shippingFee,
-                        quantity: 1,
-                        currency_id: 'ARS',
-                    },
+                    ...(shippingFee > 0
+                        ? [{
+                            id: 'envio',
+                            title: `Envío (${shipping.shippingMethod})`,
+                            unit_price: shippingFee,
+                            quantity: 1,
+                            currency_id: 'ARS',
+                        }]
+                        : []),
                 ],
                 back_urls: {
                     success: `https://cr4fl21p-3000.brs.devtunnels.ms/orders/${order.id}`,
@@ -107,5 +111,3 @@ export async function createOrderAndPreference(
         };
     }
 }
-
-

@@ -4,6 +4,7 @@ import { createShippingDetails } from "@/app/actions/shipping/createShippingDeta
 import { redirect } from "next/navigation";
 
 export async function handleSubmit(formData: FormData) {
+
   const result = await createShippingDetails(formData);
 
   if (!result.success) {

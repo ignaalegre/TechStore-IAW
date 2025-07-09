@@ -30,7 +30,7 @@ export function NotificationButtonDesktop() {
 
   return (
     <div className="relative inline-flex items-center ">
-      <Button variant="ghost" onClick={() => router.push("/notifications")}>
+      <Button variant="ghost" onClick={() => router.push("/notifications")} aria-label="Ver notificaciones">
         {hasNotifications ? (
           <Bell className="text-sky-500 dark:text-sky-700 w-5 h-5 " />
         ) : (

@@ -15,7 +15,7 @@ export default function CategoriesPanel({ categories }: { categories: Category[]
           <Link href={`/category?c=${featured.slug}&page=1`}>
             <Image
               src={featured.image}
-              alt={featured.name}
+              alt=""
               fill
               className="object-cover items-center"
             />
@@ -38,7 +38,7 @@ export default function CategoriesPanel({ categories }: { categories: Category[]
             <Link href={`/category?c=${cat.slug}&page=1`}>
               <Image
                 src={cat.image}
-                alt={cat.name}
+                alt=""
                 fill
                 className="object-cover"
               />

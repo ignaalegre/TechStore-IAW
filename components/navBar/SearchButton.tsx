@@ -38,6 +38,7 @@ export function SearchButton() {
         variant="ghost"
         className="flex text-muted-foreground items-center gap-2"
         onClick={() => setOpen(!open)}
+        aria-label="Buscar productos"
       >
         <SearchIcon />
       </Button>

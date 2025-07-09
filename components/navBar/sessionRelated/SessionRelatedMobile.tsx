@@ -5,6 +5,7 @@ import { HomeIcon, LogInIcon, LogOutIcon } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { NotificationButtonMobile } from "../NotificationsButton";
+import AdminDashboardButtonMobile from "../AdminDashboardButtonMobile";
 
 export function SessionRelatedMobile() {
   const { data: session } = useSession();
@@ -25,6 +26,9 @@ export function SessionRelatedMobile() {
           </Button>
           <NotificationButtonMobile />
           <CartClientPartMobile />
+          {session.user.role == 'ADMIN' ? (
+            <AdminDashboardButtonMobile />
+          ) : (<></>)}
           <Button
             variant="ghost"
             className="flex items-center gap-3 justify-start w-full text-muted-foreground text-lg font-light font-mono"

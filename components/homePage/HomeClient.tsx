@@ -94,36 +94,36 @@ export default function HomeClient({ products, categories }: Props) {
       <div className="w-full max-w-7xl mb-4 mx-auto py-10 px-6 text-center grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm border-b-2 border-accent">
         <div>
           <span className="text-3xl">🚚</span>
-          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+          <h2 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
             Envíos a todo el país
-          </h3>
+          </h2>
           <p className="text-gray-500 dark:text-gray-400">
             Rápido y seguro, desde nuestro depósito.
           </p>
         </div>
         <div>
           <span className="text-3xl">💳</span>
-          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+          <h2 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
             12 cuotas sin interés
-          </h3>
+          </h2>
           <p className="text-gray-500 dark:text-gray-400">
             Pagá como quieras, sin recargo.
           </p>
         </div>
         <div>
           <span className="text-3xl">🛠️</span>
-          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+          <h2 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
             Armado profesional
-          </h3>
+          </h2>
           <p className="text-gray-500 dark:text-gray-400">
             Asesoramiento para tu setup ideal.
           </p>
         </div>
         <div>
           <span className="text-3xl">📞</span>
-          <h3 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
+          <h2 className="font-semibold mt-2 text-grey-700 dark:text-gray-100">
             Atención personalizada
-          </h3>
+          </h2>
           <p className="text-gray-500 dark:text-gray-400">
             Te respondemos en menos de 24hs.
           </p>

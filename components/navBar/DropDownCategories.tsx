@@ -23,15 +23,11 @@ export async function DropDownCategories() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div className="hidden md:flex items-center space-x-4">
-          <Button variant="ghost" className="flex items-center gap-2">
-            <Gamepad2 className="w-4 h-4 text-muted-foreground" />
-            <span className="hidden lg:inline text-muted-foreground">
-              Productos{" "}
-            </span>
-            <ChevronDownIcon className="w-4 h-4 text-muted-foreground" />
-          </Button>
-        </div>
+        <Button variant="ghost" className="flex items-center gap-2 hidden md:flex">
+          <Gamepad2 className="w-4 h-4 text-muted-foreground" />
+          <span className="hidden lg:inline text-muted-foreground">Productos</span>
+          <ChevronDownIcon className="w-4 h-4 text-muted-foreground" />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 text-muted-foreground" align="start">
         <DropdownMenuGroup>

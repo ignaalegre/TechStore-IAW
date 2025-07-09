@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent  max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200  shadow-md dark:bg-gray-900 dark:border-gray-800 hover:transform hover:scale-102 transition-transform duration-300">
+    <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200 shadow-md dark:bg-gray-800 dark:border-gray-700 hover:transform hover:scale-102 transition-transform duration-300">
       <div className="relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl">
         <CldImage
           src={product.image}
@@ -38,9 +38,9 @@ export function ProductCard({ product }: { product: Product }) {
         />
       </div>
       <div className="mt-4 px-5 pb-5">
-        <h5 className="text-xl tracking-tight text-slate-900 dark:text-white font-light">
+        <h2 className="text-xl tracking-tight text-slate-900 dark:text-white font-light">
           {product.name}
-        </h5>
+        </h2>
         <div className="mt-6 mb-5 flex items-center justify-between">
           <p>
             <span className="text-3xl font-bold text-slate-900 dark:text-white">
@@ -56,14 +56,14 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <Button
-          className="flex items-center justify-center font-mono rounded-md bg-green-600  hover:bg-green-500 px-5 py-2.5 text-center text-sm font-medium text-white w-full hover:scale-105 transition-transform duration-300"
+          className="flex items-center justify-center font-mono rounded-md bg-green-700 hover:bg-green-600 px-5 py-2.5 text-center text-sm font-medium text-white w-full hover:scale-105 transition-transform duration-300"
           onClick={handleAddToCart}
         >
           <ShoppingCart className="mr-2 h-5 w-5" />
           Agregar al carrito
         </Button>
         <Button
-          className="flex items-center  mt-2 justify-center  font-mono rounded-md bg-slate-800 dark:bg-slate-600 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-500  w-full hover:scale-105 transition-transform duration-300"
+          className="flex items-center mt-2 justify-center font-mono rounded-md bg-slate-900 dark:bg-slate-700 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-700 dark:hover:bg-slate-600 w-full hover:scale-105 transition-transform duration-300"
           onClick={handleProductClick}
         >
           <InfoIcon className="mr-2 h-5 w-5" />

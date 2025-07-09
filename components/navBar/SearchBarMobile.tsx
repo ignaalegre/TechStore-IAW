@@ -24,7 +24,7 @@ export function SearchBarMobile() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <Button type="submit" variant="outline" onClick={(e) => handleSubmit(e)}>
+      <Button type="submit" variant="outline" onClick={(e) => handleSubmit(e)} aria-label="Buscar productos">
         <SearchIcon className="w-4 h-4 text-muted-foreground" />
       </Button>
     </div>

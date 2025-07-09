@@ -5,13 +5,15 @@ import { CheckoutButton } from "./CheckoutButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { Package, MapPin, Phone, Truck, CreditCard } from "lucide-react";
+import { Package, MapPin, Phone, Truck, CreditCard, Gift } from "lucide-react";
 
 type Props = {
   params: {
     shippingId: string;
   };
 };
+
+const FREE_SHIPPING_THRESHOLD = 500000;
 
 export default async function CheckoutPage({ params }: Props) {
   const cartResponse = await getCart();
@@ -20,7 +22,7 @@ export default async function CheckoutPage({ params }: Props) {
   }
 
   const cart = cartResponse.data;
-  const total = cart.items.reduce(
+  const subtotal = cart.items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
@@ -36,7 +38,10 @@ export default async function CheckoutPage({ params }: Props) {
   }
 
   const shipping = shippingResponse.data;
-  const grandTotal = total + shipping.shippingFee;
+
+  const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const shippingCost = isFreeShipping ? 0 : shipping.shippingFee;
+  const grandTotal = subtotal + shippingCost;
 
   return (
     <div className="min-h-screen py-8 px-4">
@@ -49,6 +54,12 @@ export default async function CheckoutPage({ params }: Props) {
           <p className="text-gray-600 dark:text-gray-400">
             Revisa tu pedido antes de finalizar la compra
           </p>
+          {isFreeShipping && (
+            <div className="mt-4 inline-flex items-center gap-2 bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400 px-4 py-2 rounded-full text-sm font-medium">
+              <Gift className="h-4 w-4" />
+              ¡Envío gratis !
+            </div>
+          )}
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -136,10 +147,35 @@ export default async function CheckoutPage({ params }: Props) {
                       {shipping.shippingMethod}
                     </p>
                   </div>
-                  <Badge variant="outline" className="text-sm">
-                    ${shipping.shippingFee.toFixed(2)}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    {isFreeShipping ? (
+                      <>
+                        <Badge
+                          variant="outline"
+                          className="text-sm line-through text-gray-400"
+                        >
+                          ${shipping.shippingFee.toFixed(2)}
+                        </Badge>
+                        <Badge className="text-sm bg-green-600 hover:bg-green-700">
+                          $0.00
+                        </Badge>
+                      </>
+                    ) : (
+                      <Badge variant="outline" className="text-sm">
+                        ${shipping.shippingFee.toFixed(2)}
+                      </Badge>
+                    )}
+                  </div>
                 </div>
+                {!isFreeShipping && subtotal > 0 && (
+                  <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+                    <p className="text-sm text-blue-800 dark:text-blue-400">
+                      💡 Agrega $
+                      {(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} más para
+                      obtener envío gratis
+                    </p>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -156,27 +192,45 @@ export default async function CheckoutPage({ params }: Props) {
                 <div className="space-y-3">
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Subtotal</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>${subtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Envío</span>
-                    <span>${shipping.shippingFee.toFixed(2)}</span>
+                    <div className="flex items-center gap-2">
+                      {isFreeShipping ? (
+                        <>
+                          <span className="line-through text-gray-400">
+                            ${shipping.shippingFee.toFixed(2)}
+                          </span>
+                          <span className="text-green-600 dark:text-green-400 font-medium">
+                            $0.00
+                          </span>
+                        </>
+                      ) : (
+                        <span>${shipping.shippingFee.toFixed(2)}</span>
+                      )}
+                    </div>
                   </div>
                   <Separator />
                   <div className="flex justify-between text-xl font-bold text-gray-900 dark:text-gray-100">
                     <span>Total</span>
                     <span>${grandTotal.toFixed(2)}</span>
                   </div>
+                  {isFreeShipping && (
+                    <div className="text-sm text-green-600 dark:text-green-400 font-medium">
+                      Ahorraste ${shipping.shippingFee.toFixed(2)} en envío
+                    </div>
+                  )}
                 </div>
 
-                <div className="pt-4 ">
+                <div className="pt-4">
                   <CheckoutButton cart={cart} shippingId={shipping.id} />
                 </div>
 
                 <div className="text-xs text-gray-500 dark:text-gray-400 text-center pt-2">
                   <p>
                     Al proceder con el pago, aceptas nuestros términos y
-                    condiciones
+                    condiciones.
                   </p>
                 </div>
               </CardContent>

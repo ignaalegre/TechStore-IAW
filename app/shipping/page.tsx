@@ -456,6 +456,9 @@ export default function ShippingPage() {
                 </div>
               )}
 
+              <Label className="block text-sm font-bold border-2 p-4 rounded-2xl mx-auto text-center w-full">
+                El envío es gratis para compras mayores a $500,000.
+              </Label>
               <div className="pt-6">
                 <Button
                   type="submit"

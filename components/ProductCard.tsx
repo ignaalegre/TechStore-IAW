@@ -7,7 +7,7 @@ import { addToCart } from "@/app/actions/cart/addToCart";
 import { Product } from "@prisma/client";
 import { CldImage } from "next-cloudinary";
 
-const PRECIO_ENVIO_GRATIS = 100;
+const PRECIO_ENVIO_GRATIS = 500000;
 
 export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();

@@ -38,7 +38,7 @@ export function Header() {
           </CarouselItem>
           <CarouselItem>
             <h1 className="text-md text-gray-600 dark:text-gray-400 font-mono font-light text-center mb-4">
-              10% de descuento abonando con efectivo o transferencia.
+              Armado y Asesoramiento personalizado.
             </h1>
           </CarouselItem>
         </CarouselContent>

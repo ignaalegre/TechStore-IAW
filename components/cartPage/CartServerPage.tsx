@@ -1,11 +1,12 @@
 "use client";
+
 import Link from "next/link";
 import { CartItemControls } from "./CartItemControls";
 import type { Cart, CartItem, Product } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import { CldImage } from "next-cloudinary";
 import ShippingCost from "../productPage/ShippingCost";
-import { ShoppingCart, ArrowLeft, Package } from "lucide-react";
+import { ShoppingCart, ArrowLeft, Package, Truck } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import React from "react";
@@ -22,7 +23,13 @@ type CartServerPageProps = {
   cart: FullCart;
 };
 
+const FREE_SHIPPING_THRESHOLD = 500000;
+
 export default function CartServerPage({ cart }: CartServerPageProps) {
+  const [shippingCost, setShippingCost] = React.useState<number>(0);
+  const [postalCode, setPostalCode] = React.useState<string>("");
+  const [provinceCode, setProvinceCode] = React.useState<string>("");
+
   if (cart.items.length === 0) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center py-20">
@@ -50,10 +57,6 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
     return `$${price.toFixed(2)}`;
   };
 
-  const [shippingCost, setShippingCost] = React.useState<number>(0);
-  const [postalCode, setPostalCode] = React.useState<string>("");
-  const [provinceCode, setProvinceCode] = React.useState<string>("");
-
   const subtotal = cart.items.reduce(
     (total, item) => total + item.product.price * item.quantity,
     0
@@ -64,10 +67,16 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
     0
   );
 
-  const total = subtotal + shippingCost;
+  // Check if eligible for free shipping
+  const isFreeShippingEligible = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const finalShippingCost = isFreeShippingEligible ? 0 : shippingCost;
+  const total = subtotal + finalShippingCost;
+
+  // Calculate how much more needed for free shipping
+  const amountNeededForFreeShipping = FREE_SHIPPING_THRESHOLD - subtotal;
 
   return (
-    <div className="min-h-screen ">
+    <div className="min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
@@ -93,6 +102,33 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
             </Badge>
           </div>
         </div>
+
+        {/* Free Shipping Banner */}
+        {isFreeShippingEligible ? (
+          <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+            <div className="flex items-center gap-2 text-green-800 dark:text-green-300">
+              <Truck className="h-5 w-5" />
+              <span className="font-semibold">Tu compra llega gratis!!</span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1">
+              Envio gratuito para compras superiores a $500.000
+            </p>
+          </div>
+        ) : (
+          <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+            <div className="flex items-center gap-2 text-blue-800 dark:text-blue-200">
+              <Truck className="h-5 w-5" />
+              <span className="font-semibold">
+                Envío gratis en pedidos de{" "}
+                {formatPrice(FREE_SHIPPING_THRESHOLD)} o más
+              </span>
+            </div>
+            <p className="text-sm text-blue-600 dark:text-blue-300 mt-1">
+              Agrega {formatPrice(amountNeededForFreeShipping)} más para obtener
+              envío gratuito
+            </p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Lista de productos */}
@@ -143,7 +179,6 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
                             </div>
                           </div>
 
-                          {/* Controls and Total */}
                           <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-4 sm:gap-3">
                             <CartItemControls
                               productId={item.productId}
@@ -151,7 +186,9 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
                             />
                             <div className="text-right">
                               <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                                {formatPrice(total)}
+                                {formatPrice(
+                                  item.product.price * item.quantity
+                                )}
                               </div>
                               <div className="text-xs text-gray-500 dark:text-gray-400">
                                 Total
@@ -190,11 +227,30 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
 
                 {/* Shipping */}
                 <div className="flex justify-between items-center">
-                  <ShippingCost
-                    onShippingChange={setShippingCost}
-                    onPostalCodeChange={setPostalCode}
-                    onProvinciaChange={setProvinceCode}
-                  />
+                  {isFreeShippingEligible ? (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-600 dark:text-gray-400">
+                          Envío
+                        </span>
+                        <Badge
+                          variant="secondary"
+                          className="text-xs bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                        >
+                          GRATIS
+                        </Badge>
+                      </div>
+                      <span className="font-semibold text-green-600 dark:text-green-400">
+                        {formatPrice(0)}
+                      </span>
+                    </>
+                  ) : (
+                    <ShippingCost
+                      onShippingChange={setShippingCost}
+                      onPostalCodeChange={setPostalCode}
+                      onProvinciaChange={setProvinceCode}
+                    />
+                  )}
                 </div>
 
                 <Separator />
@@ -223,7 +279,6 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
                     Proceder al pago
                   </Button>
                 </Link>
-
                 <Link href="/products" className="block">
                   <Button
                     variant="outline"
@@ -236,7 +291,6 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
                 </Link>
               </div>
 
-              {/* Security badges or additional info */}
               <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <Package className="h-4 w-4" />

@@ -26,6 +26,7 @@ import { updateOrderStatus } from "@/app/actions/orders/updateOrderStatus";
 import { toast } from "react-hot-toast";
 import type { OrderStatus } from "@prisma/client";
 import { useState } from "react";
+import { createNotification } from "@/app/actions/notifications/createNotification";
 
 export type FullOrder = {
   id: number;
@@ -107,7 +108,19 @@ export default function OrdersPageClient({ initialOrders, pagination }: Props) {
         order.id.toString() === id ? { ...order, status: newStatus } : order
       )
     );
-
+    const formData = new FormData();
+    formData.append(
+      "userId",
+      orders.find((order) => order.id.toString() === id)?.user.id.toString() ||
+        ""
+    );
+    formData.append(
+      "message",
+      `El estado del pedido #${id} ha cambiado a ${newStatus}`
+    );
+    formData.append("read", "false");
+    formData.append("orderId", id);
+    createNotification(formData);
     toast.success("Estado del pedido actualizado correctamente");
   };
 

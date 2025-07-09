@@ -50,6 +50,7 @@ if (!allowedStatuses.includes(newStatus)) {
         await db.order.update({
         where: { id: orderId },
         data: { status: newStatus as OrderStatus },
+
 });
     } catch (error) {
         console.error('Error al obtener la orden por ID:', error);

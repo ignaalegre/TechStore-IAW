@@ -15,19 +15,22 @@ export default function Footer() {
           <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">
             Productos
           </h4>
-          <ul className="space-y-1">
+          <ul className="space-y-1 text-muted-foreground">
             <li>
-              <a href="/products" className="hover:underline">
+              <a
+                href="/products"
+                className="hover:underline text-inherit no-underline"
+              >
                 Todos los productos
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Ofertas
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Novedades
               </a>
             </li>
@@ -40,17 +43,17 @@ export default function Footer() {
           </h4>
           <ul className="space-y-1">
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Quiénes somos
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Contacto
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Preguntas frecuentes
               </a>
             </li>
@@ -63,17 +66,17 @@ export default function Footer() {
           </h4>
           <ul className="space-y-1">
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Instagram
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Twitter
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
+              <a href="#" className="hover:underline text-inherit no-underline">
                 Facebook
               </a>
             </li>

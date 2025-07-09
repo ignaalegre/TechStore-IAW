@@ -37,7 +37,6 @@ export function ShippingCalculator({
     number | null
   >(null);
 
-  // Reset shipping cost on method/provincia/postalCode change
   useEffect(() => {
     if (shippingMethod === "pickup") {
       setShippingCost(0);

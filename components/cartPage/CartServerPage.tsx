@@ -1,11 +1,14 @@
-"use client"
-
-import Image from "next/image";
+"use client";
 import Link from "next/link";
 import { CartItemControls } from "./CartItemControls";
-import { Cart, CartItem, Product } from "@prisma/client";
+import type { Cart, CartItem, Product } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import { CldImage } from "next-cloudinary";
+import ShippingCost from "../productPage/ShippingCost";
+import { ShoppingCart, ArrowLeft, Package } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import React from "react";
 
 type FullCartItem = CartItem & {
   product: Product;
@@ -22,10 +25,22 @@ type CartServerPageProps = {
 export default function CartServerPage({ cart }: CartServerPageProps) {
   if (cart.items.length === 0) {
     return (
-      <div className="text-center py-20 text-muted-foreground">
-        <h2 className="text-2xl font-semibold mb-4">Tu carrito está vacío 🛒</h2>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center py-20">
+        <div className="bg-gray-50 dark:bg-gray-800 rounded-full p-6 mb-6">
+          <ShoppingCart className="h-16 w-16 text-gray-400" />
+        </div>
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+          Tu carrito está vacío
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-md">
+          Parece que no has agregado ningún producto a tu carrito. ¡Explora
+          nuestra colección y encuentra algo que te guste!
+        </p>
         <Link href="/products">
-          <Button variant="outline">Explorar productos</Button>
+          <Button size="lg" className="gap-2">
+            <Package className="h-4 w-4" />
+            Explorar productos
+          </Button>
         </Link>
       </div>
     );
@@ -35,91 +50,203 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
     return `$${price.toFixed(2)}`;
   };
 
+  const [shippingCost, setShippingCost] = React.useState<number>(0);
+  const [postalCode, setPostalCode] = React.useState<string>("");
+  const [provinceCode, setProvinceCode] = React.useState<string>("");
+
   const subtotal = cart.items.reduce(
     (total, item) => total + item.product.price * item.quantity,
     0
   );
 
+  const totalItems = cart.items.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  const total = subtotal + shippingCost;
+
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-7xl">
-      <h1 className="text-3xl sm:text-4xl font-bold text-center text-gray-800 dark:text-gray-100 mb-10">
-        Carrito de Compras
-      </h1>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Lista de productos */}
-        <div className="lg:col-span-2 space-y-6">
-          {cart.items.map((item) => (
-            <div
-              key={item.productId}
-              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 border border-gray-200 dark:border-gray-700 rounded-xl p-4 shadow-sm bg-white dark:bg-gray-800"
-            >
-              <CldImage
-                src={item.product.image}
-                width={80}
-                height={80}
-                alt={item.product.name}
-                className="rounded-md object-cover"
-              />
-
-              <div className="flex-grow space-y-1">
-                <h2 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-gray-100">
-                  {item.product.name}
-                </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
-                  {item.product.description}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between sm:flex-col sm:items-end gap-4 sm:gap-2 min-w-[120px]">
-                <CartItemControls
-                  productId={item.productId}
-                  quantity={item.quantity}
-                />
-                <span className="text-base font-bold text-gray-700 dark:text-gray-100">
-                  {formatPrice(item.product.price * item.quantity)}
-                </span>
-              </div>
+    <div className="min-h-screen ">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
+        {/* Header */}
+        <div className="mb-8">
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 mb-4"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Continuar comprando
+          </Link>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
+                Carrito de Compras
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-2">
+                {totalItems} {totalItems === 1 ? "artículo" : "artículos"} en tu
+                carrito
+              </p>
             </div>
-          ))}
+            <Badge variant="secondary" className="text-sm">
+              {totalItems} items
+            </Badge>
+          </div>
         </div>
 
-        {/* Resumen de compra */}
-        <div className="p-6 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 shadow-sm space-y-6 h-fit sticky top-24">
-          <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
-            Resumen
-          </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Lista de productos */}
+          <div className="lg:col-span-2">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                  Productos en tu carrito
+                </h2>
+              </div>
+              <div className="divide-y divide-gray-200 dark:divide-gray-700">
+                {cart.items.map((item, index) => (
+                  <div
+                    key={item.productId}
+                    className="p-6 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                  >
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      {/* Product Image */}
+                      <div className="flex-shrink-0">
+                        <div className="w-24 h-24 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+                          <CldImage
+                            src={item.product.image}
+                            width={96}
+                            height={96}
+                            alt={item.product.name}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
 
-          <div className="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>{formatPrice(subtotal)}</span>
-            </div>
+                      {/* Product Details */}
+                      <div className="flex-grow min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:justify-between gap-4">
+                          <div className="flex-grow">
+                            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">
+                              {item.product.name}
+                            </h3>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-3">
+                              {item.product.description}
+                            </p>
+                            <div className="flex items-center gap-4">
+                              <span className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                                {formatPrice(item.product.price)}
+                              </span>
+                              <span className="text-sm text-gray-500 dark:text-gray-400">
+                                por unidad
+                              </span>
+                            </div>
+                          </div>
 
-            {/* Total */}
-            <div className="flex justify-between text-base font-bold mt-2 text-gray-900 dark:text-white">
-              <span>Total</span>
-              <span>{formatPrice(subtotal)}</span>
+                          {/* Controls and Total */}
+                          <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-4 sm:gap-3">
+                            <CartItemControls
+                              productId={item.productId}
+                              quantity={item.quantity}
+                            />
+                            <div className="text-right">
+                              <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                                {formatPrice(total)}
+                              </div>
+                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                                Total
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <Link href="/shipping">
-            <Button className="w-full text-base py-2 rounded-md">
-              Ingresar datos de envío
-            </Button>
-          </Link>
+          {/* Resumen de compra */}
+          <div className="lg:col-span-1">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sticky top-24">
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+                Resumen del pedido
+              </h2>
 
-          <Link href="/products">
-            <Button
-              variant="outline"
-              className="w-full text-base py-2 rounded-md"
-            >
-              Seguir comprando
-            </Button>
-          </Link>
+              <Separator className="mb-4" />
+
+              <div className="space-y-4">
+                {/* Subtotal */}
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">
+                    Subtotal ({totalItems}{" "}
+                    {totalItems === 1 ? "artículo" : "artículos"})
+                  </span>
+                  <span className="font-semibold text-gray-900 dark:text-gray-100">
+                    {formatPrice(subtotal)}
+                  </span>
+                </div>
+
+                {/* Shipping */}
+                <div className="flex justify-between items-center">
+                  <ShippingCost
+                    onShippingChange={setShippingCost}
+                    onPostalCodeChange={setPostalCode}
+                    onProvinciaChange={setProvinceCode}
+                  />
+                </div>
+
+                <Separator />
+
+                {/* Total */}
+                <div className="flex justify-between items-center text-lg font-bold">
+                  <span className="text-gray-900 dark:text-gray-100">
+                    Total
+                  </span>
+                  <span className="text-gray-900 dark:text-gray-100">
+                    {formatPrice(total)}
+                  </span>
+                </div>
+
+                <div className="text-xs text-gray-500 dark:text-gray-400 text-center">
+                  Impuestos incluidos. Envío calculado al finalizar la compra.
+                </div>
+              </div>
+
+              <div className="space-y-3 mt-8">
+                <Link
+                  href={`/shipping?cp=${postalCode}&pr=${provinceCode}`}
+                  className="block"
+                >
+                  <Button size="lg" className="w-full">
+                    Proceder al pago
+                  </Button>
+                </Link>
+
+                <Link href="/products" className="block">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full gap-2 bg-transparent"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Seguir comprando
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Security badges or additional info */}
+              <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                  <Package className="h-4 w-4" />
+                  <span>Envío seguro y protegido</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

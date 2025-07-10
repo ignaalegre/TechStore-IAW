@@ -113,7 +113,7 @@ export default function ProductsPageClient({
                                     value={selectedCategory}
                                     onValueChange={setSelectedCategory}
                                 >
-                                    <SelectTrigger className="w-[180px]">
+                                    <SelectTrigger className="w-[180px]" aria-label="Filtrar productos por categoría">
                                         <SelectValue placeholder="Filtrar por categoría." />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -178,7 +178,7 @@ export default function ProductsPageClient({
                                             </TableCell>
                                             <TableCell>
                                                 <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
+                                                    <DropdownMenuTrigger asChild aria-label="Mostrar opciones">
                                                         <Button variant="ghost" className="h-8 w-8 p-0">
                                                             <MoreHorizontal className="h-4 w-4" />
                                                         </Button>

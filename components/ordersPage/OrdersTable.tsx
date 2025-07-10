@@ -109,7 +109,7 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                   onClick={() => toggleRow(order.id)}
                 >
                   <TableCell>
-                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={expandedRows.has(order.id) ? "Ocultar detalles de la orden" : "Mostrar detalles de la orden"}>
                       {expandedRows.has(order.id) ? (
                         <ChevronDown className="h-4 w-4" />
                       ) : (

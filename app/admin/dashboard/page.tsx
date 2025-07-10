@@ -9,6 +9,10 @@ import {
 import { Package, ShoppingCart, Users, TrendingUp } from "lucide-react";
 import { getDashboardStats } from "@/app/actions/stats/getDashboardStats";
 
+export const metadata = {
+  title: "TechStore - Dashboard",
+  description: "Dashboard de administrador"
+}
 export default async function Dashboard() {
   const dashboardRes = await getDashboardStats();
 

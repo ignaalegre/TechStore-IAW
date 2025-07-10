@@ -44,14 +44,7 @@ export default function CategoryClient({
         image: string;
     };
 }) {
-    const router = useRouter();
-    const [activePage, setActivePage] = useState(pagination.currentPage);
     const [selectedSort, setSelectedSort] = useState("name");
-
-    const handlePageChange = (page: number) => {
-        router.push(`/category?c=${category.slug}&page=${page}`);
-        setActivePage(page);
-    };
 
     const sortedProducts = [...products];
     if (selectedSort === "name") {
@@ -92,7 +85,7 @@ export default function CategoryClient({
                     Ordenar por:
                 </span>
                 <Select value={selectedSort} onValueChange={setSelectedSort}>
-                    <SelectTrigger className="w-[180px]">
+                    <SelectTrigger className="w-[180px]" aria-label="Ordenar productos">
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -120,18 +113,15 @@ export default function CategoryClient({
             <Pagination className="mt-6">
                 <PaginationContent>
                     <PaginationItem>
-                        {activePage > 1 && (
-                            <PaginationPrevious onClick={() => handlePageChange(activePage - 1)} />
+                        {pagination.currentPage > 1 && (
+                            <PaginationPrevious href={`?c=${category.slug}&page=${pagination.currentPage - 1}`} />
                         )}
                     </PaginationItem>
                     {Array.from({ length: pagination.totalPages }, (_, index) => {
                         const page = index + 1;
                         return (
                             <PaginationItem key={page}>
-                                <PaginationLink
-                                    onClick={() => handlePageChange(page)}
-                                    isActive={activePage === page}
-                                >
+                                <PaginationLink href={`?c=${category.slug}&page=${page}`} isActive={pagination.currentPage === page}>
                                     {page}
                                 </PaginationLink>
                             </PaginationItem>
@@ -139,8 +129,8 @@ export default function CategoryClient({
                     })}
                     {pagination.totalPages > 5 && <PaginationEllipsis />}
                     <PaginationItem>
-                        {activePage < pagination.totalPages && (
-                            <PaginationNext onClick={() => handlePageChange(activePage + 1)} />
+                        {pagination.currentPage < pagination.totalPages && (
+                            <PaginationNext href={`?c=${category.slug}&page=${pagination.currentPage + 1}`} />
                         )}
                     </PaginationItem>
                 </PaginationContent>

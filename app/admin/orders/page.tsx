@@ -1,6 +1,11 @@
 import { getOrders } from "@/app/actions/orders/getOrders";
-import OrdersPageClient from "./OrdersPage";
+import OrdersPageClient from "../../../components/dashboardPage/ordersPage/OrdersPage";
 import { Sidebar } from "@/components/dashboardPage/AdminSideBar";
+
+export const metadata = {
+  title: "TechStore - Manejar Pedidos",
+  description: "Panel de control de pedidos"
+}
 
 export default async function OrdersPage({
   searchParams,
@@ -8,9 +13,6 @@ export default async function OrdersPage({
   searchParams: { page?: string };
 }) {
   const currentPage = parseInt((await searchParams).page || "1", 10);
-
-  //TODO
-  // Implement server-side pagination, sorting, and filtering
 
   const result = await getOrders({
     page: currentPage,

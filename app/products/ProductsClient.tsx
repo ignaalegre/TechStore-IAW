@@ -53,8 +53,8 @@ export default function ProductsClient({ products, pagination }: Props) {
         <span className="text-gray-600 mt-2 dark:text-gray-400 mr-2 font-light text-sm">
           Ordenar por:
         </span>
-        <Select value={selectedSort} onValueChange={setSelectedSort}>
-          <SelectTrigger className="w-[180px]">
+        <Select value={selectedSort} onValueChange={setSelectedSort} >
+          <SelectTrigger className="w-[180px]" aria-label="Ordenar productos">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

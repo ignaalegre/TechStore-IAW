@@ -1,4 +1,4 @@
-"use server";
+
 import MainCarrousel from "@/components/MainCarrousel";
 import { OrdersTable } from "@/components/ordersPage/OrdersTable";
 import { ResizableDemo } from "@/components/ResizableBanner";
@@ -6,6 +6,10 @@ import { getOrdersByUserId } from "../actions/orders/getOrdersByUserId";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 
+export const metadata = {
+  title: "TechStore - Mis Pedidos",
+  description: "Pedidos realizados",
+};
 export default async function OrdersPage() {
   const session = await getServerSession(authOptions);
 

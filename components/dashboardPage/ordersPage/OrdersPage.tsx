@@ -1,4 +1,4 @@
-"use client";
+
 import {
   Table,
   TableBody,
@@ -22,11 +22,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { updateOrderStatus } from "@/app/actions/orders/updateOrderStatus";
-import { toast } from "react-hot-toast";
-import type { OrderStatus } from "@prisma/client";
-import { useState } from "react";
-import { createNotification } from "@/app/actions/notifications/createNotification";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { OrderSelectMobile } from "./OrderSelectMobile";
+import { OrderSelectDesktop } from "./OrderSelectDesktop";
 
 export type FullOrder = {
   id: number;
@@ -81,7 +79,6 @@ type Props = {
 };
 
 export default function OrdersPageClient({ initialOrders, pagination }: Props) {
-  const [orders, setOrders] = useState(initialOrders);
   const formatDate = (date: Date) => {
     return date.toLocaleString("es-AR", {
       year: "numeric",
@@ -90,38 +87,6 @@ export default function OrdersPageClient({ initialOrders, pagination }: Props) {
       hour: "2-digit",
       minute: "2-digit",
     });
-  };
-
-  const handleOrderStatusChange = async (
-    id: string,
-    newStatus: OrderStatus
-  ) => {
-    const result = await updateOrderStatus(id, newStatus);
-
-    if (result?.error) {
-      toast.error(`Error al actualizar el estado: ${result.error}`);
-      return;
-    }
-
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id.toString() === id ? { ...order, status: newStatus } : order
-      )
-    );
-    const formData = new FormData();
-    formData.append(
-      "userId",
-      orders.find((order) => order.id.toString() === id)?.user.id.toString() ||
-        ""
-    );
-    formData.append(
-      "message",
-      `El estado del pedido #${id} ha cambiado a ${newStatus}`
-    );
-    formData.append("read", "false");
-    formData.append("orderId", id);
-    createNotification(formData);
-    toast.success("Estado del pedido actualizado correctamente");
   };
 
   // Mobile card component
@@ -186,24 +151,8 @@ export default function OrdersPageClient({ initialOrders, pagination }: Props) {
             <p className="text-sm font-medium text-muted-foreground mb-2">
               Gestionar Estado
             </p>
-            <Select
-              value={order.status}
-              onValueChange={(value) => {
-                handleOrderStatusChange(
-                  order.id.toString(),
-                  value as OrderStatus
-                );
-              }}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="CREATED">Creado</SelectItem>
-                <SelectItem value="PENDING">Pendiente</SelectItem>
-                <SelectItem value="SUCCESS">Exitoso</SelectItem>
-                <SelectItem value="FAILED">Fallido</SelectItem>
-              </SelectContent>
+            <Select>
+              <OrderSelectMobile order={order} />
             </Select>
           </div>
         </div>
@@ -224,9 +173,47 @@ export default function OrdersPageClient({ initialOrders, pagination }: Props) {
         <CardContent className="p-0">
           {/* Mobile view - Cards */}
           <div className="block 2xl:hidden p-4">
-            {orders.map((order) => (
+            {initialOrders.map((order) => (
               <MobileOrderCard key={order.id} order={order} />
             ))}
+            {/* Paginación mobile */}
+            <div className="2xl:hidden flex justify-center mt-6">
+              <Pagination>
+                <PaginationContent>
+                  {pagination.currentPage > 1 && (
+                    <PaginationItem>
+                      <PaginationPrevious
+                        href={`?page=${pagination.currentPage - 1}`}
+                        className="rounded-md px-3 py-1.5 text-sm font-medium bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      />
+                    </PaginationItem>
+                  )}
+
+                  {Array.from({ length: pagination.totalPages }, (_, index) => (
+                    <PaginationItem key={index}>
+                      <PaginationLink
+                        href={`?page=${index + 1}`}
+                        isActive={pagination.currentPage === index + 1}
+                        className={`rounded-md px-3 py-1.5 text-sm font-medium ${pagination.currentPage === index + 1
+                          ? "bg-primary text-white" // activa
+                          : "bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                          }`}
+                      >
+                        {index + 1}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ))}
+
+                  {pagination.currentPage < pagination.totalPages && (
+                    <PaginationItem>
+                      <PaginationNext href={`?page=${pagination.currentPage + 1}`}
+                        className="rounded-md px-3 py-1.5 text-sm font-medium bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700" />
+                    </PaginationItem>
+                  )}
+                </PaginationContent>
+              </Pagination>
+            </div>
+
           </div>
 
           {/* Desktop view - Table */}
@@ -315,31 +302,52 @@ export default function OrdersPageClient({ initialOrders, pagination }: Props) {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Select
-                          value={order.status}
-                          onValueChange={(value) =>
-                            handleOrderStatusChange(
-                              order.id.toString(),
-                              value as OrderStatus
-                            )
-                          }
-                        >
-                          <SelectTrigger className="w-[100px] md:w-[130px]">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="CREATED">Creado</SelectItem>
-                            <SelectItem value="PENDING">Pendiente</SelectItem>
-                            <SelectItem value="SUCCESS">Recibido</SelectItem>
-                            <SelectItem value="FAILED">Cancelado</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <OrderSelectDesktop order={order} />
                       </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             </div>
+
+            {/* Paginación desktop */}
+            <div className="hidden 2xl:flex justify-center mt-6">
+              <Pagination>
+                <PaginationContent>
+                  {pagination.currentPage > 1 && (
+                    <PaginationItem>
+                      <PaginationPrevious
+                        href={`?page=${pagination.currentPage - 1}`}
+                        className="rounded-md px-3 py-1.5 text-sm font-medium bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      />
+                    </PaginationItem>
+                  )}
+
+                  {Array.from({ length: pagination.totalPages }, (_, index) => (
+                    <PaginationItem key={index}>
+                      <PaginationLink
+                        href={`?page=${index + 1}`}
+                        isActive={pagination.currentPage === index + 1}
+                        className={`rounded-md px-3 py-1.5 text-sm font-medium ${pagination.currentPage === index + 1
+                          ? "bg-primary text-white" // activa
+                          : "bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                          }`}
+                      >
+                        {index + 1}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ))}
+
+                  {pagination.currentPage < pagination.totalPages && (
+                    <PaginationItem>
+                      <PaginationNext href={`?page=${pagination.currentPage + 1}`}
+                        className="rounded-md px-3 py-1.5 text-sm font-medium bg-white text-gray-700 hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700" />
+                    </PaginationItem>
+                  )}
+                </PaginationContent>
+              </Pagination>
+            </div>
+
           </div>
         </CardContent>
       </Card>

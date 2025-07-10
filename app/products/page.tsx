@@ -7,6 +7,11 @@ interface SearchParams {
   };
 }
 
+export const metadata = {
+  title: "TechStore - Productos",
+  description: "Página de productos",
+};
+
 export default async function ProductsPage({ searchParams }: SearchParams) {
   const page = (await searchParams).page ? parseInt((await searchParams).page, 10) : 1;
 

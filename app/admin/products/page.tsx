@@ -2,6 +2,10 @@ import { getCategories } from "@/app/actions/categories/getCategories";
 import ProductsPageClient from "./ProductsPageClient";
 import { getAllProducts } from "@/app/actions/products/getAllProducts";
 
+export const metadata = {
+  title: "TechStore - Manejar Productos",
+  description: "Panel de control de productos"
+}
 export default async function ProductsPage() {
   const categoriesRes = await getCategories();
   const productsRes = await getAllProducts();

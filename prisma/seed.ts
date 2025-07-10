@@ -8,15 +8,7 @@ async function main() {
 
   console.log("Crear al usuario con email momorelojero@gmail.com para asignarle orders de prueba");
 
-  const user = await db.user.findUnique({
-    where: {
-      email: "momorelojero@gmail.com",
-    },
-  });
 
-  if (!user) {
-    throw new Error("Debe crearse desde el Server al menos un usuario para ejecutar la seed, asi se le asignan orders de prueba.");
-  }
 
   // Crear categorías
   const categories = [
@@ -140,74 +132,7 @@ async function main() {
     products.push(p);
   }
 
-  const shipping1 = await db.shippingDetails.create({
-    data: {
-      address: "Villa Nashe",
-      phone: "1234567890",
-      city: "Nordelta",
-      postalCode: "C1000",
-      provincia: "Buenos Aires",
-      shippingMethod: "Express",
-      shippingFee: 500,
-    },
-  });
-
-  const order1 = await db.order.create({
-    data: {
-      userId: user.id,
-      status: "CREATED",
-      totalPrice: products[0].price + products[1].price + shipping1.shippingFee,
-      shippingId: shipping1.id,
-      items: {
-        create: [
-          {
-            productId: products[0].id,
-            quantity: 1,
-          },
-          {
-            productId: products[1].id,
-            quantity: 1,
-          },
-        ],
-      },
-    },
-  });
-
-  const shipping2 = await db.shippingDetails.create({
-    data: {
-      address: "Antezana 247",
-      phone: "1234567890",
-      city: "La plata",
-      postalCode: "X5000",
-      provincia: "Negros Aires",
-      shippingMethod: "Standard",
-      shippingFee: 300,
-    },
-  });
-
-  const order2 = await db.order.create({
-    data: {
-      userId: user.id,
-      status: "CREATED",
-      totalPrice: products[2].price + shipping2.shippingFee,
-      shippingId: shipping2.id,
-      items: {
-        create: [
-          {
-            productId: products[2].id,
-            quantity: 1,
-          },
-        ],
-      },
-    },
-  });
-    const notification1 = await db.notification.create({
-    data: {
-      userId: user.id,
-      message: "Notificación de prueba jijo",
-      orderId: order1.id,
-    },
-  });
+  
 
   console.log("Seed ejecutada correctamente");
 }

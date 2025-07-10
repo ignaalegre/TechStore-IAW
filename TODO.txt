@@ -1,7 +1,7 @@
 
 General:
 
-[ 🚫 ] Conectar BackEnd con FrontEnd
+[ ✅ ] Conectar BackEnd con FrontEnd
 
 FrontEnd:
 
@@ -26,26 +26,9 @@ FrontEnd:
 
 [ ✅ ] Página de carrito
 
-[ 🚫 ] Página de Checkout (La voy a hacer cuando ya tengamos implementado todo el tema de la compra)
+[ ✅ ] Página de Checkout (La voy a hacer cuando ya tengamos implementado todo el tema de la compra)
 
 [ ✅ ] Página 404
-
-
-BackEnd:
-
-[ 🚫 ] Usar alguna API de terceros
-
-[ 🚫 ] Publicar y editar productos
-
-[ 🚫 ] Search products por nombre, que se pueda ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
-
-[ 🚫 ] Recuperar productos por Categorias que se pueda ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
-
-[ 🚫 ] Recuperar todos los productos por Categorias que se  ordenar alfabeticamente, por precio ascendente y descendente, y con paginado (devuelva 10 items x pagina), y ademas devuelva la cantidad de paginas
-
-[ 🚫 ] Tener Pedidos en la BD vinculados a un estado y a un usuario
-
-[ ⌛️ ] MP
 
 
 

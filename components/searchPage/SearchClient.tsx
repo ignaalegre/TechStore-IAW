@@ -16,7 +16,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { SearchIcon, ChevronDown, ChevronUp, AArrowDown } from "lucide-react";
+import { SearchIcon, ChevronDown, ChevronUp, AArrowDown, AArrowUp } from "lucide-react";
 
 type Filters = {
     name?: string;
@@ -25,6 +25,7 @@ type Filters = {
     maxPrice?: number;
     page: number;
     pageSize: number;
+    sortBy?: string;
 };
 
 export default function SearchClient({
@@ -51,7 +52,9 @@ export default function SearchClient({
     const [minPrice, setMinPrice] = useState(filters.minPrice?.toString() ?? "");
     const [maxPrice, setMaxPrice] = useState(filters.maxPrice?.toString() ?? "");
     const [activePage, setActivePage] = useState(filters.page);
-    const [sortBy, setSortBy] = useState<"name" | "priceAsc" | "priceDesc">("name");
+    const [sortBy, setSortBy] = useState<"name-asc" | "name-desc" | "price-asc" | "price-desc">(
+        (filters.sortBy as any) ?? "name-asc"
+    );
 
     const onSearch = () => {
         const params = new URLSearchParams();
@@ -61,6 +64,7 @@ export default function SearchClient({
         if (maxPrice) params.set("maxPrice", maxPrice);
         params.set("page", "1");
         params.set("pageSize", filters.pageSize.toString());
+        if (sortBy) params.set("sortBy", sortBy);
         router.push(`/search?${params.toString()}`);
         setActivePage(1);
     };
@@ -73,15 +77,22 @@ export default function SearchClient({
         if (maxPrice) params.set("maxPrice", maxPrice);
         params.set("page", page.toString());
         params.set("pageSize", filters.pageSize.toString());
+        if (sortBy) params.set("sortBy", sortBy);
         router.push(`/search?${params.toString()}`);
         setActivePage(page);
     };
 
-    // Sorteo en el front
-    const sorted = [...products];
-    if (sortBy === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
-    if (sortBy === "priceAsc") sorted.sort((a, b) => a.price - b.price);
-    if (sortBy === "priceDesc") sorted.sort((a, b) => b.price - a.price);
+    function buildSearchURL(page: number) {
+        const params = new URLSearchParams();
+        if (name) params.set("q", name);
+        if (categoryId) params.set("categoryId", categoryId);
+        if (minPrice) params.set("minPrice", minPrice);
+        if (maxPrice) params.set("maxPrice", maxPrice);
+        if (sortBy) params.set("sortBy", sortBy);
+        params.set("page", page.toString());
+        params.set("pageSize", filters.pageSize.toString());
+        return `/search?${params.toString()}`;
+    }
 
     // Ejemplo estático de categorías; podés reemplazarlo por fetch si querés
 
@@ -100,10 +111,17 @@ export default function SearchClient({
 
                 <Select
                     value={categoryId}
-                    onValueChange={v => setCategoryId(v)}
+                    onValueChange={v => {
+                        if (v === "all") {
+                            setCategoryId("");
+                        } else {
+                            setCategoryId(v);
+                        }
+                    }}
                 >
-                    <SelectTrigger><SelectValue placeholder="Categoría" /></SelectTrigger>
+                    <SelectTrigger aria-label="Seleccionar categoría"><SelectValue placeholder="Categoría" /></SelectTrigger>
                     <SelectContent>
+                        <SelectItem value="all">Todas las categorías</SelectItem>
                         {categories.map(cat => (
                             <SelectItem key={cat.id} value={cat.id.toString()}>
                                 {cat.name}
@@ -136,18 +154,20 @@ export default function SearchClient({
             <div className="flex items-center mb-4">
                 <span className="mr-2 text-sm">Ordenar por:</span>
                 <Select value={sortBy} onValueChange={v => setSortBy(v as any)}>
-                    <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="w-40" aria-label="Ordenar productos"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="name">Nombre <AArrowDown /></SelectItem>
-                        <SelectItem value="priceAsc">Menor precio <ChevronDown /></SelectItem>
-                        <SelectItem value="priceDesc">Mayor precio <ChevronUp /></SelectItem>
+                        <SelectItem value="name-asc">Nombre <AArrowDown /></SelectItem>
+                        <SelectItem value="name-desc">Nombre <AArrowUp /></SelectItem>
+                        <SelectItem value="price-asc">Menor precio <ChevronDown /></SelectItem>
+                        <SelectItem value="price-desc">Mayor precio <ChevronUp /></SelectItem>
                     </SelectContent>
                 </Select>
+
             </div>
 
             {/* RESULTADOS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {sorted.map(p => (
+                {products.map(p => (
                     <ProductCard key={p.id} product={p} />
                 ))}
             </div>
@@ -157,13 +177,13 @@ export default function SearchClient({
                 <PaginationContent>
                     <PaginationItem>
                         {activePage > 1 && (
-                            <PaginationPrevious onClick={() => onPageChange(activePage - 1)} />
+                            <PaginationPrevious href={buildSearchURL(activePage - 1)} />
                         )}
                     </PaginationItem>
                     {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map(n => (
                         <PaginationItem key={n}>
                             <PaginationLink
-                                onClick={() => onPageChange(n)}
+                                href={buildSearchURL(n)}
                                 isActive={activePage === n}
                             >
                                 {n}
@@ -172,7 +192,7 @@ export default function SearchClient({
                     ))}
                     <PaginationItem>
                         {activePage < pagination.totalPages && (
-                            <PaginationNext onClick={() => onPageChange(activePage + 1)} />
+                            <PaginationNext href={buildSearchURL(activePage + 1)} />
                         )}
                     </PaginationItem>
                 </PaginationContent>

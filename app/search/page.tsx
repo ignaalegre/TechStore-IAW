@@ -3,6 +3,11 @@ import { getProducts } from "@/app/actions/products/getProducts";
 import SearchClient from "../../components/searchPage/SearchClient";
 import { getCategories } from "../actions/categories/getCategories";
 
+export const metadata = {
+    title: "TechStore - Buscar Productos",
+    description: "Página de búsqueda"
+}
+
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
     const {
         q = "",
@@ -11,6 +16,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         maxPrice,
         page = "1",
         pageSize = "12",
+        sortBy,
     } = await searchParams;
 
     // Parseo y coerción:
@@ -21,6 +27,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
         page: parseInt(page, 10),
         pageSize: parseInt(pageSize, 10),
+        sort: sortBy
     };
 
     const result = await getProducts(params);

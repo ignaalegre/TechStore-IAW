@@ -9,6 +9,7 @@ type GetProductsParams = {
     maxPrice?: number;
     page?: number;
     pageSize?: number;
+    sort?: string;
 };
 
 export async function getProducts(params: GetProductsParams = {}) {
@@ -19,6 +20,7 @@ export async function getProducts(params: GetProductsParams = {}) {
         maxPrice,
         page = 1,
         pageSize = 10,
+        sort,
     } = params;
 
     // Validaciones
@@ -39,6 +41,27 @@ export async function getProducts(params: GetProductsParams = {}) {
     }
 
     try {
+        let orderBy: any = undefined;
+
+        if (sort) {
+            switch (sort) {
+                case 'name-asc':
+                    orderBy = { name: 'asc' };
+                    break;
+                case 'name-desc':
+                    orderBy = { name: 'desc' };
+                    break;
+                case 'price-asc':
+                    orderBy = { price: 'asc' };
+                    break;
+                case 'price-desc':
+                    orderBy = { price: 'desc' };
+                    break;
+                default:
+                    return { error: 'Parámetro de ordenamiento inválido', status: 400 };
+            }
+        }
+
         const filters: any = {};
 
         if (name && name.trim().length > 0) {
@@ -74,6 +97,7 @@ export async function getProducts(params: GetProductsParams = {}) {
                 where: filters,
                 skip,
                 take: pageSize,
+                orderBy,
             }),
             db.product.count({
                 where: filters,

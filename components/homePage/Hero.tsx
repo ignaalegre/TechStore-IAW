@@ -7,7 +7,7 @@ function Hero() {
       {/* Fondo con imagen y gradiente */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-black/60 z-0" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/20 to-black/10 dark:from-black/90 dark:via-black/60 dark:to-black/20 z-10" />
         <img
           src="/HomePageImages/white-banner.jpg"
           alt="Hardware"
@@ -17,11 +17,11 @@ function Hero() {
 
       {/* Contenido sobre la imagen */}
       <div className="relative z-10 px-6 sm:px-10 md:px-20 max-w-xl space-y-4">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light font-mono tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light font-mono tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] text-white ">
           TechStore
         </h1>
 
-        <p className="text-base sm:text-lg md:text-xl text-gray-200 dark:text-gray-400">
+        <p className="text-base sm:text-lg md:text-xl font-light text-white dark:text-muted-foreground">
           Llevá tu equipo al siguiente nivel.
         </p>
 
@@ -37,4 +37,3 @@ function Hero() {
 }
 
 export default Hero;
-

@@ -9,6 +9,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 export function Header() {
   const plugin = React.useRef(Autoplay({ delay: 5000 }));
@@ -33,7 +34,7 @@ export function Header() {
           </CarouselItem>
           <CarouselItem>
             <h1 className="text-md text-gray-600 dark:text-gray-400 font-mono font-light text-center mb-4">
-              Envios gratis a todo el país a partir de $99,999.
+              Envios gratis a todo el país a partir de ${PRECIO_ENVIO_GRATIS}.
             </h1>
           </CarouselItem>
           <CarouselItem>

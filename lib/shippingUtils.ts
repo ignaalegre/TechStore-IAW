@@ -1,4 +1,5 @@
-
+export const PRECIO_ENVIO_GRATIS = 500000;
+ 
  export  function getProvinciaCode(nombre: string): string | undefined {
     const provincias: Record<string, string> = {
       "ciudad-autonoma-de-buenos-aires": "AR-C",

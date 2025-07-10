@@ -6,6 +6,7 @@ import { mercadopago } from '@/lib/mercadopago';
 import { Preference } from 'mercadopago';
 import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create/types';
 import { getServerSession } from 'next-auth';
+import { PRECIO_ENVIO_GRATIS } from '@/lib/shippingUtils';
 
 type CreateOrderItem = {
     id: number;
@@ -44,7 +45,7 @@ export async function createOrderAndPreference(
             0
         );
 
-        const freeShipping = productsTotal > 500000;
+        const freeShipping = productsTotal > PRECIO_ENVIO_GRATIS;
         const shippingFee = freeShipping ? 0 : shipping.shippingFee;
         const totalPrice = productsTotal + shippingFee;
 

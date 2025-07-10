@@ -18,6 +18,7 @@ import { Product } from "@prisma/client";
 import ShippingCost from "@/components/productPage/ShippingCost";
 import { addToCart } from "@/app/actions/cart/addToCart";
 import { CldImage } from "next-cloudinary";
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 export default function ProductPage({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -26,9 +27,7 @@ export default function ProductPage({ product }: { product: Product }) {
   const [provinceCode, setProvinceCode] = useState<string>("");
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
-    if (
-      newQuantity >= 1
-    ) {
+    if (newQuantity >= 1) {
       setQuantity(newQuantity);
     }
   };
@@ -56,8 +55,8 @@ export default function ProductPage({ product }: { product: Product }) {
         <div className="relative">
           <Carousel className="w-full max-w-2xl mx-auto p-8">
             <CarouselContent>
-              {product &&
-                <CarouselItem >
+              {product && (
+                <CarouselItem>
                   <div className="relative">
                     <Card>
                       <CardContent className="p-0">
@@ -73,7 +72,7 @@ export default function ProductPage({ product }: { product: Product }) {
                     </Card>
                   </div>
                 </CarouselItem>
-              }
+              )}
             </CarouselContent>
             <CarouselPrevious className="left-2" />
             <CarouselNext className="right-2" />
@@ -99,7 +98,6 @@ export default function ProductPage({ product }: { product: Product }) {
                 <span className="text-3xl font-extrabold text-gray-900 dark:text-white">
                   ${product.price.toFixed(2)}
                 </span>
-
               </div>
             </div>
 
@@ -132,7 +130,7 @@ export default function ProductPage({ product }: { product: Product }) {
             </div>
 
             {/* Shipping Cost Calculator */}
-            {product.price * quantity < 500000 ? (
+            {product.price * quantity < PRECIO_ENVIO_GRATIS ? (
               <ShippingCost
                 onShippingChange={setShippingCost}
                 onPostalCodeChange={setPostalCode}
@@ -162,11 +160,7 @@ export default function ProductPage({ product }: { product: Product }) {
             </Card>
 
             {/* Add to Cart Button */}
-            <Button
-              size="lg"
-              className="w-full mt-8"
-              onClick={handleAddToCart}
-            >
+            <Button size="lg" className="w-full mt-8" onClick={handleAddToCart}>
               <ShoppingCart className="mr-2 h-5 w-5" />
               Agregar al carrito
             </Button>

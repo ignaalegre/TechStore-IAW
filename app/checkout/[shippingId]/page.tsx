@@ -6,14 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Package, MapPin, Phone, Truck, CreditCard, Gift } from "lucide-react";
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 type Props = {
   params: Promise<{
     shippingId: string;
-  }>
+  }>;
 };
-
-const FREE_SHIPPING_THRESHOLD = 500000;
 
 export default async function CheckoutPage({ params }: Props) {
   const cartResponse = await getCart();
@@ -39,7 +38,7 @@ export default async function CheckoutPage({ params }: Props) {
 
   const shipping = shippingResponse.data;
 
-  const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const isFreeShipping = subtotal >= PRECIO_ENVIO_GRATIS;
   const shippingCost = isFreeShipping ? 0 : shipping.shippingFee;
   const grandTotal = subtotal + shippingCost;
 
@@ -170,9 +169,8 @@ export default async function CheckoutPage({ params }: Props) {
                 {!isFreeShipping && subtotal > 0 && (
                   <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
                     <p className="text-sm text-blue-800 dark:text-blue-400">
-                      💡 Agrega $
-                      {(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} más para
-                      obtener envío gratis
+                      💡 Agrega ${(PRECIO_ENVIO_GRATIS - subtotal).toFixed(2)}{" "}
+                      más para obtener envío gratis
                     </p>
                   </div>
                 )}

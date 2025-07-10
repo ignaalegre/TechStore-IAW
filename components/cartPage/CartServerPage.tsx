@@ -10,6 +10,7 @@ import { ShoppingCart, ArrowLeft, Package, Truck } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import React from "react";
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 type FullCartItem = CartItem & {
   product: Product;
@@ -22,8 +23,6 @@ type FullCart = Cart & {
 type CartServerPageProps = {
   cart: FullCart;
 };
-
-const FREE_SHIPPING_THRESHOLD = 500000;
 
 export default function CartServerPage({ cart }: CartServerPageProps) {
   const [shippingCost, setShippingCost] = React.useState<number>(0);
@@ -68,12 +67,12 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
   );
 
   // Check if eligible for free shipping
-  const isFreeShippingEligible = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const isFreeShippingEligible = subtotal >= PRECIO_ENVIO_GRATIS;
   const finalShippingCost = isFreeShippingEligible ? 0 : shippingCost;
   const total = subtotal + finalShippingCost;
 
   // Calculate how much more needed for free shipping
-  const amountNeededForFreeShipping = FREE_SHIPPING_THRESHOLD - subtotal;
+  const amountNeededForFreeShipping = PRECIO_ENVIO_GRATIS - subtotal;
 
   return (
     <div className="min-h-screen">
@@ -119,8 +118,8 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
             <div className="flex items-center gap-2 text-blue-800 dark:text-blue-200">
               <Truck className="h-5 w-5" />
               <span className="font-semibold">
-                Envío gratis en pedidos de{" "}
-                {formatPrice(FREE_SHIPPING_THRESHOLD)} o más
+                Envío gratis en pedidos de {formatPrice(PRECIO_ENVIO_GRATIS)} o
+                más
               </span>
             </div>
             <p className="text-sm text-blue-600 dark:text-blue-300 mt-1">

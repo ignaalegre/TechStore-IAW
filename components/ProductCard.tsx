@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { addToCart } from "@/app/actions/cart/addToCart";
 import { Product } from "@prisma/client";
 import { CldImage } from "next-cloudinary";
-
-const PRECIO_ENVIO_GRATIS = 500000;
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();

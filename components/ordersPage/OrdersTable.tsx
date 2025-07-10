@@ -25,6 +25,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import React from "react";
 import { Order, OrderItem, Product, ShippingDetails } from "@prisma/client";
+import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
 type FullOrder = Order & {
   items: (OrderItem & {
@@ -35,7 +36,7 @@ type FullOrder = Order & {
     name: string;
     surname: string;
     email: string;
-  }
+  };
   shipping: ShippingDetails;
 };
 
@@ -109,7 +110,16 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                   onClick={() => toggleRow(order.id)}
                 >
                   <TableCell>
-                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={expandedRows.has(order.id) ? "Ocultar detalles de la orden" : "Mostrar detalles de la orden"}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-8 w-8 p-0"
+                      aria-label={
+                        expandedRows.has(order.id)
+                          ? "Ocultar detalles de la orden"
+                          : "Mostrar detalles de la orden"
+                      }
+                    >
                       {expandedRows.has(order.id) ? (
                         <ChevronDown className="h-4 w-4" />
                       ) : (
@@ -178,7 +188,8 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                               <div className="text-sm">
                                 <div>{order.shipping.address}</div>
                                 <div>
-                                  {order.shipping.city}, {order.shipping.provincia}{" "}
+                                  {order.shipping.city},{" "}
+                                  {order.shipping.provincia}{" "}
                                   {order.shipping.postalCode}
                                 </div>
                               </div>
@@ -212,14 +223,33 @@ export function OrdersTable({ orders }: OrdersTableProps) {
                                   </span>
                                   <span>
                                     {formatCurrency(
-                                      order.totalPrice - order.shipping.shippingFee
+                                      order.items.reduce(
+                                        (acc, item) =>
+                                          acc +
+                                          item.product.price * item.quantity,
+                                        0
+                                      ) +
+                                        (order.totalPrice > PRECIO_ENVIO_GRATIS
+                                          ? 0
+                                          : order.shipping.shippingFee)
                                     )}
                                   </span>
                                 </div>
                                 <div className="flex justify-between">
                                   <span>Envio</span>
                                   <span>
-                                    {formatCurrency(order.shipping.shippingFee)}
+                                    {order.totalPrice > PRECIO_ENVIO_GRATIS ? (
+                                      <>
+                                        <span className="line-through mr-1">
+                                          {formatCurrency(
+                                            order.shipping.shippingFee
+                                          )}
+                                        </span>
+                                        {formatCurrency(0)}
+                                      </>
+                                    ) : (
+                                      formatCurrency(order.shipping.shippingFee)
+                                    )}
                                   </span>
                                 </div>
                                 <Separator />

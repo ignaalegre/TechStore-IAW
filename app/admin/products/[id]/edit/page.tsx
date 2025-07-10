@@ -5,8 +5,11 @@ import EditProductClientPage from "./EditProductClientPage";
 import { getAllProducts } from "@/app/actions/products/getAllProducts";
 import { getCategories } from "@/app/actions/categories/getCategories";
 
-export default async function EditProductPage({ params }: { params: { id: string } }) {
-  const { id } = await params;
+type Params = Promise<{ id: string }>;
+
+export default async function EditProductPage(props: { params: Params }) {
+  const params = await props.params;
+  const { id } = params;
   const res = await getAllProducts();
   const categoriesRes = await getCategories();
 

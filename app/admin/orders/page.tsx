@@ -7,12 +7,11 @@ export const metadata = {
   description: "Panel de control de pedidos"
 }
 
-export default async function OrdersPage({
-  searchParams,
-}: {
-  searchParams: { page?: string };
-}) {
-  const currentPage = parseInt((await searchParams).page || "1", 10);
+type Params = Promise<{ page?: string }>
+
+export default async function OrdersPage(props: { searchParams: Params }) {
+  const searchParams = await props.searchParams;
+  const currentPage = parseInt(searchParams.page || "1", 10);
 
   const result = await getOrders({
     page: currentPage,
@@ -21,7 +20,6 @@ export default async function OrdersPage({
     sortOrder: "desc",
   });
 
-  console.log(result);
 
   if ("error" in result) {
     return <div>Error: {result.error}</div>;

@@ -23,7 +23,6 @@ export async function updateProduct(id: number, formData: FormData) {
         model: formData.get('model'),
         description: formData.get('description'),
         price: formData.get('price'),
-        image: formData.get('image'),
         categoryId: formData.get('categoryId'),
     };
 
@@ -36,7 +35,7 @@ export async function updateProduct(id: number, formData: FormData) {
         };
     }
 
-    const { name, manufacturer, model, description, price, image, categoryId } = result.data;
+    const { name, manufacturer, model, description, price, categoryId } = result.data;
 
     try {
         await db.product.update({
@@ -47,7 +46,6 @@ export async function updateProduct(id: number, formData: FormData) {
                 model,
                 description,
                 price,
-                image,
                 categoryId,
             },
         });

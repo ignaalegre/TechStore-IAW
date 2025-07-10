@@ -2,9 +2,9 @@ import ProductsClient from "./ProductsClient";
 import { getProducts } from "../actions/products/getProducts";
 
 interface SearchParams {
-  searchParams: {
+  searchParams: Promise<{
     page: string;
-  };
+  }>
 }
 
 export const metadata = {

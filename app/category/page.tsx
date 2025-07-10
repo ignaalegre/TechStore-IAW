@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { c?: string };
+  searchParams: Promise<{ c?: string }>;
 }): Promise<Metadata> {
   const slug = (await searchParams).c;
 
@@ -32,13 +32,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function CategoryPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string>;
-}) {
-  const categorySlug = (await searchParams).c;
-  const page = (await searchParams).page ? parseInt((await searchParams).page, 10) : 1;
+export default async function CategoryPage(props: { searchParams: Promise<{ c?: string, page?: string }> }) {
+
+  const searchParams = await props.searchParams;
+  const categorySlug = searchParams.c;
+  const page = searchParams.page ? parseInt(searchParams.page, 10) : 1;
 
   if (!categorySlug) {
     redirect("/products?page=1");

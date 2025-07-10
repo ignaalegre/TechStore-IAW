@@ -8,9 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Package, MapPin, Phone, Truck, CreditCard, Gift } from "lucide-react";
 
 type Props = {
-  params: {
+  params: Promise<{
     shippingId: string;
-  };
+  }>
 };
 
 const FREE_SHIPPING_THRESHOLD = 500000;

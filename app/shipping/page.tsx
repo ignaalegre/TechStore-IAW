@@ -28,6 +28,7 @@ import {
 import { handleSubmit } from "./handleSubmit";
 import { toast } from "react-hot-toast";
 import { getShippingFee } from "../actions/shipping/getShippingFee";
+import { fetchShippingCosts } from "../../lib/fetchShippingCosts";
 
 const ARGENTINA_PROVINCES = [
   { label: "Buenos Aires", code: "AR-B" },
@@ -61,41 +62,6 @@ const SHIPPING_OPTIONS = [
   { value: "domicilio", label: "A Domicilio", icon: Home },
   { value: "sucursal", label: "A Sucursal", icon: Building2 },
 ];
-
-export const fetchShippingCosts = async (postalCode: string, provinceCode: string) => {
-  if (!postalCode || !provinceCode || postalCode.length !== 4) {
-    throw new Error(
-      "Por favor, seleccione una provincia y un código postal válido de 4 dígitos."
-    );
-  }
-
-  try {
-    const res = await getShippingFee({
-      cpOrigen: "8000",
-      cpDestino: postalCode,
-      provinciaOrigen: "AR-B",
-      provinciaDestino: provinceCode,
-    });
-
-    if (!res.success) {
-      throw new Error(res.error || "No se pudo calcular el precio de envío.");
-    }
-
-    const data = res.data;
-
-    if (!data.paqarClasico) {
-      throw new Error("Datos de envío no disponibles para esta ubicación.");
-    }
-
-    return {
-      sucursal: data.paqarClasico.aSucursal || 0,
-      domicilio: data.paqarClasico.aDomicilio || 0,
-    };
-  } catch (error) {
-    console.error("Shipping fetch error:", error);
-    throw error;
-  }
-};
 
 export default function ShippingPage() {
   const searchParams = useSearchParams();
@@ -351,8 +317,8 @@ export default function ShippingPage() {
                       <div
                         key={option.value}
                         className={`relative cursor-pointer rounded-lg border-2 p-4 transition-all hover:bg-gray-50 dark:hover:bg-gray-800 ${isSelected
-                            ? "border-blue-500 bg-blue-50 dark:bg-blue-950/20"
-                            : "border-gray-200 dark:border-gray-700"
+                          ? "border-blue-500 bg-blue-50 dark:bg-blue-950/20"
+                          : "border-gray-200 dark:border-gray-700"
                           } ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}`}
                         onClick={() =>
                           !isDisabled &&
@@ -368,15 +334,15 @@ export default function ShippingPage() {
                           ) : (
                             <Icon
                               className={`h-8 w-8 ${isSelected
-                                  ? "text-blue-600"
-                                  : "text-muted-foreground"
+                                ? "text-blue-600"
+                                : "text-muted-foreground"
                                 }`}
                             />
                           )}
                           <span
                             className={`text-sm ${isSelected
-                                ? "text-blue-700 dark:text-blue-300 font-semibold"
-                                : "text-muted-foreground"
+                              ? "text-blue-700 dark:text-blue-300 font-semibold"
+                              : "text-muted-foreground"
                               }`}
                           >
                             {option.label}

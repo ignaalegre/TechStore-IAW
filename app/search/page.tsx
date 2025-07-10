@@ -3,7 +3,7 @@ import { getProducts } from "@/app/actions/products/getProducts";
 import SearchClient from "../../components/searchPage/SearchClient";
 import { getCategories } from "../actions/categories/getCategories";
 
-export default async function SearchPage({ searchParams }: { searchParams: Record<string, string> }) {
+export default async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
     const {
         q = "",
         categoryId,

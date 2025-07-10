@@ -6,16 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Package, MapPin, Phone, Truck, CreditCard, Gift } from "lucide-react";
-
-type Props = {
-  params: Promise<{
-    shippingId: string;
-  }>
-};
+import { getShippingDetailsByUser } from "@/app/actions/shipping/getShippingDetailsByUser";
 
 const FREE_SHIPPING_THRESHOLD = 500000;
 
-export default async function CheckoutPage({ params }: Props) {
+export default async function CheckoutPage() {
   const cartResponse = await getCart();
   if ("error" in cartResponse) {
     redirect("/cart");
@@ -27,17 +22,11 @@ export default async function CheckoutPage({ params }: Props) {
     0
   );
 
-  const shippingId = Number((await params).shippingId);
-  if (!shippingId || isNaN(shippingId)) {
+  const shipping = await getShippingDetailsByUser();
+
+  if (!shipping) {
     redirect("/shipping");
   }
-
-  const shippingResponse = await getShippingDetails(shippingId);
-  if ("error" in shippingResponse) {
-    redirect("/shipping");
-  }
-
-  const shipping = shippingResponse.data;
 
   const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
   const shippingCost = isFreeShipping ? 0 : shipping.shippingFee;
@@ -224,7 +213,7 @@ export default async function CheckoutPage({ params }: Props) {
                 </div>
 
                 <div className="pt-4">
-                  <CheckoutButton cart={cart} shippingId={shipping.id} />
+                  <CheckoutButton cart={cart} />
                 </div>
 
                 <div className="text-xs text-gray-500 dark:text-gray-400 text-center pt-2">

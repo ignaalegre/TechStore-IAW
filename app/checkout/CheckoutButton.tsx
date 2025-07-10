@@ -1,7 +1,6 @@
-'use client';
+"use client"
 import { createOrderAndPreference } from '@/app/actions/checkout/createOrderAndPreference';
 import { Cart, CartItem, Product } from '@prisma/client';
-import { useRouter } from 'next/navigation';
 
 type FullCartItem = CartItem & {
   product: Product;
@@ -13,12 +12,9 @@ type FullCart = Cart & {
 
 type CheckoutButtonProps = {
   cart: FullCart;
-  shippingId: number;
 };
 
-export function CheckoutButton({ cart, shippingId }: CheckoutButtonProps) {
-  const router = useRouter();
-
+export function CheckoutButton({ cart }: CheckoutButtonProps) {
   async function handleCheckout() {
     try {
 
@@ -28,8 +24,7 @@ export function CheckoutButton({ cart, shippingId }: CheckoutButtonProps) {
           title: item.product.name,
           unit_price: item.product.price,
           quantity: item.quantity,
-        })),
-        shippingId
+        }))
       );
 
       if ('error' in result) {

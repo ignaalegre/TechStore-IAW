@@ -6,6 +6,7 @@ import { mercadopago } from '@/lib/mercadopago';
 import { Preference } from 'mercadopago';
 import { PreferenceCreateData } from 'mercadopago/dist/clients/preference/create/types';
 import { getServerSession } from 'next-auth';
+import { getShippingDetailsByUser } from '../shipping/getShippingDetailsByUser';
 
 type CreateOrderItem = {
     id: number;
@@ -15,8 +16,7 @@ type CreateOrderItem = {
 };
 
 export async function createOrderAndPreference(
-    items: CreateOrderItem[],
-    shippingId: number
+    items: CreateOrderItem[]
 ) {
     const session = await getServerSession(authOptions);
     if (!session) throw new Error('Unauthorized');
@@ -24,21 +24,12 @@ export async function createOrderAndPreference(
     const userId = session.user.id;
 
     try {
-        // 1. Validar que el shippingId exista y no esté asociado a una orden
-        const shipping = await db.shippingDetails.findUnique({
-            where: { id: shippingId },
-            include: { order: true },
-        });
+        const shipping = await getShippingDetailsByUser();
 
         if (!shipping) {
             return { error: 'Datos de envío inválidos', status: 400 };
         }
 
-        if (shipping.order) {
-            return { error: 'Los datos de envío ya fueron usados en otra orden', status: 400 };
-        }
-
-        // 2. Calcular el total
         const productsTotal = items.reduce(
             (total, item) => total + item.unit_price * item.quantity,
             0
@@ -48,24 +39,34 @@ export async function createOrderAndPreference(
         const shippingFee = freeShipping ? 0 : shipping.shippingFee;
         const totalPrice = productsTotal + shippingFee;
 
-        // 3. Crear la orden
-        const order = await db.order.create({
-            data: {
-                status: 'CREATED',
-                userId,
-                totalPrice,
-                shippingId: shipping.id,
-                items: {
-                    create: items.map((item) => ({
-                        product: { connect: { id: item.id } },
-                        quantity: item.quantity,
-                    })),
+        // Transacción: update shipping + crear order + orderItems
+        const [updatedShipping, order] = await db.$transaction([
+            // Deslinkear shipping del usuario
+            db.shippingDetails.update({
+                where: { id: shipping.id },
+                data: {
+                    userId: null,
                 },
-            },
-            include: {
-                items: true,
-            },
-        });
+            }),
+            // Crear orden y vincular el shipping
+            db.order.create({
+                data: {
+                    status: 'CREATED',
+                    userId,
+                    totalPrice,
+                    shippingId: shipping.id,
+                    items: {
+                        create: items.map((item) => ({
+                            product: { connect: { id: item.id } },
+                            quantity: item.quantity,
+                        })),
+                    },
+                },
+                include: {
+                    items: true,
+                },
+            }),
+        ]);
 
         // 4. Crear preferencia de Mercado Pago
         const preferenceArgs: PreferenceCreateData = {

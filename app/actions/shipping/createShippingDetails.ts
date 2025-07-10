@@ -10,6 +10,13 @@ export async function createShippingDetails(formData: FormData) {
     const session = await getServerSession(authOptions);
     if (!session) throw new Error('Unauthorized');
 
+    const user = await db.user.findUnique({
+        where: { id: session.user.id },
+        include: { shippingDetails: true },
+    });
+
+    if (!user) throw new Error('User not found');
+
     const data = {
         address: formData.get('address'),
         phone: formData.get('phone'),
@@ -30,8 +37,21 @@ export async function createShippingDetails(formData: FormData) {
         };
     }
 
+    // Eliminar shippingDetails anterior si existía
+    if (user.shippingDetails) {
+        await db.shippingDetails.delete({
+            where: { id: user.shippingDetails.id },
+        });
+    }
+
+    //Asociar al usuario
     const shipping = await db.shippingDetails.create({
-        data: result.data,
+        data: {
+            ...result.data,
+            user: {
+                connect: { id: user.id },
+            },
+        },
     });
 
     return {

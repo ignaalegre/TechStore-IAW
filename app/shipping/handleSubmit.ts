@@ -12,5 +12,5 @@ export async function handleSubmit(formData: FormData) {
     return;
   }
 
-  redirect(`/checkout/${result.shippingId}`);
+  redirect(`/checkout`);
 }

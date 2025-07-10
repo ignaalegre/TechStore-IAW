@@ -30,7 +30,10 @@ export default function PushSubscriptionManager() {
     }, [])
 
     const checkSubscription = async () => {
-        const registration = await navigator.serviceWorker.ready
+        const registration = await navigator.serviceWorker.register('/sw.js', {
+            scope: '/',
+            updateViaCache: 'none',
+        })
         const sub = await registration.pushManager.getSubscription()
         setIsSubscribed(!!sub)
     }
@@ -67,8 +70,11 @@ export default function PushSubscriptionManager() {
 
     const handleDeleteAll = async () => {
         try {
-            await deleteAllSubscriptions()
-            toast.success('Todas las suscripciones eliminadas')
+            const res = await deleteAllSubscriptions()
+            if (res.success)
+                toast.success('Todas las suscripciones eliminadas')
+            else
+                toast.error('Error en la server action')
         } catch (err) {
             toast.error('Error al eliminar las suscripciones')
         }

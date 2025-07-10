@@ -12,6 +12,14 @@ export async function getProductById(id: string) {
     try {
         const product = await db.product.findUnique({
             where: { id: productId },
+            include: {
+                category: {
+                    select: {
+                        slug: true,
+                        name: true
+                    }
+                }
+            }
         });
 
         if (!product) {

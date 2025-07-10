@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
-import AccordionProduct from "@/components/productPage/AccordionProduct";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -15,12 +13,22 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Product } from "@prisma/client";
-import ShippingCost from "@/components/productPage/ShippingCost";
 import { addToCart } from "@/app/actions/cart/addToCart";
 import { CldImage } from "next-cloudinary";
 import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
-export default function ProductPage({ product }: { product: Product }) {
+import Link from "next/link";
+import ShippingCost from "./ShippingCost";
+
+type Props = {
+  product: Product & {
+    category: {
+      slug: string;
+      name: string;
+    }
+  }
+}
+export default function ProductPage({ product }: Props) {
   const [quantity, setQuantity] = useState(1);
   const [shippingCost, setShippingCost] = useState<number>(0);
   const [postalCode, setPostalCode] = useState<string>("");
@@ -168,7 +176,8 @@ export default function ProductPage({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* Long Descrition and Details section */}
+
+      {/* Long Description and Details section */}
       <div className="mt-12 max-w-6xl mx-auto px-4">
         {/* Additional Details */}
         <div className="mt-6 space-y-4">
@@ -178,7 +187,15 @@ export default function ProductPage({ product }: { product: Product }) {
           <ul className="list-disc pl-5 text-gray-600 dark:text-gray-400 gap-2">
             <li>Fabricante: {product.manufacturer}</li>
             <li>Modelo: {product.model}</li>
-            <li>Categoría: {product.categoryId}</li>
+            <li>
+              Categoría:{" "}
+              <Link
+                href={`/category?c=${product.category.slug}`} // o slug si usás slugs
+                className="text-blue-600 hover:underline"
+              >
+                {product.category.name}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

@@ -2,7 +2,6 @@
 
 import { authOptions } from '@/lib/authOptions'
 import { db } from '@/lib/db'
-import { Session } from 'inspector/promises'
 import { getServerSession } from 'next-auth'
 import webpush from 'web-push'
 
@@ -12,7 +11,6 @@ webpush.setVapidDetails(
   process.env.VAPID_PRIVATE_KEY!
 )
 
-let subscription: webpush.PushSubscription | null = null
 
 export async function subscribeUser(sub: webpush.PushSubscription) {
   const session = await getServerSession(authOptions)

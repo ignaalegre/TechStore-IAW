@@ -18,6 +18,7 @@ import { formatDistanceToNow } from "date-fns";
 import { getNotificationsByUser } from "../actions/notifications/getNotificationsByUserId";
 import { markNotificationAsRead } from "../actions/notifications/markNotificationAsRead";
 import { toast } from "react-hot-toast";
+import PushSubscriptionManager from "@/components/notificationsPage/PushSubscriptionManager";
 
 type Notification = {
   id: number;
@@ -195,11 +196,10 @@ export default function NotificationsPage() {
                           notification.orderId > 0 &&
                           router.push(`/orders/${notification.orderId}`)
                         }
-                        className={`flex flex-1 items-start gap-4 rounded-lg transition-colors ${
-                          !notification.read
-                            ? "bg-blue-50 border border-blue-200 dark:bg-blue-950/20 dark:border-blue-800"
-                            : ""
-                        } cursor-pointer p-2`}
+                        className={`flex flex-1 items-start gap-4 rounded-lg transition-colors ${!notification.read
+                          ? "bg-blue-50 border border-blue-200 dark:bg-blue-950/20 dark:border-blue-800"
+                          : ""
+                          } cursor-pointer p-2`}
                         role="button"
                       >
                         <div className="flex-shrink-0 mt-1">
@@ -212,11 +212,10 @@ export default function NotificationsPage() {
 
                         <div className="flex-1 min-w-0">
                           <p
-                            className={`text-sm ${
-                              !notification.read
-                                ? "font-medium"
-                                : "text-muted-foreground"
-                            }`}
+                            className={`text-sm ${!notification.read
+                              ? "font-medium"
+                              : "text-muted-foreground"
+                              }`}
                           >
                             {notification.message}
                           </p>
@@ -269,6 +268,7 @@ export default function NotificationsPage() {
           </CardContent>
         </Card>
       )}
+      <PushSubscriptionManager />
     </div>
   );
 }

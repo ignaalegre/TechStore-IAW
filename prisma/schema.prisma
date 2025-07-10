@@ -23,6 +23,7 @@ model User {
   orders        Order[]
   cart          Cart?
   notifications Notification[]
+  pushSubscriptions PushSubscription[]
 }
 
 model Product {
@@ -122,4 +123,14 @@ model Notification {
   createdAt DateTime @default(now())
   order     Order    @relation(fields: [orderId], references: [id])
   orderId   Int
+}
+
+model PushSubscription {
+  id        Int      @id @default(autoincrement())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  createdAt DateTime @default(now())
 }

@@ -36,10 +36,11 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
-import { MoreHorizontal, Plus, Search, Edit, Trash2 } from "lucide-react";
+import { MoreHorizontal, Plus, Search, Edit, Trash2, Megaphone } from "lucide-react";
 import type { Product, Category } from "@prisma/client";
 import { toast } from "react-hot-toast";
 import { CldImage } from 'next-cloudinary';
+import { notifyProductToSubscribers } from "@/app/actions/notifications/notificationsActions";
 
 export default function ProductsPageClient({
     products: initialProducts,
@@ -72,6 +73,16 @@ export default function ProductsPageClient({
             categories.find((c) => c.id === categoryId)?.name || "Desconocida"
         );
     };
+
+    const notifyProduct = async (productId: number) => {
+        const res = await notifyProductToSubscribers(productId)
+
+        if (res.success) {
+            toast.success(`Notificación enviada a ${res.sent} usuarios`)
+        } else {
+            toast.error(res.error || "Error al enviar la notificación")
+        }
+    }
 
     return (
         <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -171,6 +182,12 @@ export default function ProductsPageClient({
                                                         </Link>
                                                     </DropdownMenuItem>
                                                     <DropdownMenuItem
+                                                        onClick={() => notifyProduct(product.id)}
+                                                    >
+                                                        <Megaphone className="mr-2 h-4 w-4" />
+                                                        Publicitar producto
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem
                                                         onClick={() => handleDeleteProduct(product.id)}
                                                         className="text-destructive"
                                                     >
@@ -243,6 +260,12 @@ export default function ProductsPageClient({
                                                                     <Edit className="mr-2 h-4 w-4" />
                                                                     Editar
                                                                 </Link>
+                                                            </DropdownMenuItem>
+                                                            <DropdownMenuItem
+                                                                onClick={() => notifyProduct(product.id)}
+                                                            >
+                                                                <Megaphone className="mr-2 h-4 w-4" />
+                                                                Publicitar producto
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem
                                                                 onClick={() => handleDeleteProduct(product.id)}

@@ -15,6 +15,7 @@ import {
   Plus,
   List,
 } from "lucide-react";
+import { DialogTitle } from "../ui/dialog";
 
 const navigation = [
   {
@@ -105,6 +106,7 @@ export function Sidebar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col p-0">
+          <DialogTitle className="sr-only">Menú de navegación</DialogTitle>
           <SidebarContent />
         </SheetContent>
       </Sheet>

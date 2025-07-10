@@ -134,77 +134,133 @@ export default function ProductsPageClient({
 
                     <Card>
                         <CardContent className="p-0">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[80px]">Imagen</TableHead>
-                                        <TableHead>Nombre</TableHead>
-                                        <TableHead>Fabricante</TableHead>
-                                        <TableHead>Categoría</TableHead>
-                                        <TableHead>Precio</TableHead>
-                                        <TableHead className="w-[70px]">Gestionar</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {filteredProducts.map((product) => (
-                                        <TableRow key={product.id}>
-                                            <TableCell>
-                                                <CldImage
-                                                    src={product.image || "/placeholder.svg"}
-                                                    alt={product.name}
-                                                    width={40}
-                                                    height={40}
-                                                    className="rounded-md object-cover"
-                                                />
-                                            </TableCell>
-                                            <TableCell className="font-medium">
-                                                <div>
-                                                    <p>{product.name}</p>
-                                                    <p className="text-sm text-muted-foreground">
-                                                        {product.model}
-                                                    </p>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>{product.manufacturer}</TableCell>
-                                            <TableCell>
-                                                <Badge variant="secondary">
-                                                    {getCategoryName(product.categoryId)}
-                                                </Badge>
-                                            </TableCell>
-                                            <TableCell>
-                                                <span className="font-medium">
-                                                    ${product.price.toFixed(2)}
-                                                </span>
-                                            </TableCell>
-                                            <TableCell>
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild aria-label="Mostrar opciones">
-                                                        <Button variant="ghost" className="h-8 w-8 p-0">
-                                                            <MoreHorizontal className="h-4 w-4" />
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end">
-                                                        <DropdownMenuItem asChild>
-                                                            <Link href={`/admin/products/${product.id}/edit`}>
-                                                                <Edit className="mr-2 h-4 w-4" />
-                                                                Editar
-                                                            </Link>
-                                                        </DropdownMenuItem>
-                                                        <DropdownMenuItem
-                                                            onClick={() => handleDeleteProduct(product.id)}
-                                                            className="text-destructive"
-                                                        >
-                                                            <Trash2 className="mr-2 h-4 w-4" />
-                                                            Borrar
-                                                        </DropdownMenuItem>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
-                                            </TableCell>
+                            {/* Vista de tarjetas para móviles */}
+                            <div className="block md:hidden space-y-4">
+                                {filteredProducts.map((product) => (
+                                    <Card key={product.id} className="p-4">
+                                        <div className="flex items-center gap-4">
+                                            <CldImage
+                                                src={product.image || "/placeholder.svg"}
+                                                alt={product.name}
+                                                width={60}
+                                                height={60}
+                                                className="rounded-md object-cover"
+                                            />
+                                            <div className="flex-1">
+                                                <p className="font-semibold">{product.name}</p>
+                                                <p className="text-sm text-muted-foreground">{product.model}</p>
+                                                <p className="text-sm">{product.manufacturer}</p>
+                                                <p className="text-sm">
+                                                    <Badge variant="secondary">
+                                                        {getCategoryName(product.categoryId)}
+                                                    </Badge>
+                                                </p>
+                                                <p className="text-sm font-medium">${product.price.toFixed(2)}</p>
+                                            </div>
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild aria-label="Opciones">
+                                                    <Button variant="ghost" className="h-8 w-8 p-0">
+                                                        <MoreHorizontal className="h-4 w-4" />
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end">
+                                                    <DropdownMenuItem asChild>
+                                                        <Link href={`/admin/products/${product.id}/edit`}>
+                                                            <Edit className="mr-2 h-4 w-4" />
+                                                            Editar
+                                                        </Link>
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem
+                                                        onClick={() => handleDeleteProduct(product.id)}
+                                                        className="text-destructive"
+                                                    >
+                                                        <Trash2 className="mr-2 h-4 w-4" />
+                                                        Borrar
+                                                    </DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+
+                            {/* Vista de tabla solo en md+ */}
+                            <div className="hidden md:block">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[80px]">Imagen</TableHead>
+                                            <TableHead>Nombre</TableHead>
+                                            <TableHead className="hidden lg:table-cell">Fabricante</TableHead>
+                                            <TableHead>Categoría</TableHead>
+                                            <TableHead className="hidden sm:table-cell">Precio</TableHead>
+                                            <TableHead className="w-[70px]">Gestionar</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {filteredProducts.map((product) => (
+                                            <TableRow key={product.id}>
+                                                <TableCell>
+                                                    <CldImage
+                                                        src={product.image || "/placeholder.svg"}
+                                                        alt={product.name}
+                                                        width={40}
+                                                        height={40}
+                                                        className="rounded-md object-cover"
+                                                    />
+                                                </TableCell>
+                                                <TableCell className="font-medium">
+                                                    <div>
+                                                        <p>{product.name}</p>
+                                                        <p className="text-sm text-muted-foreground">
+                                                            {product.model}
+                                                        </p>
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="hidden lg:table-cell">
+                                                    {product.manufacturer}
+                                                </TableCell>
+                                                <TableCell>
+                                                    <Badge variant="secondary">
+                                                        {getCategoryName(product.categoryId)}
+                                                    </Badge>
+                                                </TableCell>
+                                                <TableCell className="hidden sm:table-cell">
+                                                    <span className="font-medium">
+                                                        ${product.price.toFixed(2)}
+                                                    </span>
+                                                </TableCell>
+                                                <TableCell>
+                                                    <DropdownMenu>
+                                                        <DropdownMenuTrigger asChild aria-label="Mostrar opciones">
+                                                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                                                <MoreHorizontal className="h-4 w-4" />
+                                                            </Button>
+                                                        </DropdownMenuTrigger>
+                                                        <DropdownMenuContent align="end">
+                                                            <DropdownMenuItem asChild>
+                                                                <Link href={`/admin/products/${product.id}/edit`}>
+                                                                    <Edit className="mr-2 h-4 w-4" />
+                                                                    Editar
+                                                                </Link>
+                                                            </DropdownMenuItem>
+                                                            <DropdownMenuItem
+                                                                onClick={() => handleDeleteProduct(product.id)}
+                                                                className="text-destructive"
+                                                            >
+                                                                <Trash2 className="mr-2 h-4 w-4" />
+                                                                Borrar
+                                                            </DropdownMenuItem>
+                                                        </DropdownMenuContent>
+                                                    </DropdownMenu>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
                         </CardContent>
+
                     </Card>
                 </main>
             </div>

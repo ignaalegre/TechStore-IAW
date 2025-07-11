@@ -1,10 +1,11 @@
-
 import MainCarrousel from "@/components/MainCarrousel";
 import { OrdersTable } from "@/components/ordersPage/OrdersTable";
 import { ResizableDemo } from "@/components/ResizableBanner";
 import { getOrdersByUserId } from "../actions/orders/getOrdersByUserId";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
+import { Card, CardContent } from "@/components/ui/card";
+import { Package } from "lucide-react";
 
 export const metadata = {
   title: "TechStore - Mis Pedidos",
@@ -22,7 +23,24 @@ export default async function OrdersPage() {
   const orders = await getOrdersByUserId(userId.toString());
 
   if (!orders.data) {
-    return <p>No hay pedidos disponibles.</p>; // o manejar error como prefieras
+    return (
+      <div className="min-h-screen flex items-center justify-center  p-4">
+        <Card className="w-full max-w-md bg-accent">
+          <CardContent className="flex flex-col items-center justify-center p-8 text-center">
+            <div className="mb-6 p-4 bg-gray-200 rounded-full">
+              <Package className="h-12 w-12 text-muted-foreground " />
+            </div>
+            <h1 className="text-2xl font-semibold text-muted-foreground mb-3">
+              No hay pedidos disponibles
+            </h1>
+            <p className="text-muted-foreground leading-relaxed">
+              Actualmente no hay pedidos para mostrar. Los nuevos pedidos
+              aparecerán aquí cuando estén disponibles.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
   }
 
   return (

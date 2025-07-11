@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
           {/* Company Info */}
-          <div className="space-y-4">
+          <div className="flex flex-col sm:items-start items-center space-y-4">
             <h3 className="font-bold text-lg text-gray-900 dark:text-white">
               TechStore
             </h3>
@@ -26,7 +26,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="flex flex-col sm:items-start items-center space-y-4">
             <h3 className="font-semibold text-gray-900 dark:text-white">
               Productos
             </h3>
@@ -49,7 +49,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="category?c=procesadores&page=1"
+                  href="/category?c=procesadores&page=1"
                   className="hover:text-gray-900 dark:hover:text-white transition-colors duration-200 hover:underline text-inherit"
                 >
                   Procesadores
@@ -58,7 +58,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-4">
+          <div className="flex flex-col sm:items-start items-center space-y-4">
             <h3 className="font-semibold text-gray-900 dark:text-white">
               Nosotros
             </h3>
@@ -90,7 +90,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-4">
+          <div className="flex flex-col sm:items-start items-center space-y-4">
             <h3 className="font-semibold text-gray-900 dark:text-white">
               Seguinos
             </h3>

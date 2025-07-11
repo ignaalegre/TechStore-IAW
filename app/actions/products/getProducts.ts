@@ -63,6 +63,7 @@ export async function getProducts(params: GetProductsParams = {}) {
         }
 
         const filters: any = {};
+        filters.inStock = true; // Solo productos en stock
 
         if (name && name.trim().length > 0) {
             filters.name = {

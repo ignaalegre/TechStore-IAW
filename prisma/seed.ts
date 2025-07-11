@@ -6,9 +6,6 @@ async function main() {
   await db.product.deleteMany();
   await db.category.deleteMany();
 
-  console.log("Crear al usuario con email momorelojero@gmail.com para asignarle orders de prueba");
-
-
 
   // Crear categorías
   const categories = [
@@ -131,6 +128,8 @@ async function main() {
     const p = await db.product.create({ data: product });
     products.push(p);
   }
+
+
 
   
 

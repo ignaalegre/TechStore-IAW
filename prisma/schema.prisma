@@ -13,22 +13,23 @@ enum UserRole {
 }
 
 model User {
-  id            Int            @id @default(autoincrement())
-  email         String         @unique
-  name          String
-  surname       String
-  password      String
-  role          UserRole       @default(CLIENT)
-  createdAt     DateTime       @default(now())
-  orders        Order[]
-  cart          Cart?
-  notifications Notification[]
+  id                Int                @id @default(autoincrement())
+  email             String             @unique
+  name              String
+  surname           String
+  password          String
+  role              UserRole           @default(CLIENT)
+  createdAt         DateTime           @default(now())
+  orders            Order[]
+  cart              Cart?
+  notifications     Notification[]
   pushSubscriptions PushSubscription[]
-  shippingDetails ShippingDetails?
+  shippingDetails   ShippingDetails?
 }
 
 model Product {
   id           Int         @id @default(autoincrement())
+  inStock      Boolean     @default(true)
   name         String
   manufacturer String
   model        String
@@ -78,9 +79,9 @@ model ShippingDetails {
   shippingMethod String
   shippingFee    Float
 
-  user   User? @relation(fields: [userId], references: [id])
-  userId Int?  @unique
-  order Order? @relation
+  user   User?  @relation(fields: [userId], references: [id])
+  userId Int?   @unique
+  order  Order? @relation
 }
 
 model OrderItem {

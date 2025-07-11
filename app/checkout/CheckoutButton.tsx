@@ -1,5 +1,6 @@
 "use client"
 import { createOrderAndPreference } from '@/app/actions/checkout/createOrderAndPreference';
+import { Button } from '@/components/ui/button';
 import { Cart, CartItem, Product } from '@prisma/client';
 
 type FullCartItem = CartItem & {
@@ -41,11 +42,10 @@ export function CheckoutButton({ cart }: CheckoutButtonProps) {
   }
 
   return (
-    <button
+    <Button
       onClick={handleCheckout}
-      className="mt-4 px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700"
     >
       Pagar con Mercado Pago
-    </button>
+    </Button>
   );
 }

@@ -1,6 +1,12 @@
 import { Phone, MapPin, Store, Mail } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+
+export const metadata = {
+  title: "TechStore - Contact",
+  description: "Contacto"
+}
+
 export default function Component() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 dark:bg-slate-900 bg-gray-50">

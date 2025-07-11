@@ -9,6 +9,11 @@ import { Package, MapPin, Phone, Truck, CreditCard, Gift } from "lucide-react";
 import { getShippingDetailsByUser } from "@/app/actions/shipping/getShippingDetailsByUser";
 import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 
+export const metadata = {
+  title: "TechStore - Checkout",
+  description: "Finalizar la compra"
+}
+
 export default async function CheckoutPage() {
   const cartResponse = await getCart();
   if ("error" in cartResponse) {
@@ -64,9 +69,9 @@ export default async function CheckoutPage() {
                   <div key={item.productId}>
                     <div className="flex items-center justify-between py-4">
                       <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
+                        <h1 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
                           {item.product.name}
-                        </h3>
+                        </h1>
                         <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
                           <span>${item.product.price.toFixed(2)} c/u</span>
                           <Badge variant="secondary" className="text-xs">

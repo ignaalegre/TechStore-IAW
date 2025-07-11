@@ -84,9 +84,9 @@ export default function PushSubscriptionManager() {
 
     return (
         <div className="mt-6 border-t pt-6">
-            <h3 className="text-xl font-mono text-muted-foreground mb-2">
+            <h1 className="text-xl font-mono text-muted-foreground mb-2">
                 Notificaciones Push
-            </h3>
+            </h1>
             <div className="flex gap-4 flex-wrap">
                 {isSubscribed ? (
                     <Button variant="destructive" onClick={unsubscribe}>

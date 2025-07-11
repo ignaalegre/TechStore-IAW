@@ -1,5 +1,6 @@
 import { getOrderById } from "@/app/actions/orders/getOrderById";
 import ProductCardOrder from "./ProductCardOrder";
+import type { Metadata } from "next";
 
 type OrderItem = {
   id: number;
@@ -20,6 +21,28 @@ type Order = {
   };
   items: OrderItem[];
 };
+
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ orderId: string }> }
+): Promise<Metadata> {
+  const id = (await params).orderId;
+  const result = await getOrderById(id);
+
+  if ("error" in result) {
+    return {
+      title: "Pedido no encontrado",
+      description: `No se encontró el pedido con ID #${id}.`,
+    };
+  }
+
+  const order = result.data;
+
+  return {
+    title: `Pedido #${order.id} - ${order.user.email}`,
+    description: `Detalle del pedido #${order.id} realizado por ${order.user.email}, creado el ${new Date(order.createdAt).toLocaleDateString("es-AR")}.`,
+  };
+}
 
 export default async function CheckoutPage({
   params,

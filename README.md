@@ -195,3 +195,12 @@ Sí, siempre que respete la estructura base y los requisitos. Deberán explicarl
 ### 👨‍💻 ¿El administrador debe tener una vista especial?
 
 Sí. Aunque no se requiere un panel de administración completo, debe haber alguna forma de que un usuario administrador pueda gestionar productos, reservas o contenido.
+
+### Link al deploy en Vercel
+
+[Deploy en Vercel](https://techstore-iaw.vercel.app/)
+
+### Credenciales del usuario administrador
+
+**Email:** admin@admin.com
+**Contraseña:** admin

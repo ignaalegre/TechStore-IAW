@@ -5,9 +5,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white">
+            <h2 className="font-bold text-lg text-gray-900 dark:text-white">
               TechStore
-            </h3>
+            </h2>
             <div className="space-y-2 text-gray-600 dark:text-gray-400">
               <p className="flex items-center gap-2">
                 <span className="text-gray-400">📞</span>

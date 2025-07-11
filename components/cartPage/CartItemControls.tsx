@@ -37,11 +37,11 @@ export function CartItemControls({ productId, quantity }: {
 
   return (
     <div className="flex items-center gap-2">
-      <Button variant="outline" size="sm" onClick={handleRemove} disabled={isPending}>
+      <Button variant="outline" size="sm" onClick={handleRemove} disabled={isPending} aria-label="Disminuir cantidad">
         <Minus className="h-3 w-3" />
       </Button>
       <span className="px-2">{quantity}</span>
-      <Button variant="outline" size="sm" onClick={handleAdd} disabled={isPending}>
+      <Button variant="outline" size="sm" onClick={handleAdd} disabled={isPending} aria-label="Aumentar cantidad">
         <Plus className="h-3 w-3" />
       </Button>
       <Button
@@ -50,6 +50,7 @@ export function CartItemControls({ productId, quantity }: {
         onClick={handleCompleteRemove}
         disabled={isPending}
         className="text-red-500"
+        aria-label="Eliminar producto"
       >
         <Trash2 className="h-4 w-4" />
       </Button>

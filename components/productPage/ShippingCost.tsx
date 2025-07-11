@@ -152,7 +152,7 @@ export function ShippingCost({
 
             <div className="flex flex-wrap gap-2">
               <Select value={provincia} onValueChange={setProvincia}>
-                <SelectTrigger className="w-[240px]">
+                <SelectTrigger className="w-[240px]" aria-label="Elegir provincia">
                   <SelectValue placeholder="Seleccionar provincia" />
                 </SelectTrigger>
                 <SelectContent>
@@ -171,7 +171,7 @@ export function ShippingCost({
                 onChange={(e) => setPostalCode(e.target.value)}
                 className="flex-1 min-w-[50px]"
               />
-              <Button variant="outline" onClick={() => fetchShippingCosts()}>
+              <Button variant="outline" onClick={() => fetchShippingCosts()} aria-label="Obtener costos">
                 <SearchCheckIcon />
               </Button>
             </div>

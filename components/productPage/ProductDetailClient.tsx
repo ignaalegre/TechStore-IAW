@@ -77,9 +77,8 @@ export default function ProductPage({ product }: Props) {
                             src={product.image || "/placeholder.svg"}
                             alt={`${product.name} - Image`}
                             fill
-                            className={`object-cover rounded-lg transition-all duration-300 ${
-                              !product.inStock ? "grayscale opacity-50" : ""
-                            }`}
+                            className={`object-cover rounded-lg transition-all duration-300 ${!product.inStock ? "grayscale opacity-50" : ""
+                              }`}
                           />
                           {!product.inStock && (
                             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 rounded-lg">
@@ -101,9 +100,8 @@ export default function ProductPage({ product }: Props) {
         </div>
 
         <div
-          className={`space-y-6 bg-accent p-8 border-gray-400 rounded-xl max-w-7xl transition-all duration-300 ${
-            !product.inStock ? "opacity-60" : ""
-          }`}
+          className={`space-y-6 bg-accent p-8 border-gray-400 rounded-xl max-w-7xl transition-all duration-300 ${!product.inStock ? "opacity-60" : ""
+            }`}
         >
           <div className="pr-16 pl-16 pt-8">
             <div>
@@ -125,11 +123,10 @@ export default function ProductPage({ product }: Props) {
 
               <div className="flex items-center gap-3 mb-4">
                 <span
-                  className={`text-3xl font-extrabold transition-colors duration-300 ${
-                    !product.inStock
+                  className={`text-3xl font-extrabold transition-colors duration-300 ${!product.inStock
                       ? "text-gray-400 dark:text-gray-500"
                       : "text-gray-900 dark:text-white"
-                  }`}
+                    }`}
                 >
                   ${product.price.toFixed(2)}
                 </span>
@@ -139,9 +136,8 @@ export default function ProductPage({ product }: Props) {
             <div>
               <Label
                 htmlFor="quantity"
-                className={`text-sm font-medium mb-2 block transition-colors duration-300 ${
-                  !product.inStock ? "text-gray-400" : ""
-                }`}
+                className={`text-sm font-medium mb-2 block transition-colors duration-300 ${!product.inStock ? "text-gray-400" : ""
+                  }`}
               >
                 Cantidad
               </Label>
@@ -152,13 +148,13 @@ export default function ProductPage({ product }: Props) {
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1 || !product.inStock}
                   className={!product.inStock ? "cursor-not-allowed" : ""}
+                  aria-label="Disminuir cantidad"
                 >
                   <Minus className="h-4 w-4" />
                 </Button>
                 <span
-                  className={`w-12 text-center font-medium transition-colors duration-300 ${
-                    !product.inStock ? "text-gray-400" : ""
-                  }`}
+                  className={`w-12 text-center font-medium transition-colors duration-300 ${!product.inStock ? "text-gray-400" : ""
+                    }`}
                 >
                   {quantity}
                 </span>
@@ -168,6 +164,7 @@ export default function ProductPage({ product }: Props) {
                   onClick={() => handleQuantityChange(1)}
                   disabled={!product.inStock}
                   className={!product.inStock ? "cursor-not-allowed" : ""}
+                  aria-label="Incrementar cantidad"
                 >
                   <Plus className="h-4 w-4" />
                 </Button>
@@ -191,9 +188,8 @@ export default function ProductPage({ product }: Props) {
             )}
 
             <Card
-              className={`mt-2 transition-all duration-300 ${
-                !product.inStock ? "opacity-50" : ""
-              }`}
+              className={`mt-2 transition-all duration-300 ${!product.inStock ? "opacity-50" : ""
+                }`}
             >
               <CardContent className="p-4">
                 <div className="space-y-2">
@@ -224,14 +220,13 @@ export default function ProductPage({ product }: Props) {
       </div>
 
       <div
-        className={`mt-12 max-w-6xl mx-auto px-4 transition-all duration-300 ${
-          !product.inStock ? "opacity-60" : ""
-        }`}
+        className={`mt-12 max-w-6xl mx-auto px-4 transition-all duration-300 ${!product.inStock ? "opacity-60" : ""
+          }`}
       >
         <div className="mt-6 space-y-4">
-          <h3 className="text-lg font-light text-muted-foreground font-mono">
+          <h1 className="text-lg font-light text-muted-foreground font-mono">
             Detalles Adicionales
-          </h3>
+          </h1>
           <ul className="list-disc pl-5 text-gray-600 dark:text-gray-400 gap-2">
             <li>Fabricante: {product.manufacturer}</li>
             <li>Modelo: {product.model}</li>

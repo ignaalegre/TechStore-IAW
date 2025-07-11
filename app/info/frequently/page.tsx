@@ -16,6 +16,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+export const metadata = {
+  title: "TechStore - Frequently",
+  description: "FAQ"
+}
+
 export default function Component() {
   return (
     <div className="min-h-screen bg-background">
@@ -241,9 +246,9 @@ export default function Component() {
 
         {/* Contact CTA */}
         <div className="mt-12 text-center p-8 bg-muted/50 dark:bg-muted/20 rounded-lg">
-          <h3 className="text-xl font-semibold mb-2 dark:text-white">
+          <h2 className="text-xl font-semibold mb-2 dark:text-white">
             ¿No encontraste tu respuesta?
-          </h3>
+          </h2>
           <p className="text-muted-foreground mb-4">
             Estamos acá para ayudarte. Contactanos y te respondemos a la
             brevedad.

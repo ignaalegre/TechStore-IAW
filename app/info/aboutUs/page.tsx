@@ -3,6 +3,11 @@ import { Award, Clock, Heart, Shield, Truck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
+export const metadata = {
+  title: "TechStore - About Us",
+  description: "información sobre nuestra comunidad"
+}
+
 export default function Component() {
   return (
     <div className="min-h-screen">
@@ -195,12 +200,12 @@ export default function Component() {
 
       <section className="py-16 ">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
             ¿Listo para potenciar tu setup?
           </h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Descubre nuestra selección de componentes y encuentra exactamente lo
-            que necesitas.
+          <p className="text-xl font-semibold text-gray-800 dark:text-white mb-8">
+            Descubre nuestra selección de componentes y encontrá exactamente lo
+            que necesitás.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/products">

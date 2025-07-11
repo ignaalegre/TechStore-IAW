@@ -1,4 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/2gizGE2c)
+
 # Proyecto 2 - Desarrollo de Aplicación Web Completa con Next.js y PostgreSQL
 
 ### 📌 Introducción
@@ -62,17 +63,11 @@ Cada comisión podrá proponer variaciones siempre que se mantenga la estructura
 - **💸 Simplicidad en los Pagos:** Se espera que la integración con Mercado Pago sea básica, manejando únicamente el flujo de pago sin necesidad de configurar opciones avanzadas ni que el usuario tenga que registrarse en la aplicación.
 - **🔐 Autenticación:** La autenticación de usuarios administradores no necesita manejar recuperación de contraseñas o confirmación de emails; un sistema básico de login/logout será suficiente.
 - **🛒 Carrito y Checkout**:
-    
-    La compra debe realizarse a través de un **carrito de compras**, es decir, debe permitir seleccionar una o más unidades/productos/servicios y proceder luego a un **checkout** con un resumen de la compra antes de iniciar el pago.
-    
+  La compra debe realizarse a través de un **carrito de compras**, es decir, debe permitir seleccionar una o más unidades/productos/servicios y proceder luego a un **checkout** con un resumen de la compra antes de iniciar el pago.
 - **🔐 Login obligatorio solo para administradores**:
-    
-    La **autenticación de usuarios administradores es obligatoria**. El login para usuarios finales es **opcional**, dependiendo del tipo de aplicación. Se debe garantizar que los administradores tengan acceso seguro.
-    
+  La **autenticación de usuarios administradores es obligatoria**. El login para usuarios finales es **opcional**, dependiendo del tipo de aplicación. Se debe garantizar que los administradores tengan acceso seguro.
 - **🧑‍💼 Funcionalidades del rol administrador**:
-    
-    El **usuario administrador** debe tener acceso a funcionalidades específicas para **gestionar los datos** de la aplicación (por ejemplo: productos, turnos, eventos) y **visualizar al menos un listado o reporte** relevante según el dominio de la aplicación (por ejemplo: ventas, reservas realizadas, historial de turnos, etc.).
-    
+  El **usuario administrador** debe tener acceso a funcionalidades específicas para **gestionar los datos** de la aplicación (por ejemplo: productos, turnos, eventos) y **visualizar al menos un listado o reporte** relevante según el dominio de la aplicación (por ejemplo: ventas, reservas realizadas, historial de turnos, etc.).
 
 ---
 
@@ -80,7 +75,7 @@ Cada comisión podrá proponer variaciones siempre que se mantenga la estructura
 
 ### **Entregables:**
 
-- Código fuente del proyecto en un repositorio de GitHub cuyo nombre debe *incluir* la palabra `proyecto-nextjs`.
+- Código fuente del proyecto en un repositorio de GitHub cuyo nombre debe _incluir_ la palabra `proyecto-nextjs`.
 - Link a la aplicación desplegada en Vercel.
 
 ### Comisiones:
@@ -204,3 +199,4 @@ Sí. Aunque no se requiere un panel de administración completo, debe haber algu
 
 **Email:** admin@admin.com
 **Contraseña:** admin
+...

@@ -1,7 +1,12 @@
 // app/search/page.tsx
 import { getProducts } from "@/app/actions/products/getProducts";
-import SearchClient from "../../components/searchPage/SearchClient";
 import { getCategories } from "../actions/categories/getCategories";
+import SearchClientControls from "@/components/searchPage/SearchClientControls";
+import MainCarrousel from "@/components/MainCarrousel";
+import { Pagination } from "@/components/ui/pagination";
+import { ProductCard } from "@/components/ProductCard";
+import { Separator } from "@/components/ui/separator";
+import { ResizableDemo } from "@/components/ResizableBanner";
 
 export const metadata = {
     title: "TechStore - Buscar Productos",
@@ -42,11 +47,21 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     }
 
     return (
-        <SearchClient
-            products={result.data}
-            categories={categories.data}
-            pagination={result.pagination}
-            filters={params}
-        />
+        <div className="flex flex-col max-w-7xl mx-auto p-4">
+            <MainCarrousel />
+
+            <SearchClientControls categories={categories.data} pagination={result.pagination} filters={params} />
+
+            {/* RESULTADOS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {result.data.map((p) => (
+                    <ProductCard key={p.id} product={p} />
+                ))}
+            </div>
+
+            <Separator className="my-8" />
+            {/* Podés mantener aquí tu ResizableDemo u otros componentes */}
+            <ResizableDemo />
+        </div>
     );
 }

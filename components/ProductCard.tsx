@@ -2,9 +2,9 @@
 
 import { Truck } from "lucide-react";
 import { Product } from "@prisma/client";
-import { CldImage } from "next-cloudinary";
 import { PRECIO_ENVIO_GRATIS } from "@/lib/shippingUtils";
 import ProductCardButtons from "./productCard/ProductCardButtons";
+import ProductCardImage from "./productCard/ProductCardImage";
 
 export function ProductCard({ product }: { product: Product }) {
 
@@ -12,12 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="relative m-4 flex h-[400px] min-w-[280px] bg-accent max-w-xs flex-col overflow-hidden rounded-xl border border-gray-200 shadow-md dark:bg-gray-800 dark:border-gray-700 hover:transform hover:scale-102 transition-transform duration-300">
       <div className="relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl">
-        <CldImage
-          src={product.image}
-          alt={product.name}
-          fill
-          className="object-cover hover:scale-105 transition-transform "
-        />
+        <ProductCardImage product={product} />
       </div>
       <div className="mt-4 px-5 pb-5">
         <h2 className="text-xl tracking-tight text-slate-900 dark:text-white font-light">

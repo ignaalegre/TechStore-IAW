@@ -33,7 +33,7 @@ export default function Footer() {
             <ul className="space-y-3 text-gray-600 dark:text-gray-400">
               <li>
                 <a
-                  href="/products"
+                  href="/search"
                   className="hover:text-gray-900 dark:hover:text-white transition-colors duration-200 hover:underline text-inherit"
                 >
                   Todos los productos

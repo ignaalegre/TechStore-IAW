@@ -49,7 +49,7 @@ export function MobileNavbarClient({ categories }: { categories: Category[] }) {
                                     </Link>
                                 ))}
                                 <Link
-                                    href="/products?page=1"
+                                    href="/search"
                                     className="text-sm text-muted-foreground hover:underline"
                                 >
                                     Ver todos

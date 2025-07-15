@@ -39,7 +39,7 @@ export default async function CategoryPage(props: { searchParams: Promise<{ c?: 
   const page = searchParams.page ? parseInt(searchParams.page, 10) : 1;
 
   if (!categorySlug) {
-    redirect("/products?page=1");
+    redirect("/search");
   }
 
   const resultCategory = await getCategoryBySlug(categorySlug);

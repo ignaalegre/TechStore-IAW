@@ -42,7 +42,7 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
           Parece que no has agregado ningún producto a tu carrito. ¡Explora
           nuestra colección y encuentra algo que te guste!
         </p>
-        <Link href="/products">
+        <Link href="/search">
           <Button size="lg" className="gap-2">
             <Package className="h-4 w-4" />
             Explorar productos
@@ -80,7 +80,7 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
         {/* Header */}
         <div className="mb-8">
           <Link
-            href="/products"
+            href="/search"
             className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 mb-4"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function CartServerPage({ cart }: CartServerPageProps) {
                     Proceder al pago
                   </Button>
                 </Link>
-                <Link href="/products" className="block">
+                <Link href="/search" className="block">
                   <Button
                     variant="outline"
                     size="lg"

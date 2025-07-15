@@ -208,7 +208,7 @@ export default function Component() {
             que necesitás.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/products">
+            <Link href="/search">
               <Button
                 size="lg"
                 className="text-white  bg-gradient-to-br from-green-500 to-teal-600 hover:scale-105 hover:shadow-2xl transition"

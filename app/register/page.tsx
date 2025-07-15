@@ -58,11 +58,12 @@ function RegisterClientFooter() {
         <form action="/login" method="get" className="w-full">
             <button
                 type="submit"
-                className="w-full h-11 rounded-md bg-slate-100 dark:bg-slate-800 text-sm text-muted-foreground hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                className="w-full h-11 rounded-md bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-medium hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors"
             >
                 Iniciar sesión
             </button>
         </form>
     );
 }
+
 

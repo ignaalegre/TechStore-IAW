@@ -31,7 +31,7 @@ export async function DropDownCategories() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56 text-muted-foreground" align="start">
         <DropdownMenuGroup>
-          <Link href="/products?page=1" className="no-underline text-inherit">
+          <Link href="/search" className="no-underline text-inherit">
             <DropdownMenuItem>Ver todos</DropdownMenuItem>
           </Link>
         </DropdownMenuGroup>

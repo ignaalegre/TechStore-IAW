@@ -167,7 +167,7 @@ export function ProductForm({ product, categories, onSubmit }: ProductFormProps)
             <Button
               type="button"
               variant="outline"
-              onClick={() => router.push("/products")}
+              onClick={() => router.push("/search")}
             >
               Cancelar
             </Button>

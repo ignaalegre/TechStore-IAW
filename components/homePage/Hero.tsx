@@ -26,7 +26,7 @@ function Hero() {
         </p>
 
         <Link
-          href="/products?page=1"
+          href="/search"
           className="inline-block mt-2 sm:mt-4 no-underline bg-green-700 hover:bg-green-800 hover:scale-105 hover:shadow-2xl text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition text-sm sm:text-base"
         >
           Ver todos los productos

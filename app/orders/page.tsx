@@ -1,30 +1,32 @@
-import MainCarrousel from "@/components/MainCarrousel";
-import { OrdersTable } from "@/components/ordersPage/OrdersTable";
-import { ResizableDemo } from "@/components/ResizableBanner";
+
 import { getOrdersByUserId } from "../actions/orders/getOrdersByUserId";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
-import { Card, CardContent } from "@/components/ui/card";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { Package } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { OrdersTable } from "@/components/ordersPage/OrdersTable";
+import MainCarrousel from "@/components/MainCarrousel";
+import { ResizableDemo } from "@/components/ResizableBanner";
 
 export const metadata = {
   title: "TechStore - Mis Pedidos",
   description: "Pedidos realizados",
 };
-export default async function OrdersPage() {
-  const session = await getServerSession(authOptions);
 
-  if (!session || !session.user?.id) {
-    return <p>Debes iniciar sesión para ver tus pedidos.</p>;
-  }
+type Props = {
+  searchParams: Promise<{
+    page?: string;
+  }>;
+};
 
-  const userId = session.user.id;
+export default async function OrdersPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const page = parseInt(params.page || "1", 10);
+  const limit = 5;
+  const { data: orders, pagination } = await getOrdersByUserId(page, limit);
 
-  const orders = await getOrdersByUserId(userId.toString());
-
-  if (!orders.data) {
+  if (!orders || orders.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center  p-4">
+      <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="w-full max-w-md bg-accent">
           <CardContent className="flex flex-col items-center justify-center p-8 text-center">
             <div className="mb-6 p-4 bg-gray-200 rounded-full">
@@ -43,6 +45,8 @@ export default async function OrdersPage() {
     );
   }
 
+  const buildPageUrl = (p: number) => `/orders?page=${p}`;
+
   return (
     <div className="max-w w-full mx-auto">
       <MainCarrousel />
@@ -56,11 +60,37 @@ export default async function OrdersPage() {
               Gestionar y visualizar tus pedidos realizados en la tienda.
             </p>
           </div>
-
-          <OrdersTable orders={orders.data} />
+          <OrdersTable orders={orders} />
         </div>
+
+        {/* PAGINACIÓN */}
+        <Pagination className="mt-8">
+          <PaginationContent>
+            <PaginationItem>
+              {page > 1 && (
+                <PaginationPrevious href={buildPageUrl(page - 1)} />
+              )}
+            </PaginationItem>
+            {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((n) => (
+              <PaginationItem key={n}>
+                <PaginationLink
+                  href={buildPageUrl(n)}
+                  isActive={page === n}
+                >
+                  {n}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              {page < pagination.totalPages && (
+                <PaginationNext href={buildPageUrl(page + 1)} />
+              )}
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
       <ResizableDemo />
     </div>
   );
 }
+

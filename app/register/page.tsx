@@ -16,6 +16,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { UserPlus } from "lucide-react";
 import RegisterClientForm from "@/components/registerPage/RegisterClientForm";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function RegisterClientPage() {
     return (
@@ -45,24 +47,16 @@ export default function RegisterClientPage() {
                                 ¿Ya tienes cuenta?
                             </span>
                         </div>
-                        <RegisterClientFooter />
+                        <Button
+                            asChild
+                            className="w-full h-11 rounded-md bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-medium hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors"
+                        >
+                            <Link href="/login">Iniciar sesión</Link>
+                        </Button>
                     </CardFooter>
                 </Card>
             </div>
         </div>
-    );
-}
-
-function RegisterClientFooter() {
-    return (
-        <form action="/login" method="get" className="w-full">
-            <button
-                type="submit"
-                className="w-full h-11 rounded-md bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-medium hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors"
-            >
-                Iniciar sesión
-            </button>
-        </form>
     );
 }
 

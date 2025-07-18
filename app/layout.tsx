@@ -7,7 +7,6 @@ import { Toaster } from "react-hot-toast";
 import { getServerSession } from "next-auth";
 import SessionProvider from "@/lib/SessionProvider";
 import { authOptions } from "@/lib/authOptions";
-import ChatbotStore from "@/components/Chatbot";
 
 export default async function RootLayout({
   children,
@@ -34,7 +33,6 @@ export default async function RootLayout({
             <Footer />
           </ThemeProvider>
         </SessionProvider>
-        <ChatbotStore />
       </body>
     </html>
   );

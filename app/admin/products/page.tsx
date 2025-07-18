@@ -1,7 +1,6 @@
 import { getCategories } from "@/app/actions/categories/getCategories";
 import ProductsPageClient from "./ProductsPageClient";
 import { getAllProducts } from "@/app/actions/products/getAllProducts";
-import { Sidebar } from "@/components/dashboardPage/AdminSideBar";
 
 export const metadata = {
   title: "TechStore - Manejar Productos",

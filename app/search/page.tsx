@@ -32,7 +32,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
         page: parseInt(page, 10),
         pageSize: parseInt(pageSize, 10),
-        sort: sortBy
+        sort: sortBy,
+        inStock: true
     };
 
     const result = await getProducts(params);

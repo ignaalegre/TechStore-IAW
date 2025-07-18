@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const productsRes = await getProducts({ page: 1, pageSize: 10 }); // Trae 10 productos
+  const productsRes = await getProducts({ page: 1, pageSize: 10, inStock: true }); // Trae 10 productos
   const categoriesRes = await getCategories();
 
   if ("error" in productsRes) {

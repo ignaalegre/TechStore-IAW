@@ -10,6 +10,7 @@ type GetProductsParams = {
     page?: number;
     pageSize?: number;
     sort?: string;
+    inStock?: boolean;
 };
 
 export async function getProducts(params: GetProductsParams = {}) {
@@ -21,6 +22,7 @@ export async function getProducts(params: GetProductsParams = {}) {
         page = 1,
         pageSize = 10,
         sort,
+        inStock,
     } = params;
 
     // Validaciones
@@ -63,7 +65,9 @@ export async function getProducts(params: GetProductsParams = {}) {
         }
 
         const filters: any = {};
-        filters.inStock = true; // Solo productos en stock
+        if (typeof inStock === 'boolean') {
+            filters.inStock = inStock;
+        }
 
         if (name && name.trim().length > 0) {
             filters.name = {

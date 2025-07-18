@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { getAllProducts } from '@/app/actions/products/getAllProducts';
+import { getSimplifiedAllProducts } from '@/app/actions/products/getSimplifiedAllProducts';
 
 export async function GET() {
     try {
-        const products = await getAllProducts();
+        const products = await getSimplifiedAllProducts();
 
         return NextResponse.json({
             success: true,

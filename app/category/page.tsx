@@ -56,7 +56,7 @@ export default async function CategoryPage(props: { searchParams: Promise<{ c?: 
 
   const category = resultCategory.data;
 
-  const result = await getProducts({ categoryId: Number(category.id), page, sort });
+  const result = await getProducts({ categoryId: Number(category.id), page, sort, inStock: true });
 
   if ("error" in result) {
     return <div className="p-8 text-red-600">Error: {result.error}</div>;

@@ -108,7 +108,7 @@ export async function sendNotification(message: string) {
   });
 
   const results = await Promise.allSettled(
-    allSubscriptions.map((sub) =>
+allSubscriptions.map((sub: typeof allSubscriptions[number]) =>
       webpush.sendNotification(
         {
           endpoint: sub.endpoint,
@@ -170,7 +170,7 @@ export async function notifyProductToSubscribers(productId: number) {
   })
 
   const results = await Promise.allSettled(
-    allSubscriptions.map((sub) =>
+allSubscriptions.map((sub: typeof allSubscriptions[number]) =>
       webpush.sendNotification(
         {
           endpoint: sub.endpoint,

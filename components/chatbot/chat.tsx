@@ -9,14 +9,18 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send } from "lucide-react";
 import { query, ChatbotResponse } from "@/app/actions/chatbot/queryMessage";
 
-interface Message {
+export interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
 }
 
-export function Chat() {
-  const [messages, setMessages] = useState<Message[]>([]);
+export interface ChatProps {
+  messages: Message[];
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
+}
+
+export function Chat({ messages, setMessages }: ChatProps) {
   const [input, setInput] = useState("");
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);

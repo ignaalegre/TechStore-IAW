@@ -18,7 +18,7 @@ export default function Footer() {
                 <span>
                   San Andrés 800
                   <br />
-                  Bahia Blanca, Buenos Aires
+                  Bahía Blanca, Buenos Aires
                   <br />
                   Argentina
                 </span>

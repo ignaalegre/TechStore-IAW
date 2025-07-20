@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send } from "lucide-react";
-import { query, ChatbotResponse } from "@/app/actions/chatbot/queryMessage";
+import { runSQLAgent } from "@/app/actions/chatbot/runSQLAgent"; // ya espera chatHistory
+import ReactMarkdown from "react-markdown";
 
 export interface Message {
   id: string;
@@ -47,26 +48,27 @@ export function Chat({ messages, setMessages }: ChatProps) {
       role: "user",
       content: input,
     };
-    setMessages((prev) => [...prev, userMessage]);
+    const updatedMessages = [...messages, userMessage];
+    setMessages(updatedMessages);
     setInput("");
     setError(null);
 
     startTransition(async () => {
       try {
-        const result = await query({ question: userMessage.content });
+        // 👇 convertimos messages a chatHistory para el servidor
+        const chatHistory = updatedMessages.map((m) => ({
+          role: m.role,
+          content: m.content,
+        }));
 
-        if (result.success && result.text !== undefined) {
-          const assistantMessage: Message = {
-            id: Date.now().toString() + "-ai",
-            role: "assistant",
-            content: result.text,
-          };
-          setMessages((prev) => [...prev, assistantMessage]);
-        } else {
-          setError(
-            result.error || "Error al obtener la respuesta del asistente."
-          );
-        }
+        const result = await runSQLAgent(userMessage.content, chatHistory);
+
+        const assistantMessage: Message = {
+          id: Date.now().toString() + "-ai",
+          role: "assistant",
+          content: result,
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
       } catch (err: any) {
         console.error("Client-side error calling server action:", err);
         setError(err.message || "Ocurrió un error inesperado.");
@@ -77,7 +79,6 @@ export function Chat({ messages, setMessages }: ChatProps) {
   return (
     <div className="flex flex-col h-full">
       <ScrollArea className="flex-1 h-0 p-4">
-        {" "}
         <div className="space-y-4">
           {messages.length === 0 && (
             <div className="text-center text-gray-500 dark:text-gray-200 py-8">
@@ -90,13 +91,16 @@ export function Chat({ messages, setMessages }: ChatProps) {
               className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
             >
               <div
-                className={`max-w-[70%] p-3 rounded-lg ${
-                  m.role === "user"
-                    ? "bg-blue-500 text-white"
-                    : "bg-gray-200 text-gray-800"
-                }`}
+                className={`max-w-[70%] p-3 rounded-lg whitespace-pre-wrap ${m.role === "user"
+                  ? "bg-blue-500 text-white"
+                  : "bg-gray-200 text-gray-800"
+                  }`}
               >
-                {m.content}
+                {m.role === "assistant" ? (
+                  <ReactMarkdown>{m.content}</ReactMarkdown>
+                ) : (
+                  m.content
+                )}
               </div>
             </div>
           ))}

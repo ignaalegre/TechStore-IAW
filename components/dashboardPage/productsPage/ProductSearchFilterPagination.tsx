@@ -27,7 +27,7 @@ import {
     PaginationPrevious,
 } from "@/components/ui/pagination";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface ProductSearchFilterPaginationProps {
     categories: Category[];
@@ -50,20 +50,13 @@ export default function ProductSearchFilterPagination({
     const [searchTerm, setSearchTerm] = useState(initialSearch);
     const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-            const params = new URLSearchParams();
-
-            if (searchTerm.trim()) params.set("q", searchTerm.trim());
-            if (selectedCategory !== "all") params.set("category", selectedCategory);
-
-            params.set("page", "1"); // resetear paginación al buscar
-
-            router.push(`?${params.toString()}`);
-        }, 500); // debounce
-
-        return () => clearTimeout(timeout);
-    }, [searchTerm, selectedCategory, router]);
+    const applyFilters = () => {
+        const params = new URLSearchParams();
+        if (searchTerm.trim()) params.set("q", searchTerm.trim());
+        if (selectedCategory !== "all") params.set("category", selectedCategory);
+        params.set("page", "1"); // reinicia a página 1 cuando se aplican filtros
+        router.push(`?${params.toString()}`);
+    };
 
     const categorySlug = selectedCategory;
     const pages = Array.from(
@@ -89,12 +82,23 @@ export default function ProductSearchFilterPagination({
                                 placeholder="Buscar productos por nombre..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") applyFilters();
+                                }}
                                 className="max-w-sm"
                             />
                         </div>
                         <Select
                             value={selectedCategory}
-                            onValueChange={setSelectedCategory}
+                            onValueChange={(value) => {
+                                setSelectedCategory(value);
+                                // aplicar inmediatamente
+                                const params = new URLSearchParams();
+                                if (searchTerm.trim()) params.set("q", searchTerm.trim());
+                                if (value !== "all") params.set("category", value);
+                                params.set("page", "1");
+                                router.push(`?${params.toString()}`);
+                            }}
                         >
                             <SelectTrigger className="w-[180px]">
                                 <SelectValue placeholder="Filtrar por categoría." />
@@ -121,8 +125,7 @@ export default function ProductSearchFilterPagination({
                     {pagination.currentPage > 1 && (
                         <PaginationItem>
                             <PaginationPrevious
-                                href={`?category=${categorySlug}&q=${searchTerm}&page=${pagination.currentPage - 1
-                                    }`}
+                                href={`?category=${categorySlug}&q=${searchTerm}&page=${pagination.currentPage - 1}`}
                             />
                         </PaginationItem>
                     )}
@@ -143,8 +146,7 @@ export default function ProductSearchFilterPagination({
                     {pagination.currentPage < pagination.totalPages && (
                         <PaginationItem>
                             <PaginationNext
-                                href={`?category=${categorySlug}&q=${searchTerm}&page=${pagination.currentPage + 1
-                                    }`}
+                                href={`?category=${categorySlug}&q=${searchTerm}&page=${pagination.currentPage + 1}`}
                             />
                         </PaginationItem>
                     )}

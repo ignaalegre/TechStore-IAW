@@ -5,7 +5,6 @@ import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { ChatOpenAI } from "@langchain/openai";
 import { SqlToolkit } from "langchain/agents/toolkits/sql";
 import { SqlDatabase } from "langchain/sql_db";
-import { DataSource } from "typeorm";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { truncateChatHistoryByTokenCount } from "@/lib/truncateChatHistory";
@@ -17,13 +16,13 @@ export async function runSQLAgent(
   userMessage: string,
   chatHistory: { role: "user" | "assistant"; content: string }[]
 ): Promise<string> {
-  const dataSource = new DataSource({
-    type: "postgres",
-    url: process.env.DATABASE_URL
-  });
 
-  const db = await SqlDatabase.fromDataSourceParams({
-    appDataSource: dataSource,
+  const db = await SqlDatabase.fromOptionsParams({
+    appDataSourceOptions: {
+      type: "postgres",
+      url: process.env.DATABASE_URL,
+    },
+    includesTables: ["Product", "Category"],
   });
 
   const llm = new ChatOpenAI({
@@ -108,6 +107,5 @@ Let’s make the TechStore experience smooth and informative!`,
     }
   }
 
-  await dataSource.destroy();
   return lastContent;
 }

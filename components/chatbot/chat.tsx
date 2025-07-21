@@ -55,7 +55,6 @@ export function Chat({ messages, setMessages }: ChatProps) {
 
     startTransition(async () => {
       try {
-        // 👇 convertimos messages a chatHistory para el servidor
         const chatHistory = updatedMessages.map((m) => ({
           role: m.role,
           content: m.content,

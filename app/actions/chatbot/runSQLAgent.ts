@@ -28,7 +28,7 @@ export async function runSQLAgent(
   const llm = new ChatOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
     model: "gpt-4o-mini",
-    maxTokens: 1000,
+    maxTokens: 1300,
     temperature: 0,
   });
 
@@ -85,7 +85,7 @@ Let’s make the TechStore experience smooth and informative!`,
     stateModifier: systemMessage,
   });
 
-  const trimmedHistory = truncateChatHistoryByTokenCount(chatHistory, model, MAX_HISTORY_TOKENS);
+  const trimmedHistory = truncateChatHistoryByTokenCount(chatHistory, MAX_HISTORY_TOKENS);
 
 
   const formattedHistory = trimmedHistory.map((msg) =>

@@ -5,6 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 import { productSchema } from '@/lib/validators/productSchema';
+import { cloudinary } from '@/lib/cloudinary';
+import { Readable } from 'stream';
 
 export async function updateProduct(id: number, formData: FormData) {
     const session = await getServerSession(authOptions);
@@ -35,19 +37,46 @@ export async function updateProduct(id: number, formData: FormData) {
         };
     }
 
+    const imageFile = formData.get('image') as File | null;
+
     const { name, manufacturer, model, description, price, categoryId } = result.data;
 
     try {
+        let updatedData: any = {
+            name,
+            manufacturer,
+            model,
+            description,
+            price,
+            categoryId,
+        };
+
+        // Si hay una nueva imagen, la subimos a Cloudinary
+        if (imageFile && typeof imageFile !== 'string') {
+            const buffer = await imageFile.arrayBuffer();
+            const stream = Readable.from(Buffer.from(buffer));
+
+            const uploadResult = await new Promise<{ public_id: string }>((resolve, reject) => {
+                const uploadStream = cloudinary.uploader.upload_stream(
+                    {
+                        folder: "productos",
+                        resource_type: "image",
+                    },
+                    (error, result) => {
+                        if (error || !result) return reject(error);
+                        resolve(result);
+                    }
+                );
+
+                stream.pipe(uploadStream);
+            });
+
+            updatedData.image = uploadResult.public_id;
+        }
+
         await db.product.update({
             where: { id },
-            data: {
-                name,
-                manufacturer,
-                model,
-                description,
-                price,
-                categoryId,
-            },
+            data: updatedData,
         });
 
         revalidatePath('/admin/products');

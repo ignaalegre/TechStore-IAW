@@ -100,7 +100,7 @@ export default function ProductSearchFilterPagination({
                                 router.push(`?${params.toString()}`);
                             }}
                         >
-                            <SelectTrigger className="w-[180px]">
+                            <SelectTrigger className="w-[180px]" aria-label="Seleccionar categoría">
                                 <SelectValue placeholder="Filtrar por categoría." />
                             </SelectTrigger>
                             <SelectContent>

@@ -3,11 +3,10 @@
 
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { ChatOpenAI } from "@langchain/openai";
-import { SqlToolkit } from "langchain/agents/toolkits/sql";
-import { SqlDatabase } from "langchain/sql_db";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { truncateChatHistoryByTokenCount } from "@/lib/truncateChatHistory";
+import { getTools } from "./getTools";
 
 const MAX_HISTORY_TOKENS = 500;
 const model = "gpt-4o-mini";
@@ -16,15 +15,6 @@ export async function runSQLAgent(
   userMessage: string,
   chatHistory: { role: "user" | "assistant"; content: string }[]
 ): Promise<string> {
-
-  const db = await SqlDatabase.fromOptionsParams({
-    appDataSourceOptions: {
-      type: "postgres",
-      url: process.env.DATABASE_URL,
-    },
-    includesTables: ["Product", "Category"],
-  });
-
   const llm = new ChatOpenAI({
     apiKey: process.env.OPENAI_API_KEY!,
     model: "gpt-4o-mini",
@@ -32,8 +22,7 @@ export async function runSQLAgent(
     temperature: 0,
   });
 
-  const toolkit = new SqlToolkit(db, llm);
-  const tools = toolkit.getTools();
+  const tools = await getTools();
 
   const customPrompt = ChatPromptTemplate.fromMessages([
     [
@@ -56,10 +45,7 @@ Key guidelines:
 🛠 You may use the tools provided to interact with the database. Use **only** these tools and base your final answer **only** on the results they return.
 
 You are strictly **not allowed** to make any changes to the database. That means no INSERT, UPDATE, DELETE, DROP, or other data-modifying operations.
-You should also avoid querying the following restricted tables: {excluded_tables}
-
-You **are** allowed to use these tables: {included_tables}
-
+You are only allowed to access data in the following tables : {included_tables}
 If a user asks to access a restricted table or perform a forbidden operation:
 - Kindly inform them that the action isn't permitted for safety and privacy reasons.
 - Briefly explain why that restriction exists.
@@ -76,13 +62,12 @@ Let’s make the TechStore experience smooth and informative!`,
     dialect: "Postgres",
     top_k: 5,
     included_tables: "Product , Category",
-    excluded_tables: "User , Orders",
   });
 
   const agent = createReactAgent({
     llm,
     tools,
-    stateModifier: systemMessage,
+    prompt: systemMessage,
   });
 
   const trimmedHistory = truncateChatHistoryByTokenCount(chatHistory, MAX_HISTORY_TOKENS);
@@ -95,7 +80,7 @@ Let’s make the TechStore experience smooth and informative!`,
   );
 
   const inputs = {
-    messages: [...formattedHistory, { role: "user", content: userMessage }],
+    messages: [...formattedHistory, new HumanMessage(userMessage)],
   };
 
   let lastContent = "No response";

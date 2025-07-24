@@ -2,6 +2,11 @@
 import { getCategories } from "@/app/actions/categories/getCategories";
 import NewProductClientPage from "./NewProductClientPage";
 
+export const metadata = {
+  title: "TechStore - Agregar producto",
+  description: "Agregar producto a la tienda",
+};
+
 export default async function NewProductPage() {
   const categoriesRes = await getCategories();
 

@@ -103,10 +103,7 @@ export default function ExpandedRow({ order }: { order: FullOrder }) {
                                                         acc +
                                                         item.product.price * item.quantity,
                                                     0
-                                                ) +
-                                                (order.totalPrice > PRECIO_ENVIO_GRATIS
-                                                    ? 0
-                                                    : order.shipping.shippingFee)
+                                                )
                                             )}
                                         </span>
                                     </div>

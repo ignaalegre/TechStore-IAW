@@ -3,6 +3,7 @@
 import { SHIPPING_OPTIONS } from "@/lib/shippingUtils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertTriangle, Loader2 } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 export function ShippingMethodSelector({
     shippingMethod,
@@ -21,8 +22,24 @@ export function ShippingMethodSelector({
     showWarning: boolean;
     onSelect: (value: string) => void;
 }) {
+    const hiddenInputRef = useRef<HTMLInputElement>(null);
+
+    // sincronizamos el input hidden con el valor seleccionado
+    useEffect(() => {
+        if (hiddenInputRef.current) {
+            hiddenInputRef.current.value = shippingMethod;
+        }
+    }, [shippingMethod]);
+
     return (
         <div className="space-y-4">
+            <input
+                type="hidden"
+                name="shippingMethod"
+                ref={hiddenInputRef}
+                value={shippingMethod}
+            />
+
             {showWarning && (
                 <Alert className="border-muted-foreground bg-accent">
                     <AlertTriangle className="h-4 w-4" />

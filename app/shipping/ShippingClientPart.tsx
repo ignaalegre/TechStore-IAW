@@ -1,17 +1,15 @@
-"use client";
+"use client"
 
-import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { toast } from "react-hot-toast";
 import { fetchShippingCosts } from "@/lib/fetchShippingCosts";
-import { ShippingFormWrapper } from "./ShippingFormWrapper";
-import { PersonalInfoFields } from "./PersonalInfoFields";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { LocationSelector } from "./LocationSelector";
 import { ShippingMethodSelector } from "./ShippingMethodSelector";
 import { ShippingSummary } from "./ShippingSummary";
 import { ShippingSubmitButton } from "./ShippingSubmitButton";
 
-export default function ShippingClient() {
+export default function ShippingClientPart() {
     const searchParams = useSearchParams();
     const [provincia, setProvincia] = useState(searchParams.get("pr") ?? "");
     const [codigoPostal, setCodigoPostal] = useState(searchParams.get("cp") ?? "");
@@ -89,8 +87,7 @@ export default function ShippingClient() {
     }, [shippingMethod]);
 
     return (
-        <ShippingFormWrapper provincia={provincia} codigoPostal={codigoPostal} shippingMethod={shippingMethod} shippingFee={shippingFee}>
-            <PersonalInfoFields />
+        <>
             <LocationSelector
                 provincia={provincia}
                 setProvincia={setProvincia}
@@ -106,6 +103,7 @@ export default function ShippingClient() {
                 showWarning={showWarning}
                 onSelect={setShippingMethod}
             />
+            <input type="hidden" name="shippingFee" value={shippingFee} />
             <ShippingSummary
                 shippingMethod={shippingMethod}
                 shippingFee={shippingFee}
@@ -115,6 +113,6 @@ export default function ShippingClient() {
                 disabled={!shippingMethod || isLoading}
                 isLoading={isLoading}
             />
-        </ShippingFormWrapper>
-    );
+        </>
+    )
 }

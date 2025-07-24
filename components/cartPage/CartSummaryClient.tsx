@@ -54,7 +54,7 @@ export function CartSummaryClient({ subtotal, totalItems }: {
                                     GRATIS
                                 </Badge>
                             </div>
-                            <span className="font-semibold text-green-600 dark:text-green-400">
+                            <span className="font-semibold text-green-700 dark:text-green-200">
                                 {formatPrice(0)}
                             </span>
                         </>

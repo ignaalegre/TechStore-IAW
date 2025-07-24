@@ -3,6 +3,7 @@
 import { SHIPPING_OPTIONS } from "@/lib/shippingUtils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertTriangle, Loader2 } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 export function ShippingMethodSelector({
     shippingMethod,
@@ -21,21 +22,39 @@ export function ShippingMethodSelector({
     showWarning: boolean;
     onSelect: (value: string) => void;
 }) {
+    const hiddenInputRef = useRef<HTMLInputElement>(null);
+
+    // sincronizamos el input hidden con el valor seleccionado
+    useEffect(() => {
+        if (hiddenInputRef.current) {
+            hiddenInputRef.current.value = shippingMethod;
+        }
+    }, [shippingMethod]);
+
     return (
         <div className="space-y-4">
+            <input
+                type="hidden"
+                name="shippingMethod"
+                ref={hiddenInputRef}
+                value={shippingMethod}
+            />
+
             {showWarning && (
-                <Alert className="border-muted-foreground bg-accent">
-                    <AlertTriangle className="h-4 w-4" />
-                    <AlertDescription>
+                <Alert className="border border-yellow-500 bg-yellow-50 dark:bg-yellow-800/20 text-yellow-900 dark:text-yellow-100">
+                    <AlertTriangle className="h-4 w-4 text-yellow-600 dark:text-yellow-300" />
+                    <AlertDescription className="text-sm">
                         Por favor, seleccione un método de envío para continuar.
                     </AlertDescription>
                 </Alert>
             )}
 
             {error && (
-                <Alert className="border-muted-foreground bg-accent">
-                    <AlertTriangle className="h-4 w-4" />
-                    <AlertDescription>{error}</AlertDescription>
+                <Alert className="border border-red-500 bg-red-50 dark:bg-red-800/20 text-red-900 dark:text-red-100">
+                    <AlertTriangle className="h-4 w-4 text-red-600 dark:text-red-300" />
+                    <AlertDescription className="text-sm">
+                        {error}
+                    </AlertDescription>
                 </Alert>
             )}
 

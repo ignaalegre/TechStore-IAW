@@ -4,16 +4,8 @@ import { handleSubmit } from "./handleSubmit";
 
 export function ShippingFormWrapper({
     children,
-    provincia,
-    codigoPostal,
-    shippingMethod,
-    shippingFee,
 }: {
     children: React.ReactNode;
-    provincia: string;
-    codigoPostal: string;
-    shippingMethod: string;
-    shippingFee: number;
 }) {
     return (
         <div className="min-h-screen py-8 px-4">
@@ -31,10 +23,6 @@ export function ShippingFormWrapper({
 
                     <CardContent className="space-y-6">
                         <form action={handleSubmit} className="space-y-6">
-                            <input type="hidden" name="provincia" value={provincia} />
-                            <input type="hidden" name="postalCode" value={codigoPostal} />
-                            <input type="hidden" name="shippingMethod" value={shippingMethod} />
-                            <input type="hidden" name="shippingFee" value={shippingFee} />
                             {children}
                         </form>
                     </CardContent>

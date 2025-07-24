@@ -5,7 +5,6 @@ import { Phone } from "lucide-react";
 export function PersonalInfoFields() {
     return (
         <div className="space-y-4">
-            <h1 className="text-lg font-semibold border-b pb-2">Información Personal</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="address">Dirección Completa</Label>

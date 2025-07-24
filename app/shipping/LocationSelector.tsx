@@ -34,6 +34,7 @@ export function LocationSelector({
                         ))}
                     </SelectContent>
                 </Select>
+                <Input type="hidden" name="provincia" value={provincia} />
             </div>
             <div className="space-y-2">
                 <Label htmlFor="postalCode">Código Postal</Label>

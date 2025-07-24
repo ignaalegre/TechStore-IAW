@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Category, Product } from "@prisma/client";
+import toast from "react-hot-toast";
 
 interface ProductFormProps {
   product?: Product;
@@ -154,9 +155,15 @@ export function ProductForm({ product, categories, onSubmit }: ProductFormProps)
               accept="image/*"
               onChange={(e) => {
                 const file = e.target.files?.[0];
-                if (file) handleChange("image", file);
+                if (file) {
+                  if (file.size > 1024 * 1024) {
+                    toast.error("El archivo supera el tamaño máximo de 1MB.");
+                    return;
+                  }
+                  handleChange("image", file);
+                }
               }}
-              required={!product} // requerido si es nuevo
+              required={!product}
             />
           </div>
 

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { CldImage } from "next-cloudinary";
 
 type OrderItem = {
@@ -15,20 +15,20 @@ export default function ProductCardOrder({ item }: { item: OrderItem }) {
     return (
         <div
             key={item.id}
-            className="flex items-center gap-4 p-4 bg-accent rounded-lg border"
+            className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-accent rounded-lg border"
         >
             <CldImage
                 src={item.product.image}
                 alt={item.product.name}
                 width={64}
                 height={64}
-                className="w-16 h-16 object-cover rounded"
+                className="w-20 h-20 sm:w-16 sm:h-16 object-cover rounded self-center sm:self-auto"
             />
-            <div className="flex-1">
-                <h3 className="font-semibold text-foreground mb-1">
+            <div className="flex-1 w-full">
+                <h3 className="font-semibold text-foreground text-base sm:text-lg mb-1">
                     {item.product.name}
                 </h3>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                     <span className="bg-background px-2 py-1 rounded border">
                         Cantidad: {item.quantity}
                     </span>
@@ -37,11 +37,11 @@ export default function ProductCardOrder({ item }: { item: OrderItem }) {
                     </span>
                 </div>
             </div>
-            <div className="text-right">
+            <div className="text-right sm:text-right w-full sm:w-auto">
                 <p className="text-lg font-bold text-foreground">
                     ${(item.product.price * item.quantity).toFixed(2)}
                 </p>
             </div>
         </div>
-    )
+    );
 }

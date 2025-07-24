@@ -82,7 +82,7 @@ export default async function CheckoutPage({
     );
   }
 
-  const order: Order = result.data;
+  const order = result.data;
 
   return (
     <main className="max-w-3xl mx-auto p-6 space-y-6">
@@ -135,6 +135,16 @@ export default async function CheckoutPage({
           {order.items.map((item) => (
             <ProductCardOrder key={item.id} item={item} />
           ))}
+          {/*Costo del envio*/}
+          <div className="flex items-center gap-4 p-4 bg-accent rounded-lg border">
+            <div className="flex-1">
+              <h3 className="font-semibold text-foreground mb-1">Envío</h3>
+              <p className="text-sm text-foreground/80">Costo de envío</p>
+            </div>
+            <div className="text-right">
+              <p className="text-lg font-bold text-foreground">${order.shipping.shippingFee.toFixed(2)}</p>
+            </div>
+          </div>
         </div>
 
         {/* Total */}
@@ -145,12 +155,7 @@ export default async function CheckoutPage({
             </span>
             <span className="text-2xl font-bold text-green-600 dark:text-green-400">
               $
-              {order.items
-                .reduce(
-                  (total, item) => total + item.product.price * item.quantity,
-                  0
-                )
-                .toFixed(2)}
+              {order.totalPrice}
             </span>
           </div>
         </div>

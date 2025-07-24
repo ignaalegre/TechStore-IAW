@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           </p>
           {product.price > PRECIO_ENVIO_GRATIS && (
-            <div className="mt-2   flex  gap-1 text-sm font-medium text-green-600 dark:text-green-400">
+            <div className="mt-2 flex items-center gap-1 rounded-md bg-green-100 px-2 py-1 text-xs font-semibold text-green-800 dark:bg-green-900 dark:text-green-200">
               <Truck className="h-4 w-4" />
               <span>Envío gratis</span>
             </div>

@@ -31,6 +31,7 @@ export async function getOrderById(id: string) {
                         email: true,
                     },
                 },
+                shipping: true
             },
         });
 

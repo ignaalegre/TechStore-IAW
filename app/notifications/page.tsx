@@ -15,8 +15,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Bell, BellRing, Check, RefreshCw } from "lucide-react";
 import NotificationsServerActions from "./NotificationsServerActions";
-import { markNotificationAsRead } from "../actions/notifications/markNotificationAsRead";
-import toast from "react-hot-toast";
 import { markAsRead } from "../actions/notifications/markAsRead";
 
 export const metadata = {
@@ -88,15 +86,6 @@ export default async function NotificationsServer() {
                         </p>
                     </div>
                 </div>
-
-                <div className="flex gap-2">
-                    <form method="get">
-                        <Button type="submit" variant="outline" size="sm">
-                            <RefreshCw className="h-4 w-4 mr-2" />
-                            Recargar
-                        </Button>
-                    </form>
-                </div>
             </div>
 
 
@@ -104,7 +93,9 @@ export default async function NotificationsServer() {
                 <Card>
                     <CardContent className="flex flex-col items-center justify-center py-12">
                         <Bell className="h-12 w-12 text-muted-foreground mb-4" />
-                        <h1 className="text-lg font-semibold mb-2">No hay notificaciones</h1>
+                        <h1 className="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-200">
+                            No hay notificaciones
+                        </h1>
                         <p className="text-muted-foreground text-center">
                             ¡Estás al día! Las nuevas notificaciones aparecerán aquí.
                         </p>

@@ -60,7 +60,9 @@ export function Chat({ messages, setMessages }: ChatProps) {
           content: m.content,
         }));
 
-        const result = await runSQLAgent(userMessage.content, chatHistory);
+        const result =
+          "Actualmente el chatbot se encuentra desactivado. Contacte al administrador.";
+        //const result = await runSQLAgent(userMessage.content, chatHistory);
 
         const assistantMessage: Message = {
           id: Date.now().toString() + "-ai",
@@ -87,13 +89,16 @@ export function Chat({ messages, setMessages }: ChatProps) {
           {messages.map((m) => (
             <div
               key={m.id}
-              className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+              className={`flex ${
+                m.role === "user" ? "justify-end" : "justify-start"
+              }`}
             >
               <div
-                className={`max-w-[70%] p-3 rounded-lg whitespace-pre-wrap ${m.role === "user"
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200 text-gray-800"
-                  }`}
+                className={`max-w-[70%] p-3 rounded-lg whitespace-pre-wrap ${
+                  m.role === "user"
+                    ? "bg-blue-500 text-white"
+                    : "bg-gray-200 text-gray-800"
+                }`}
               >
                 {m.role === "assistant" ? (
                   <ReactMarkdown>{m.content}</ReactMarkdown>
